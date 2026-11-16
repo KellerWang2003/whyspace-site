@@ -1,0 +1,64 @@
+# CLAUDE.md
+
+When in doubt, ask.
+
+@AGENTS.md
+
+## Project
+
+The website for Whyspace at whyspace.app. The app itself is a separate repo (whyspace-app) at app.whyspace.app; this site only explains it and links to it.
+
+Whyspace remembers what your team decided and why, so everyone, including their AI tools, stays on the same page. It serves small product teams where everyone is a member (no leads, no roles).
+
+## Positioning
+
+- Every version of the page holds all three parts:
+  - **Capture:** decisions are recorded as people work in their AI tools, with the why.
+  - **Alignment:** everyone and every AI works from the same decisions. An AI about to go against one stops and asks.
+  - **Duet:** it learns how you decide from the decisions you confirmed, and answers teammates, so they can ask it instead of you.
+- Time zones or being away is one example, not the story.
+- Say "AI tools". Never name Claude, ChatGPT or other products in copy, and keep mock AI windows generic ("AI chat").
+- Headlines avoid the word Duet (it clashes with another product's name); subheads can name it.
+- Hero line (picked): "Decide once. Everyone stays aligned." Picked subhead for when the page is designed: "Whyspace records the decisions your team makes in their AI tools, with the why. Every AI works from them, and your Duet learns how you decide, so teammates can ask it instead of you." The hero shows the one-liner for now.
+
+## Copy
+
+- Short, plain and in full sentences. Concise never means cryptic: no noun-phrase fragments or shorthand.
+- Decisions, never "calls". A thread is a part of a project, never a chat. Knots, never tasks. Everyone is a member.
+- No subtitles that restate a title, no helper text, no descriptions the layout can show instead. Let the layout do the talking.
+- Sentence case everywhere.
+
+## Stack
+
+Next.js 16 (App Router, Turbopack, Cache Components), React 19, TypeScript, Tailwind CSS 4 and shadcn/ui on Base UI (style `base-vega`, Lucide icons). `cn` comes from the `cn` package. Ask before adding a dependency or substituting anything.
+
+- `app/`: pages. `app/page.tsx` is the landing page, `app/download/page.tsx` the download page.
+- `components/ui/`: shadcn components from the Base UI registry. Use one before making a new one. Links styled as buttons use `<Button nativeButton={false} render={<a href=… />}>` (Base UI's `render`, not Radix's `asChild`).
+- `components/brand/`: the logo (`WhyspaceLockup`, `WhyspaceIcon`) and `logo-paths.ts`, copied from the app's `src/renderer/src/components/brand/`. Change the artwork there first, then copy it here.
+- `components/site-header.tsx`: the nav, and `APP_URL`.
+
+## Design
+
+The same look as the app: a paper page, Geist Serif titles, Instrument Sans text, grays, round corners, no shadows, Lucide icons at 1.5px. Forest only on primary actions; rose only on deleting. The newest design is the high-fidelity prototype in `../whyspace-wireframe` (live at wireframe.whyspace.app); its landing screens are the starting point when the page gets designed.
+
+- `app/globals.css` is the theme: colors, fonts, type roles (`type-hero`, `type-display`, `type-title`, `type-prose`, `type-body`) and radii. Its values are copied from the app's `src/renderer/src/styles/globals.css`, so change them there first and keep the names the same.
+- Theme values only: colors, fonts, type sizes, radii and spacing come from the theme's classes (`bg-paper`, `text-muted-foreground`, `type-display`, `rounded-lg`, `p-4`). Never a raw hex, font size or radius (1px hairlines and 2px focus rings are the exceptions). A value the design needs that isn't there yet becomes a new variable in `globals.css`. The logo's artwork keeps its own colors.
+- Fonts are self-hosted in `app/fonts` and loaded with `next/font/local` in `app/layout.tsx`.
+- Not now: dark mode.
+
+## Site structure
+
+- One landing page: hero, a look at the app, how it works, FAQ, close. Pricing stays a section until prices are real. The nav links (How it works, FAQ, Pricing) point at those sections.
+- A download page: macOS, Windows and Linux say "Coming soon" until their installers are published (the app builds them with electron-builder), and Web opens the app.
+- Nav: Open Whyspace (secondary) and Download (primary) on the right.
+- Later: privacy, terms and contact pages (AI tool directories ask for them before they list a connector). No feature pages unless Keller asks.
+
+## Deploys
+
+Vercel project `whyspace-site`, Git-connected: every push to `main` deploys whyspace.app, and www.whyspace.app redirects to it. app.whyspace.app belongs to the whyspace-app project. The whyspace.app DNS zone lives on Vercel; never touch the records for mail.whyspace.app (Resend).
+
+## Rules
+
+- Build only what the task asks for, and show a mockup before building anything visual that wasn't asked for.
+- Before you say it's done, `npm run lint` and `npm run build` pass. (`tsc` alone fails on `LayoutProps`, which the build generates.)
+- Don't touch `.env*` files. Push or merge only when asked.
