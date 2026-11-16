@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 
-const inter = Inter({subsets:['latin'],variable:'--font-sans'});
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+// The app's brand fonts, self-hosted. Geist Serif ships one weight; Instrument Sans is variable.
+const geistSerif = localFont({
+  src: "./fonts/geist-serif-vf.woff2",
+  weight: "400",
+  variable: "--font-geist-serif",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const instrumentSans = localFont({
+  src: "./fonts/instrument-sans-latin-wght-normal.woff2",
+  weight: "400 700",
+  variable: "--font-instrument-sans",
 });
 
 export const metadata: Metadata = {
@@ -23,11 +24,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, "font-sans", inter.variable)}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" className={cn("h-full antialiased", geistSerif.variable, instrumentSans.variable)}>
+      <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );
 }
