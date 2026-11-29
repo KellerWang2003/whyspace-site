@@ -15,11 +15,11 @@ Whyspace remembers what your team decided and why, so everyone, including their 
 - Every version of the page holds all three parts:
   - **Capture:** decisions are recorded as people work in their AI tools, with the why.
   - **Alignment:** everyone and every AI works from the same decisions. An AI about to go against one stops and asks.
-  - **Duet:** it learns how you decide from the decisions you confirmed, and answers teammates, so they can ask it instead of you.
+  - **Bobbin:** it learns how you decide from the decisions you confirmed, and answers teammates, so they can ask it instead of you.
 - Time zones or being away is one example, not the story.
 - Say "AI tools". Never name Claude, ChatGPT or other products in copy, and keep mock AI windows generic ("AI chat").
-- Headlines avoid the word Duet (it clashes with another product's name); subheads can name it.
-- Hero line (picked): "Decide once. Everyone stays aligned." Picked subhead for when the page is designed: "Whyspace records the decisions your team makes in their AI tools, with the why. Every AI works from them, and your Duet learns how you decide, so teammates can ask it instead of you." The hero shows the one-liner for now.
+- Each person's AI is their Bobbin, never their Duet (Claude has a Duet).
+- Hero line (picked): "Decide once. Everyone stays aligned." Picked subhead for when the page is designed: "Whyspace records the decisions your team makes in their AI tools, with the why. Every AI works from them, and your Bobbin learns how you decide, so teammates can ask it instead of you." The hero shows the one-liner for now.
 
 ## Copy
 
