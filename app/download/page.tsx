@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
-import { APP_URL, SiteHeader } from "@/components/site-header"
+import { PageShell } from "@/components/mid"
+import { APP_URL } from "@/lib/site"
 import { Button } from "@/components/ui/button"
 
 export const metadata: Metadata = { title: "Download · Whyspace" }
@@ -13,9 +14,8 @@ const PLATFORMS: { name: string; href?: string }[] = [
 
 export default function DownloadPage() {
   return (
-    <>
-      <SiteHeader />
-      <main className="mx-auto flex w-full max-w-xl flex-1 flex-col px-6 pt-24 pb-32">
+    <PageShell>
+      <div className="mx-auto flex w-full max-w-xl flex-1 flex-col px-6 pt-24 pb-32">
         <h1 className="type-display text-balance">Download Whyspace</h1>
         <ul className="mt-10 divide-y rounded-lg border">
           {PLATFORMS.map((p) => (
@@ -39,7 +39,7 @@ export default function DownloadPage() {
             </Button>
           </li>
         </ul>
-      </main>
-    </>
+      </div>
+    </PageShell>
   )
 }
