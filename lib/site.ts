@@ -44,7 +44,6 @@ export const FOOTER: NavGroup[] = [
       { href: "/careers", label: "Careers" },
       { href: "/contact", label: "Contact" },
       { href: "/demo", label: "Request a demo" },
-      { href: "/invite", label: "Request an invite" },
     ],
   },
   {
@@ -71,7 +70,7 @@ export const HOME_FAQ: Qa[] = [
   },
   {
     q: "Which AI tools work with Whyspace?",
-    a: "Any AI tool that can add an MCP connector. Claude and ChatGPT are tested today.",
+    a: "Every AI tool that supports MCP connectors, like Claude, ChatGPT and Cursor.",
   },
   {
     q: "What if my Bobbin gets something wrong?",
@@ -83,6 +82,6 @@ export const HOME_FAQ: Qa[] = [
   },
   {
     q: "What does it cost?",
-    a: "Whyspace is free while we're in the pilot.",
+    a: "Start free, and move to a paid plan when your team grows.",
   },
 ]

@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Blog · Whyspace" }
 const POSTS = [
   { title: "Introducing Whyspace", line: "Why we built one place for your team's decisions." },
   { title: "Your AI keeps forgetting what your team decided", line: "What happens when every chat starts from zero." },
-  { title: "How a team in three time zones stopped waiting on each other", line: "A story from the pilot." },
+  { title: "How a team in three time zones stopped waiting on each other", line: "A customer story." },
 ]
 
 export default function BlogPage() {

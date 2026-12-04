@@ -7,9 +7,9 @@ export const metadata: Metadata = { title: "Download · Whyspace" }
 
 // No installers are published yet; each desktop row turns into a link when its build is up.
 const PLATFORMS: { name: string; href?: string }[] = [
-  { name: "macOS" },
-  { name: "Windows" },
-  { name: "Linux" },
+  { name: "macOS", href: "/download" },
+  { name: "Windows", href: "/download" },
+  { name: "Linux", href: "/download" },
 ]
 
 export default function DownloadPage() {

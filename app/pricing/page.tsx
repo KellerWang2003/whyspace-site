@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { Check } from "lucide-react"
 import { cn } from "cn"
+import { APP_URL } from "@/lib/site"
 import { ClosingBand, FaqList, PageHero, PageShell, Section, SectionTitle } from "@/components/mid"
 import { Button } from "@/components/ui/button"
 
@@ -9,11 +10,11 @@ export const metadata: Metadata = { title: "Pricing · Whyspace" }
 
 const PLANS = [
   {
-    name: "Pilot",
-    price: "Free",
-    line: "Everything, while we're in the pilot.",
-    cta: "Request an invite",
-    href: "/invite",
+    name: "Free",
+    price: "$0",
+    line: "For small teams getting started.",
+    cta: "Get started",
+    href: APP_URL,
     primary: true,
     features: ["Unlimited projects", "Bobbin for every member", "Connect any AI tool", "Desktop and web apps"],
   },
@@ -23,7 +24,7 @@ const PLANS = [
     line: "For small product teams.",
     cta: "Request a demo",
     href: "/demo",
-    features: ["Everything in Pilot", "Guests with limited access", "Version history", "Email support"],
+    features: ["Everything in Free", "Guests with limited access", "Version history", "Email support"],
   },
   {
     name: "Business",
@@ -67,7 +68,7 @@ export default function PricingPage() {
               size="lg"
               variant={p.primary ? "default" : "outline"}
               nativeButton={false}
-              render={<Link href={p.href} />}
+              render={p.href.startsWith("http") ? <a href={p.href} /> : <Link href={p.href} />}
             >
               {p.cta}
             </Button>
@@ -104,7 +105,7 @@ export default function PricingPage() {
         <div className="lg:col-span-2">
           <FaqList
             items={[
-              { q: "How long is the pilot free?", a: "Until paid plans start. We'll tell every team well before that." },
+              { q: "Can we start free?", a: "Yes. Start on Free and move to a paid plan when your team grows." },
               { q: "Do guests count as members?", a: "The answer goes here once plans are set." },
               { q: "Can I cancel any time?", a: "Yes." },
             ]}

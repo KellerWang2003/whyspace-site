@@ -6,7 +6,7 @@ import { cn } from "cn"
 import { Button } from "@/components/ui/button"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
-import type { Qa } from "@/lib/site"
+import { APP_URL, type Qa } from "@/lib/site"
 
 export function PageShell({ children }: { children: React.ReactNode }) {
   return (
@@ -56,8 +56,8 @@ export function Visual({ label, className }: { label: string; className?: string
 export function CtaButtons({ className, center }: { className?: string; center?: boolean }) {
   return (
     <div className={cn("flex flex-wrap gap-3", center && "justify-center", className)}>
-      <Button size="lg" className="px-5" nativeButton={false} render={<Link href="/invite" />}>
-        Request an invite
+      <Button size="lg" className="px-5" nativeButton={false} render={<a href={APP_URL} />}>
+        Get started
       </Button>
       <Button size="lg" variant="outline" className="px-5" nativeButton={false} render={<Link href="/demo" />}>
         Request a demo

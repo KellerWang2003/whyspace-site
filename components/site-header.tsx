@@ -53,8 +53,8 @@ export function SiteHeader() {
           <Button variant="outline" className="hidden sm:inline-flex" nativeButton={false} render={<Link href="/demo" />}>
             Request a demo
           </Button>
-          <Button nativeButton={false} render={<Link href="/invite" />}>
-            Request an invite
+          <Button nativeButton={false} render={<a href={APP_URL} />}>
+            Get started
           </Button>
           <details className="group relative lg:hidden">
             <summary className="flex size-9 cursor-pointer list-none items-center justify-center rounded-md hover:bg-muted [&::-webkit-details-marker]:hidden">

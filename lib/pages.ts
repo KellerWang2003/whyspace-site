@@ -137,7 +137,7 @@ export const AI_TOOLS: FeaturePageData = {
     },
   ],
   faq: [
-    { q: "Which AI tools work?", a: "Any AI tool that can add an MCP connector. Claude and ChatGPT are tested today." },
+    { q: "Which AI tools work?", a: "Every AI tool that supports MCP connectors, like Claude, ChatGPT and Cursor." },
     { q: "Can I disconnect a tool?", a: "Yes, from Settings › Connectors at any time." },
     { q: "What can a connected tool reach?", a: "Only Whyspace's decision and doc tools, and only in projects you're part of." },
   ],

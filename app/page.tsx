@@ -62,7 +62,7 @@ const CARDS = [
 ]
 
 const STEPS = [
-  { title: "Join your team", line: "Accept your invite and sign in." },
+  { title: "Create your workspace", line: "Create an account and invite your team." },
   { title: "Connect your AI tool", line: "Paste one address into your AI tool's connectors." },
   { title: "Chat as usual", line: "Your decisions are saved as you go." },
 ]
@@ -188,7 +188,7 @@ export default function Home() {
       </Section>
 
       <Section id="pricing" className="text-center">
-        <SectionTitle title="Free while we're in the pilot." center />
+        <SectionTitle title="Start free." center />
         <Link href="/pricing" className="mt-6 inline-flex items-center gap-1.5 type-body font-medium hover:underline">
           See pricing
           <ArrowRight strokeWidth={1.5} className="size-4" />
