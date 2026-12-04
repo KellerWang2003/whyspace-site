@@ -14,7 +14,7 @@ export function SiteHeader() {
   return (
     <header className="mx-auto flex h-16 w-full max-w-6xl items-center gap-8 px-6">
       <Link href="/" aria-label="Whyspace home">
-        <WhyspaceLockup className="w-32" />
+        <WhyspaceLockup flat className="w-32" />
       </Link>
       <nav className="hidden items-center gap-6 sm:flex">
         {LINKS.map((l) => (
