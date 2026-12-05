@@ -60,7 +60,7 @@ The same look as the app: a paper page, Geist Serif titles, Instrument Sans text
 
 ## Deploys
 
-Vercel project `whyspace-site`, Git-connected: every push to `main` deploys whyspace.app, and www.whyspace.app redirects to it. app.whyspace.app belongs to the whyspace-app project. The whyspace.app DNS zone lives on Vercel; never touch the records for mail.whyspace.app (Resend).
+Vercel project `whyspace-site`, Git-connected: every push to `main` deploys whyspace.app, and www.whyspace.app redirects to it. app.whyspace.app belongs to the whyspace-app project. The whyspace.app DNS zone lives on Vercel; never touch the records for mail.whyspace.app (Resend, which sends the app's email) or the Resend records on whyspace.app itself (the root MX, `send`, `rsend` and `resend._domainkey`), which receive support@whyspace.app into a Resend inbox.
 
 ## Rules
 
