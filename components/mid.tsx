@@ -1,12 +1,12 @@
 // Mid-fidelity building blocks: every page on this branch is built from these, so the real design can
 // replace them one at a time. Visuals are gray boxes that say what goes there.
 import Link from "next/link"
-import { ChevronDown, Image as ImageIcon, Quote as QuoteIcon } from "lucide-react"
+import { ChevronDown, Download, Image as ImageIcon, Quote as QuoteIcon } from "lucide-react"
 import { cn } from "cn"
 import { Button } from "@/components/ui/button"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
-import { APP_URL, type Qa } from "@/lib/site"
+import type { Qa } from "@/lib/site"
 
 export function PageShell({ children }: { children: React.ReactNode }) {
   return (
@@ -56,8 +56,9 @@ export function Visual({ label, className }: { label: string; className?: string
 export function CtaButtons({ className, center }: { className?: string; center?: boolean }) {
   return (
     <div className={cn("flex flex-wrap gap-3", center && "justify-center", className)}>
-      <Button size="lg" className="px-5" nativeButton={false} render={<a href={APP_URL} />}>
-        Get started
+      <Button size="lg" className="px-5" nativeButton={false} render={<Link href="/download" />}>
+        <Download strokeWidth={1.5} />
+        Download
       </Button>
       <Button size="lg" variant="outline" className="px-5" nativeButton={false} render={<Link href="/demo" />}>
         Request a demo

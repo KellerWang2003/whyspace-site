@@ -2,7 +2,6 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { Check } from "lucide-react"
 import { cn } from "cn"
-import { APP_URL } from "@/lib/site"
 import { ClosingBand, FaqList, PageHero, PageShell, Section, SectionTitle } from "@/components/mid"
 import { Button } from "@/components/ui/button"
 
@@ -13,8 +12,8 @@ const PLANS = [
     name: "Free",
     price: "$0",
     line: "For small teams getting started.",
-    cta: "Get started",
-    href: APP_URL,
+    cta: "Download",
+    href: "/download",
     primary: true,
     features: ["Unlimited projects", "Bobbin for every member", "Connect any AI tool", "Desktop and web apps"],
   },

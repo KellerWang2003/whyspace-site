@@ -47,14 +47,11 @@ export function SiteHeader() {
           )}
         </nav>
         <div className="ml-auto flex items-center gap-2">
-          <a href={APP_URL} className="hidden px-2 type-body text-muted-foreground hover:text-foreground md:block">
+          <Button variant="outline" className="hidden sm:inline-flex" nativeButton={false} render={<a href={APP_URL} />}>
             Sign in
-          </a>
-          <Button variant="outline" className="hidden sm:inline-flex" nativeButton={false} render={<Link href="/demo" />}>
-            Request a demo
           </Button>
-          <Button nativeButton={false} render={<a href={APP_URL} />}>
-            Get started
+          <Button nativeButton={false} render={<Link href="/download" />}>
+            Download
           </Button>
           <details className="group relative lg:hidden">
             <summary className="flex size-9 cursor-pointer list-none items-center justify-center rounded-md hover:bg-muted [&::-webkit-details-marker]:hidden">
@@ -78,7 +75,10 @@ export function SiteHeader() {
                   </Link>
                 ),
               )}
-              <a href={APP_URL} className="block rounded-md px-3 py-2 type-body hover:bg-muted">
+              <Link href="/demo" className="block rounded-md px-3 py-2 type-body hover:bg-muted">
+                Request a demo
+              </Link>
+              <a href={APP_URL} className="block rounded-md px-3 py-2 type-body hover:bg-muted sm:hidden">
                 Sign in
               </a>
             </div>
