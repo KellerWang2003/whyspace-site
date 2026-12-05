@@ -17,7 +17,7 @@ Whyspace remembers what your team decided and why, so everyone, including their 
   - **Alignment:** everyone and every AI works from the same decisions. An AI about to go against one stops and asks.
   - **Bobbin:** it learns how you decide from the decisions you confirmed, and answers teammates, so they can ask it instead of you.
 - Time zones or being away is one example, not the story.
-- Say "AI tools". Never name Claude, ChatGPT or other products in copy, and keep mock AI windows generic ("AI chat").
+- Say "AI tools". Never name Claude, ChatGPT or other products in copy, and keep mock AI windows generic ("AI chat"). The help and legal pages are the exception: they name each tool where setup or the law needs it.
 - Each person's AI is their Bobbin, never their Duet (Claude has a Duet).
 - Hero line (picked): "Decide once. Everyone stays aligned." Picked subhead for when the page is designed: "Whyspace records the decisions your team makes in their AI tools, with the why. Every AI works from them, and your Bobbin learns how you decide, so teammates can ask it instead of you." The hero shows the one-liner for now.
 
@@ -36,6 +36,10 @@ Next.js 16 (App Router, Turbopack, Cache Components), React 19, TypeScript, Tail
 - `components/ui/`: shadcn components from the Base UI registry. Use one before making a new one. Links styled as buttons use `<Button nativeButton={false} render={<a href=… />}>` (Base UI's `render`, not Radix's `asChild`).
 - `components/brand/`: the logo, the painted w (`WhyspaceLockup`, `WhyspaceIcon`), with `logo-art.ts` and the paint pictures copied from the app's `src/renderer/src/components/brand/`. Change the artwork there first, then copy it here. At 32 px and under the icon draws as the flat trace (`flat`). `app/icon.svg` is the app's `src/renderer/public/favicon.svg`, and `app/favicon.ico`, `app/icon1.png` and `app/apple-icon.png` are the app's `favicon.ico`, `icon-192.png` and `apple-touch-icon.png`.
 - `components/site-header.tsx`: the nav, and `APP_URL`.
+- `components/site-footer.tsx`: the footer on every page, linking the help, support, privacy and terms pages.
+- `components/doc-page.tsx`: the layout for long reading text (`DocPage`, `DocTable`). Pages inside it are plain markup, and it gives headings, paragraphs and lists their type roles.
+- `lib/facts.ts`: facts only Keller can give (who runs Whyspace, the contact email, how soon an account is deleted, the minimum age, the governing law). A missing one shows as a marked blank through `components/fact.tsx`. Never guess one.
+- `lib/connector.ts`: the connector's address, the links that add it to Claude, Grok Build and VS Code in one step, and the standing line, kept the same as the app's.
 
 ## Design
 
@@ -51,11 +55,12 @@ The same look as the app: a paper page, Geist Serif titles, Instrument Sans text
 - One landing page: hero, a look at the app, how it works, FAQ, close. Pricing stays a section until prices are real. The nav links (How it works, FAQ, Pricing) point at those sections.
 - A download page: macOS, Windows and Linux say "Coming soon" until their installers are published (the app builds them with electron-builder), and Web opens the app.
 - Nav: Open Whyspace (secondary) and Download (primary) on the right.
-- Later: privacy, terms and contact pages (AI tool directories ask for them before they list a connector). No feature pages unless Keller asks.
+- Privacy (`/privacy`), terms (`/terms`), support (`/support`) and connecting AI tools (`/help/connect`): AI tool directories ask for all four before they list the connector, and link to them, so their addresses stay put. The privacy policy's "What AI tools receive" names every field the connector sends back (whyspace-app: `connector/src/server.ts` and the database's `*_for_tools` functions), because ChatGPT's review turns away a connector that returns personal data the policy doesn't name: change the two together. The help page's menu paths match the app's Connect dialog (`lib/tools.ts`, `PROVIDERS`).
+- No feature pages unless Keller asks.
 
 ## Deploys
 
-Vercel project `whyspace-site`, Git-connected: every push to `main` deploys whyspace.app, and www.whyspace.app redirects to it. app.whyspace.app belongs to the whyspace-app project. The whyspace.app DNS zone lives on Vercel; never touch the records for mail.whyspace.app (Resend).
+Vercel project `whyspace-site`, Git-connected: every push to `main` deploys whyspace.app, and www.whyspace.app redirects to it. app.whyspace.app belongs to the whyspace-app project. The whyspace.app DNS zone lives on Vercel; never touch the records for mail.whyspace.app (Resend, which sends the app's email) or the Resend records on whyspace.app itself (the root MX, `send`, `rsend` and `resend._domainkey`), which receive support@whyspace.app into a Resend inbox.
 
 ## Rules
 
