@@ -34,7 +34,7 @@ Next.js 16 (App Router, Turbopack, Cache Components), React 19, TypeScript, Tail
 
 - `app/`: pages. `app/page.tsx` is the landing page, `app/download/page.tsx` the download page.
 - `components/ui/`: shadcn components from the Base UI registry. Use one before making a new one. Links styled as buttons use `<Button nativeButton={false} render={<a href=… />}>` (Base UI's `render`, not Radix's `asChild`).
-- `components/brand/`: the logo, the painted w (`WhyspaceLockup`, `WhyspaceIcon`), with `logo-art.ts` and the paint pictures copied from the app's `src/renderer/src/components/brand/`. Change the artwork there first, then copy it here. At 32 px and under the icon draws as the flat trace (`flat`). `app/icon.svg` is the app's `src/renderer/public/favicon.svg`.
+- `components/brand/`: the logo, the painted w (`WhyspaceLockup`, `WhyspaceIcon`), with `logo-art.ts` and the paint pictures copied from the app's `src/renderer/src/components/brand/`. Change the artwork there first, then copy it here. At 32 px and under the icon draws as the flat trace (`flat`). `app/icon.svg` is the app's `src/renderer/public/favicon.svg`, and `app/favicon.ico`, `app/icon1.png` and `app/apple-icon.png` are the app's `favicon.ico`, `icon-192.png` and `apple-touch-icon.png`.
 - `components/site-header.tsx`: the nav, and `APP_URL`.
 
 ## Design
