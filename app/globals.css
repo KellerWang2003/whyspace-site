@@ -131,23 +131,3 @@
     border-radius: var(--button-radius);
   }
 }
-
-/* Painted threads draw themselves in once (components/brand/threads.tsx). */
-@keyframes ws-draw {
-  from {
-    stroke-dashoffset: 100;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-.ws-draw {
-  stroke-dasharray: 100 100;
-  animation: ws-draw 1.8s cubic-bezier(0.33, 1, 0.68, 1) both;
-}
-@media (prefers-reduced-motion: reduce) {
-  .ws-draw {
-    animation: none;
-    stroke-dasharray: none;
-  }
-}
