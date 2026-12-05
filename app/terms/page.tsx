@@ -17,7 +17,7 @@ export default function TermsPage() {
 
       <h2>Your account</h2>
       <ul>
-        <li>You need to be at least <Fact name="minAge" /> to use Whyspace.</li>
+        <li>You need to be at least <Fact name="minAge" /> to use Whyspace, or older if the law where you live requires it.</li>
         <li>Use your real name and an email address you control.</li>
         <li>
           Keep your password safe. You&rsquo;re responsible for what happens in your account, including what the AI

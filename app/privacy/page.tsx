@@ -15,7 +15,7 @@ export default function PrivacyPage() {
       <p>
         Whyspace keeps what your team decided and why. This policy explains what we collect to do that, how we
         use it, who else handles it, and the choices you have. <Fact name="entity" /> runs Whyspace, and
-        &ldquo;we&rdquo; in this policy means us.
+        &ldquo;we&rdquo; in this policy means <Fact name="entity" />.
       </p>
       <p>
         It covers the Whyspace app on the web and on your computer, this website, and the connector that AI
