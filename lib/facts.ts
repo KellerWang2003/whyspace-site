@@ -4,7 +4,7 @@ export const FACTS = {
   /** Who runs Whyspace: a company's legal name, or a person's name. */
   entity: null as string | null,
   /** Where people write for support, privacy and security. */
-  email: null as string | null,
+  email: "support@whyspace.app" as string | null,
   /** How soon an account is deleted after someone asks, like "30 days". */
   deleteWithin: null as string | null,
   /** The youngest age someone can use Whyspace at, like "16". */
