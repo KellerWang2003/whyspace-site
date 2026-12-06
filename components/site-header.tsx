@@ -1,7 +1,7 @@
 import Link from "next/link"
 import { ChevronDown, Menu } from "lucide-react"
 import { WhyspaceLockup } from "@/components/brand/logo"
-import { Button } from "@/components/ui/button"
+import { AccountButtons, AccountMenuLink } from "@/components/account-buttons"
 import { APP_URL, NAV, type NavGroup, type NavLink } from "@/lib/site"
 
 export { APP_URL }
@@ -47,12 +47,7 @@ export function SiteHeader() {
           )}
         </nav>
         <div className="ml-auto flex items-center gap-2">
-          <Button variant="outline" className="hidden sm:inline-flex" nativeButton={false} render={<a href={APP_URL} />}>
-            Sign in
-          </Button>
-          <Button nativeButton={false} render={<Link href="/download" />}>
-            Download
-          </Button>
+          <AccountButtons />
           <details className="group relative lg:hidden">
             <summary className="flex size-9 cursor-pointer list-none items-center justify-center rounded-md hover:bg-muted [&::-webkit-details-marker]:hidden">
               <Menu strokeWidth={1.5} className="size-5" />
@@ -78,9 +73,7 @@ export function SiteHeader() {
               <Link href="/demo" className="block rounded-md px-3 py-2 type-body hover:bg-muted">
                 Request a demo
               </Link>
-              <a href={APP_URL} className="block rounded-md px-3 py-2 type-body hover:bg-muted sm:hidden">
-                Sign in
-              </a>
+              <AccountMenuLink />
             </div>
           </details>
         </div>
