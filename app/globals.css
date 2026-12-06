@@ -82,12 +82,20 @@
   --text-prose--line-height: 1.75rem;
   --text-body: 0.875rem;
   --text-body--line-height: 1.25rem;
+  --text-heading: 1.25rem;
+  --text-heading--line-height: 1.625rem;
 }
 @utility type-hero {
   font-family: var(--font-serif);
   font-size: var(--text-hero);
   line-height: var(--text-hero--line-height);
   letter-spacing: var(--text-hero--letter-spacing);
+  font-weight: 400;
+}
+@utility type-heading {
+  font-family: var(--font-serif);
+  font-size: var(--text-heading);
+  line-height: var(--text-heading--line-height);
   font-weight: 400;
 }
 @utility type-display {
@@ -129,5 +137,54 @@
   }
   [data-slot="button"] {
     border-radius: var(--button-radius);
+  }
+}
+
+/* The logo strip: a row that loops sideways (two copies, moved by half), fading at both ends. */
+@theme {
+  --animate-marquee: marquee 40s linear infinite;
+  --marquee-fade: 6rem;
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+@utility edge-fade {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black var(--marquee-fade),
+    black calc(100% - var(--marquee-fade)),
+    transparent
+  );
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+/* The dot beside someone working now: it breathes, like the app's nav. */
+@theme {
+  --animate-breathe: breathe 2.4s ease-in-out infinite;
+  @keyframes breathe {
+    0%,
+    100% {
+      opacity: 0.35;
+      transform: scale(0.8);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-breathe {
+    animation: none;
   }
 }

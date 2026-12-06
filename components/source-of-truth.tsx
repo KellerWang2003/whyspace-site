@@ -76,14 +76,6 @@ function Flow({ W, H, paths }: { W: number; H: number; paths: string[] }) {
   )
 }
 
-function SideLabel({ x, y, W, H, children, right }: { x: number; y: number; W: number; H: number; children: React.ReactNode; right?: boolean }) {
-  return (
-    <Box x={x} y={y} w={280} h={30} W={W} H={H} className={cn("type-prose font-medium", right && "text-right")}>
-      {children}
-    </Box>
-  )
-}
-
 function DecisionsWindow() {
   return (
     <div className="flex size-full flex-col rounded-2xl border-2 border-foreground bg-background p-6">
@@ -141,8 +133,6 @@ function HubWide() {
   return (
     <div className="relative hidden lg:block" style={{ aspectRatio: `${W} / ${H}` }}>
       <Flow W={W} H={H} paths={paths} />
-      <SideLabel x={0} y={20} W={W} H={H}>Feeding in</SideLabel>
-      <SideLabel x={W - 280} y={20} W={W} H={H} right>Drawing from</SideLabel>
       {IN.map(([icon, n, l, tone], i) => (
         <Box key={n} x={0} y={ys[i]} w={pw} h={ph} W={W} H={H}>
           <Pill icon={icon} name={n} line={l} tone={tone} />

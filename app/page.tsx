@@ -15,6 +15,9 @@ import { cn } from "cn"
 import { ClosingBand, CtaButtons, FaqList, PageShell, Section, Visual } from "@/components/mid"
 import { HOME_FAQ } from "@/lib/site"
 import { SourceOfTruthHub } from "@/components/source-of-truth"
+import { TOOL_MARKS } from "@/lib/tool-marks"
+import { BoardMock } from "@/components/board-mock"
+import { ToolMark } from "@/components/tool-mark"
 
 // Mid-fidelity homepage. The three selling points each get their own layout (a hub, a day and night
 // split, a strip of projects), then a bento grid of everything else, then proof, pricing and questions.
@@ -76,15 +79,20 @@ function Hero() {
 }
 
 function WorksWith() {
+  // Two copies side by side, so moving the row by half loops without a seam.
+  const marks = [...TOOL_MARKS, ...TOOL_MARKS]
   return (
-    <section className="border-y">
-      <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-6 px-6 py-10 md:flex-row md:justify-between">
-        <p className="type-body text-muted-foreground">Works with the AI tools your team already uses.</p>
-        <div className="flex flex-wrap justify-center gap-3">
-          {Array.from({ length: 7 }, (_, i) => (
-            <div key={i} className="h-9 w-24 rounded-md bg-muted" />
+    <section className="border-y py-10">
+      <p className="text-center type-body text-muted-foreground">Works with the AI tools your team already uses.</p>
+      <div className="mx-auto mt-8 max-w-6xl overflow-hidden edge-fade">
+        <ul className="flex w-max animate-marquee items-center">
+          {marks.map((m, i) => (
+            <li key={i} aria-hidden={i >= TOOL_MARKS.length} className="flex items-center gap-3 px-8">
+              <ToolMark name={m.name} className="size-7" />
+              <span className="type-prose font-medium whitespace-nowrap">{m.name}</span>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   )
@@ -173,45 +181,19 @@ function Bobbin() {
 
 // Point 3: Today on the left, a strip of project cards running off the right edge.
 function Projects() {
-  const projects = ["Mobile app", "Website", "Onboarding", "Launch"]
   return (
-    <Section id="projects" tone="layer" className="overflow-hidden">
-      <div className="grid gap-12 lg:grid-cols-5">
-        <div className="lg:col-span-2">
-          <h2 className="type-display text-balance">See every project at a glance.</h2>
-          <p className="mt-4 type-prose text-balance text-muted-foreground">
-            Today gathers what needs you from every project, and each project tells you where it stands.
-          </p>
-          <div className="mt-8 rounded-xl border bg-background p-4">
-            <p className="type-body font-medium">Needs you</p>
-            <ul className="mt-3 space-y-2">
-              {projects.slice(0, 3).map((p) => (
-                <li key={p} className="flex items-center gap-3 rounded-md bg-muted px-3 py-2 type-body">
-                  <span className="size-2 rounded-full bg-foreground" />
-                  <span className="text-muted-foreground">{p}</span>
-                  <span className="ml-auto h-2 w-24 rounded-full bg-border" />
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="mt-8">
-            <MoreLink href="/projects">See projects</MoreLink>
-          </div>
-        </div>
-        <div className="flex gap-4 lg:col-span-3 lg:-mr-48">
-          {projects.map((p, i) => (
-            <div key={p} className={cn("flex w-64 shrink-0 flex-col rounded-xl border bg-background p-4", i % 2 === 1 && "mt-10")}>
-              <div className="aspect-4/3 rounded-lg bg-muted" />
-              <p className="mt-4 type-prose font-medium">{p}</p>
-              <p className="mt-1 type-body text-muted-foreground">Two sentences on what changed since you were last here.</p>
-              <div className="mt-4 flex -space-x-2">
-                {Array.from({ length: 3 }, (_, j) => (
-                  <span key={j} className="size-7 rounded-full border-2 border-background bg-border" />
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
+    <Section id="projects" tone="layer">
+      <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
+        <h2 className="type-display text-balance">See every project at a glance.</h2>
+        <p className="type-prose text-balance text-muted-foreground">
+          What changed today, what needs you and who is on what, for every project you&apos;re working on.
+        </p>
+      </div>
+      <div className="mt-12">
+        <BoardMock />
+      </div>
+      <div className="mt-8">
+        <MoreLink href="/projects">See projects</MoreLink>
       </div>
     </Section>
   )
