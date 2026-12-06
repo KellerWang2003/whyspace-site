@@ -26,7 +26,7 @@ export default function DownloadPage() {
       <main className="flex flex-1 flex-col pb-32">
         <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-6 pt-16 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <h1 className="type-display text-balance">See every decision the moment it happens.</h1>
+            <h1 className="type-display text-balance">Keep Whyspace beside every app you use.</h1>
             <DesktopDownload className="mt-10" />
           </div>
           <DesktopScene className="hidden aspect-4/3 sm:block lg:col-span-7" />
