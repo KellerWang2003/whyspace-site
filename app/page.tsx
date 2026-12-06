@@ -42,14 +42,12 @@ function MoreLink({ href, children }: { href: string; children: React.ReactNode 
 function Hero() {
   return (
     <section className="overflow-hidden">
-      <div className="mx-auto grid w-full max-w-6xl gap-10 px-6 pt-20 sm:pt-28 lg:grid-cols-5 lg:items-end">
-        <div className="lg:col-span-3">
-          <h1 className="type-display text-balance sm:type-hero">Your team&apos;s decisions, available to every agent.</h1>
-          <CtaButtons className="mt-10" />
-        </div>
-        <p className="type-prose text-balance text-muted-foreground lg:col-span-2 lg:pb-2">
+      <div className="mx-auto flex w-full max-w-4xl flex-col items-center px-6 pt-20 text-center sm:pt-28">
+        <h1 className="type-display text-balance sm:type-hero">Your team&apos;s decisions, available to every agent.</h1>
+        <p className="mt-6 max-w-lg type-prose text-balance text-muted-foreground">
           Whyspace turns everyday chats with AI into one source of truth for your team.
         </p>
+        <CtaButtons center className="mt-10" />
       </div>
       {/* A collage: the app in the middle, agents' chats overlapping its edges. */}
       <div className="relative mx-auto mt-16 w-full max-w-6xl px-6 pb-24">
@@ -71,7 +69,7 @@ function Hero() {
         />
         <Box
           className="absolute -right-2 bottom-8 hidden w-64 flex-col items-start gap-2 p-4 text-left md:flex lg:-right-10"
-          label="Another agent: &quot;Your team decided blue, so I'll use it.&quot;"
+          label="Another agent: &quot;The beta launches March 3, so I'll plan for it.&quot;"
         />
       </div>
     </section>
