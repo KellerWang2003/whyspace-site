@@ -4,9 +4,12 @@ import { Button } from "@/components/ui/button"
 
 export const metadata: Metadata = { title: "Download · Whyspace" }
 
-// No installers are published yet; each desktop row turns into a link when its build is up.
+// The Mac app is the newest GitHub Release on this repo (whyspace-app's electron-builder makes it).
+// The others turn into links when their builds are up.
+const MAC_DMG = "https://github.com/KellerWang2003/whyspace-site/releases/latest/download/Whyspace.dmg"
+
 const PLATFORMS: { name: string; href?: string }[] = [
-  { name: "macOS" },
+  { name: "macOS", href: MAC_DMG },
   { name: "Windows" },
   { name: "Linux" },
 ]
