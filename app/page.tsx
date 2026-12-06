@@ -14,6 +14,7 @@ import {
 import { cn } from "cn"
 import { ClosingBand, CtaButtons, FaqList, PageShell, Section, Visual } from "@/components/mid"
 import { HOME_FAQ } from "@/lib/site"
+import { SourceOfTruthHub } from "@/components/source-of-truth"
 
 // Mid-fidelity homepage. The three selling points each get their own layout (a hub, a day and night
 // split, a strip of projects), then a bento grid of everything else, then proof, pricing and questions.
@@ -89,35 +90,27 @@ function WorksWith() {
   )
 }
 
-// Point 1: one decision in the middle, every teammate and agent around it.
+// Point 1: Whyspace in the middle; tools feed decisions in, teammates and tools draw from them.
+const TRUTH_POINTS = [
+  ["Saved as you chat", "Decisions are logged from the chats your team already has, with the why."],
+  ["Read by every agent", "Every AI tool on your team works from the same decisions."],
+  ["Asks before it goes against one", "An agent about to go against a decision stops and asks first."],
+]
+
 function SourceOfTruth() {
-  const around = ["Your AI chat", "Designer's AI chat", "Coding agent", "Your PM", "Your Bobbin", "Marketer's AI chat"]
   return (
-    <Section id="source-of-truth" tone="layer" className="text-center">
-      <h2 className="mx-auto max-w-3xl type-display text-balance">One source of truth for every teammate and agent.</h2>
-      <p className="mx-auto mt-4 max-w-xl type-prose text-balance text-muted-foreground">
-        Nobody explains the same decision twice, to a teammate or to an agent.
-      </p>
-      <div className="relative mx-auto mt-14 grid max-w-4xl grid-cols-2 gap-4 sm:grid-cols-3">
-        {around.slice(0, 3).map((a) => (
-          <Box key={a} label={a} className="h-24" />
-        ))}
-        <div className="col-span-2 flex flex-col items-center gap-3 rounded-xl border-2 border-foreground bg-background p-6 sm:col-span-3">
-          <span className="type-body text-muted-foreground">● Decided by your PM</span>
-          <p className="type-title">Launch the beta on March 3.</p>
-          <span className="type-body text-muted-foreground">Saved from an AI chat · read by 5 agents</span>
-        </div>
-        {around.slice(3).map((a) => (
-          <Box key={a} label={a} className="h-24" />
+    <Section id="source-of-truth">
+      <h2 className="max-w-3xl type-display text-balance">One source of truth for every teammate and agent.</h2>
+      <div className="mt-10 grid gap-8 md:grid-cols-3">
+        {TRUTH_POINTS.map(([t, l]) => (
+          <div key={t}>
+            <p className="type-prose font-medium">{t}</p>
+            <p className="mt-2 type-body text-muted-foreground">{l}</p>
+          </div>
         ))}
       </div>
-      <div className="mx-auto mt-10 flex max-w-3xl flex-wrap justify-center gap-x-8 gap-y-3">
-        {["Saved as you chat", "Read by every agent", "Stops before a clash"].map((b) => (
-          <span key={b} className="flex items-center gap-2 type-prose">
-            <Check strokeWidth={1.5} className="size-4" />
-            {b}
-          </span>
-        ))}
+      <div className="mt-14">
+        <SourceOfTruthHub />
       </div>
       <div className="mt-10">
         <MoreLink href="/decisions">See how decisions work</MoreLink>
