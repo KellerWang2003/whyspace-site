@@ -12,6 +12,11 @@
   --color-leaf: #6a854c;
   --color-rose-ink: #a8486a;
   --color-layer: #f0f0ec;
+  /* The sample project's color in the download page's pictures of the app (components/download). */
+  --color-sample-project: #6f8fb5;
+  /* A project's small square tile in those pictures, and the letter in it. */
+  --radius-tile: 0.25rem;
+  --text-tile: 0.5625rem;
 }
 
 :root {
@@ -82,6 +87,10 @@
   --text-prose--line-height: 1.75rem;
   --text-body: 0.875rem;
   --text-body--line-height: 1.25rem;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1rem;
+  --text-label--letter-spacing: 0.01em;
+  --text-label--font-weight: 500;
 }
 @utility type-hero {
   font-family: var(--font-serif);
@@ -115,6 +124,14 @@
   font-size: var(--text-body);
   line-height: var(--text-body--line-height);
   font-weight: 400;
+}
+
+@utility type-label {
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  letter-spacing: var(--text-label--letter-spacing);
+  font-weight: var(--text-label--font-weight);
 }
 
 @layer base {

@@ -1,46 +1,52 @@
 import type { Metadata } from "next"
-import { APP_URL, SiteHeader } from "@/components/site-header"
-import { Button } from "@/components/ui/button"
+import { SiteHeader } from "@/components/site-header"
+import { DesktopDownload, ShortcutKeys } from "@/components/download/desktop-download"
+import { AiChat, DesktopScene, Notice, Panel, Pill, SystemBar } from "@/components/download/desktop-scene"
 
 export const metadata: Metadata = { title: "Download · Whyspace" }
 
-// The Mac app is the newest GitHub Release on this repo (whyspace-app's electron-builder makes it).
-// Windows turns into a link when its build is up.
-const MAC_DMG = "https://github.com/KellerWang2003/whyspace-site/releases/latest/download/Whyspace.dmg"
+// The desktop app's page (Keller, Dec 6): like Notion's, the download for the visitor's computer under a big
+// title, and what only the desktop app does (the overlay over other apps) in pictures below.
 
-const PLATFORMS: { name: string; href?: string }[] = [
-  { name: "macOS", href: MAC_DMG },
-  { name: "Windows" },
-]
+function Feature({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div className="flex flex-col overflow-hidden rounded-3xl border">
+      <div aria-hidden className="relative h-72 overflow-hidden bg-muted">
+        {children}
+      </div>
+      <h2 className="p-6 type-title text-balance">{title}</h2>
+    </div>
+  )
+}
 
 export default function DownloadPage() {
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto flex w-full max-w-xl flex-1 flex-col px-6 pt-24 pb-32">
-        <h1 className="type-display text-balance">Download Whyspace</h1>
-        <ul className="mt-10 divide-y rounded-lg border">
-          {PLATFORMS.map((p) => (
-            <li key={p.name} className="flex items-center justify-between gap-4 px-5 py-4">
-              <span className="type-prose">{p.name}</span>
-              {p.href ? (
-                <Button nativeButton={false} render={<a href={p.href} />}>
-                  Download
-                </Button>
-              ) : (
-                <Button variant="secondary" disabled>
-                  Coming soon
-                </Button>
-              )}
-            </li>
-          ))}
-          <li className="flex items-center justify-between gap-4 px-5 py-4">
-            <span className="type-prose">Web</span>
-            <Button variant="outline" nativeButton={false} render={<a href={APP_URL} />}>
-              Open Whyspace
-            </Button>
-          </li>
-        </ul>
+      <main className="flex flex-1 flex-col pb-32">
+        <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-6 pt-16 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <h1 className="type-display text-balance sm:type-hero">See every decision the moment it happens.</h1>
+            <DesktopDownload className="mt-10" />
+          </div>
+          <DesktopScene className="hidden aspect-4/3 sm:block lg:col-span-7" />
+        </div>
+        <div className="mx-auto mt-24 grid w-full max-w-6xl gap-4 px-6 md:grid-cols-3">
+          <Feature title="It floats over your AI tools.">
+            <Panel clash={false} className="absolute top-8 right-16 origin-top-right scale-90" />
+            <Pill className="absolute top-12 right-4" />
+          </Feature>
+          <Feature title="It stops you before a clash.">
+            <AiChat className="absolute top-20 -left-6 h-64 w-80 opacity-60" />
+            <Notice className="absolute top-6 left-6 w-72" />
+          </Feature>
+          <Feature title="It’s one shortcut away.">
+            <SystemBar compact />
+            <div className="absolute inset-0 grid place-items-center">
+              <ShortcutKeys />
+            </div>
+          </Feature>
+        </div>
       </main>
     </>
   )
