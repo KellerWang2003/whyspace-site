@@ -63,7 +63,7 @@ function Hero() {
         </div>
         <Box
           className="absolute top-10 -left-2 hidden w-64 flex-col items-start gap-2 p-4 text-left md:flex lg:-left-10"
-          label="AI chat: &quot;Let's use blue for the end card.&quot; Saved to Whyspace."
+          label="AI chat: &quot;Let's launch the beta on March 3.&quot; Saved to Whyspace."
         />
         <Box
           className="absolute -right-2 bottom-8 hidden w-64 flex-col items-start gap-2 p-4 text-left md:flex lg:-right-10"
@@ -91,7 +91,7 @@ function WorksWith() {
 
 // Point 1: one decision in the middle, every teammate and agent around it.
 function SourceOfTruth() {
-  const around = ["Your AI chat", "Trevor's AI chat", "Coding agent", "Kelly", "Your Bobbin", "Design agent"]
+  const around = ["Your AI chat", "Designer's AI chat", "Coding agent", "Your PM", "Your Bobbin", "Marketer's AI chat"]
   return (
     <Section id="source-of-truth" tone="layer" className="text-center">
       <h2 className="mx-auto max-w-3xl type-display text-balance">One source of truth for every teammate and agent.</h2>
@@ -103,8 +103,8 @@ function SourceOfTruth() {
           <Box key={a} label={a} className="h-24" />
         ))}
         <div className="col-span-2 flex flex-col items-center gap-3 rounded-xl border-2 border-foreground bg-background p-6 sm:col-span-3">
-          <span className="type-body text-muted-foreground">● Decided by Trevor</span>
-          <p className="type-title">Use blue for the end card.</p>
+          <span className="type-body text-muted-foreground">● Decided by your PM</span>
+          <p className="type-title">Launch the beta on March 3.</p>
           <span className="type-body text-muted-foreground">Saved from an AI chat · read by 5 agents</span>
         </div>
         {around.slice(3).map((a) => (
@@ -126,7 +126,7 @@ function SourceOfTruth() {
   )
 }
 
-// Point 2: night on your side, day on Trevor's, your Bobbin answering across the line.
+// Point 2: night on your side, day on your teammate's, your Bobbin answering across the line.
 function Bobbin() {
   return (
     <section id="bobbin" className="scroll-mt-20">
@@ -143,11 +143,11 @@ function Bobbin() {
         <div className="flex min-h-96 flex-col gap-4 rounded-t-xl bg-foreground p-8 text-background md:rounded-l-xl md:rounded-tr-none">
           <span className="flex items-center gap-2 type-body">
             <Moon strokeWidth={1.5} className="size-4" />
-            2:14 AM in San Francisco
+            2:14 AM where you are
           </span>
           <p className="type-title">You&apos;re asleep.</p>
           <div className="mt-auto rounded-lg border border-background/20 p-4 type-body">
-            Your Bobbin: &quot;Keller decided on blue last week, because cats can&apos;t see red.&quot;
+            Your Bobbin: &quot;Yes, March 3. That was decided last week, once the payment bug was fixed.&quot;
           </div>
         </div>
         <div className="flex min-h-96 flex-col gap-4 rounded-b-xl border bg-background p-8 md:rounded-r-xl md:rounded-bl-none">
@@ -155,8 +155,8 @@ function Bobbin() {
             <Sun strokeWidth={1.5} className="size-4" />
             10:14 AM in London
           </span>
-          <p className="type-title">Trevor is working.</p>
-          <div className="mt-auto rounded-lg bg-muted p-4 type-body">Trevor: &quot;Should the app icon go blue too?&quot;</div>
+          <p className="type-title">Your teammate is working.</p>
+          <div className="mt-auto rounded-lg bg-muted p-4 type-body">Teammate: &quot;Is the beta still launching on March 3?&quot;</div>
         </div>
       </div>
       <div className="mx-auto grid w-full max-w-6xl gap-4 px-6 py-12 sm:grid-cols-3">
@@ -180,7 +180,7 @@ function Bobbin() {
 
 // Point 3: Today on the left, a strip of project cards running off the right edge.
 function Projects() {
-  const projects = ["Whiskr", "Recall", "Launch site", "Onboarding"]
+  const projects = ["Mobile app", "Website", "Onboarding", "Launch"]
   return (
     <Section id="projects" tone="layer" className="overflow-hidden">
       <div className="grid gap-12 lg:grid-cols-5">

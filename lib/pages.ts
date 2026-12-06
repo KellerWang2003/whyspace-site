@@ -26,7 +26,7 @@ export const BOBBIN: FeaturePageData = {
     {
       title: "It only answers from what you decided.",
       line: "Every answer says which decision it comes from. Anything else goes to you.",
-      visual: "Your Bobbin answering one question and passing another to you: \"I'll ask Keller.\"",
+      visual: "Your Bobbin answering one question and passing another to you: \"I'll pass this to them.\"",
     },
     {
       title: "It drafts your reply when you'd rather send it yourself.",
