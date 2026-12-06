@@ -12,7 +12,7 @@ import {
   TriangleAlert,
 } from "lucide-react"
 import { cn } from "cn"
-import { ClosingBand, CtaButtons, FaqList, PageShell, Section, Visual } from "@/components/mid"
+import { CtaButtons, FaqList, PageShell, Section, Visual } from "@/components/mid"
 import { HOME_FAQ } from "@/lib/site"
 import { SourceOfTruthHub } from "@/components/source-of-truth"
 import { TOOL_MARKS } from "@/lib/tool-marks"
@@ -270,21 +270,27 @@ function BentoCard({
   )
 }
 
-function Steps() {
-  const steps = [
-    ["Download Whyspace", "For Mac, Windows or the web."],
-    ["Connect your AI tool", "Paste one address into its connectors."],
-    ["Chat as usual", "Your decisions are saved as you go."],
-  ]
+// The close: a line that sells the download, the buttons, then the three steps as a quiet row under them.
+const STEPS = [
+  ["Download Whyspace", "For Mac, Windows or the web."],
+  ["Connect your AI tool", "Paste one address into its connectors."],
+  ["Chat as usual", "Your decisions are saved as you go."],
+]
+
+function Closing() {
   return (
-    <Section id="how-it-works" className="py-16 sm:py-16">
-      <ol className="grid gap-8 md:grid-cols-3">
-        {steps.map(([t, l], i) => (
-          <li key={t} className="flex gap-4">
-            <span className="type-display text-muted-foreground">{i + 1}</span>
-            <div className="pt-2">
-              <p className="type-prose font-medium">{t}</p>
-              <p className="mt-1 type-body text-muted-foreground">{l}</p>
+    <Section id="get-started" tone="layer" className="text-center">
+      <h2 className="mx-auto max-w-2xl type-display text-balance">Bring your team&apos;s decisions into every chat.</h2>
+      <CtaButtons center className="mt-8" />
+      <ol className="mx-auto mt-16 grid max-w-4xl gap-8 border-t pt-10 text-left md:grid-cols-3">
+        {STEPS.map(([t, l], i) => (
+          <li key={t} className="flex gap-3">
+            <span className="flex size-6 shrink-0 items-center justify-center rounded-full border type-body text-muted-foreground">
+              {i + 1}
+            </span>
+            <div>
+              <p className="type-body font-medium">{t}</p>
+              <p className="mt-0.5 type-body text-muted-foreground">{l}</p>
             </div>
           </li>
         ))}
@@ -321,16 +327,8 @@ export default function Home() {
       <Bobbin />
       <Projects />
       <Bento />
-      <Steps />
       <Testimonials />
-      <Section id="pricing" className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
-        <div>
-          <h2 className="type-display">Start free.</h2>
-          <p className="mt-2 type-prose text-muted-foreground">Move to a paid plan when your team grows.</p>
-        </div>
-        <MoreLink href="/pricing">See pricing</MoreLink>
-      </Section>
-      <Section id="faq" tone="layer" className="grid gap-12 lg:grid-cols-3">
+      <Section id="faq" className="grid gap-12 lg:grid-cols-3">
         <div>
           <h2 className="type-display">Questions</h2>
           <div className="mt-6">
@@ -341,7 +339,7 @@ export default function Home() {
           <FaqList items={HOME_FAQ} />
         </div>
       </Section>
-      <ClosingBand title="Bring your team's decisions into every chat." />
+      <Closing />
     </PageShell>
   )
 }
