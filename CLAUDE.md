@@ -53,7 +53,7 @@ The same look as the app: a paper page, Geist Serif titles, Instrument Sans text
 ## Site structure
 
 - One landing page: hero, a look at the app, how it works, FAQ, close. Pricing stays a section until prices are real. The nav links (How it works, FAQ, Pricing) point at those sections.
-- A download page: macOS, Windows and Linux say "Coming soon" until their installers are published (the app builds them with electron-builder), and Web opens the app.
+- A download page: macOS downloads `Whyspace.dmg` from the newest GitHub Release on this repo (whyspace-app builds it, signed and notarized, and the app's updates read the same releases, so each one carries the DMG, the zip and `latest-mac.yml`). Windows and Linux say "Coming soon" until their installers are published, and Web opens the app.
 - Nav: Open Whyspace (secondary) and Download (primary) on the right.
 - Privacy (`/privacy`), terms (`/terms`), support (`/support`) and connecting AI tools (`/help/connect`): AI tool directories ask for all four before they list the connector, and link to them, so their addresses stay put. The privacy policy's "What AI tools receive" names every field the connector sends back (whyspace-app: `connector/src/server.ts` and the database's `*_for_tools` functions), because ChatGPT's review turns away a connector that returns personal data the policy doesn't name: change the two together. The help page's menu paths match the app's Connect dialog (`lib/tools.ts`, `PROVIDERS`).
 - No feature pages unless Keller asks.
