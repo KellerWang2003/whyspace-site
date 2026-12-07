@@ -92,30 +92,20 @@ export function FeaturesStory() {
   )
 }
 
-const STEPS = ["Download Whyspace", "Connect your AI tool", "Chat as usual"]
-
 // The close, as one card that pulls the eye (Keller, Dec 6): the valley the page opened on, seen from further
-// back, with the thread tied in a bow, the line, the download, and the three steps standing on its hills. Other
-// pages end on the same card, with their own line.
+// back, with the thread tied in a bow, the line and the download. No steps under it (Keller, Dec 7). Other pages
+// end on the same card, with their own line.
 export function ClosingStory({ title = "Bring your team’s decisions into every chat." }: { title?: string }) {
   return (
     <section className="pb-section">
       <div className={PAGE}>
-        <div className="relative isolate overflow-hidden rounded-card px-6 pt-14 pb-16 text-center sm:pt-20 sm:pb-24">
+        <div className="relative isolate overflow-hidden rounded-card px-6 pt-14 pb-36 text-center sm:pt-20 sm:pb-64">
           <Watercolor low seed={7} className="-z-10" />
           <Reveal>
             <ThreadBow draw className="mx-auto h-24 w-full max-w-2xl" />
           </Reveal>
           <h2 className="mx-auto mt-4 max-w-5xl type-hero text-balance">{title}</h2>
           <Cta onPaint className="mt-10" />
-          <ol className="mx-auto mt-20 flex max-w-4xl flex-wrap justify-center gap-3 sm:mt-28">
-            {STEPS.map((s, i) => (
-              <li key={s} className="flex items-center gap-2.5 rounded-full bg-paper py-2 pr-5 pl-2 type-subhead font-normal">
-                <span className="flex size-7 items-center justify-center rounded-full bg-leaf-wash type-label">{i + 1}</span>
-                {s}
-              </li>
-            ))}
-          </ol>
         </div>
       </div>
     </section>
