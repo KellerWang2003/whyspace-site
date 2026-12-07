@@ -11,7 +11,10 @@ import { BobbinFace } from "@/components/story/bobbin-face"
 import { PAGE } from "@/components/story/layout"
 
 // `steps` are how far down the picture shows at each beat, in the picture's own pixels (its last is all of it).
-type Feature = { id: string; title: string; line: string; w: number; h: number; steps: number[]; alt: string }
+// `phone` is the same screen taken in a narrow window (public/app-shots/bobbin-<id>-phone.webp, PHONE wide), with
+// as many steps: a phone shows that one instead of the wide window shrunk down too small to read.
+type Feature = { id: string; title: string; line: string; w: number; h: number; steps: number[]; phone: number[]; alt: string }
+const PHONE = { w: 440, h: 508 }
 
 const FEATURES: Feature[] = [
   {
@@ -21,6 +24,7 @@ const FEATURES: Feature[] = [
     w: 648,
     h: 540,
     steps: [111, 232, 283, 540],
+    phone: [108, 227, 280, 508],
     alt: "Whyspace: asking your Bobbin why sign-up only asks for an email. It answers from the decision, and shows it.",
   },
   {
@@ -30,6 +34,7 @@ const FEATURES: Feature[] = [
     w: 672,
     h: 560,
     steps: [110, 211, 396, 560],
+    phone: [115, 220, 399, 508],
     alt: "Whyspace: you say where pricing goes in a team chat, and your Bobbin logs it as a decision under your message.",
   },
   {
@@ -39,6 +44,7 @@ const FEATURES: Feature[] = [
     w: 636,
     h: 530,
     steps: [61, 281, 530],
+    phone: [46, 293, 508],
     alt: "Whyspace: a project's Home, where your Bobbin sums up what changed since you were last there.",
   },
 ]
@@ -49,6 +55,26 @@ const STEP_MS = 1400
 const REST_MS = 3000
 const lengthOf = (f: Feature) => FIRST_MS + (f.steps.length - 1) * STEP_MS + REST_MS
 const stepAt = (f: Feature, t: number) => (t < FIRST_MS ? 0 : Math.min(f.steps.length - 1, 1 + Math.floor((t - FIRST_MS) / STEP_MS)))
+
+// A picture of the app with a cover over what hasn't happened yet: the app's own paper, with a soft top edge. The
+// cover is a new one each time the picture starts playing (the key), so it starts from the top instead of sliding
+// back up.
+function Uncover({ src, w, h, shown, playing, alt, className }: { src: string; w: number; h: number; shown: number; playing: boolean; alt: string; className?: string }) {
+  return (
+    <div className={cn("relative overflow-hidden", className)} style={{ aspectRatio: `${w} / ${h}` }}>
+      <Image src={src} alt={alt} width={w} height={h} unoptimized className="size-full" />
+      <span
+        key={playing ? "playing" : "resting"}
+        aria-hidden
+        className={cn(
+          "absolute inset-0 bg-paper ease-settle before:absolute before:inset-x-0 before:bottom-full before:h-5 before:bg-linear-to-b before:from-paper/0 before:to-paper motion-reduce:transition-none",
+          playing ? "transition-transform duration-700" : "transition-none",
+        )}
+        style={{ transform: `translateY(${((shown / h) * 100).toFixed(2)}%)` }}
+      />
+    </div>
+  )
+}
 
 export function BobbinStory() {
   const [active, setActive] = useState(0)
@@ -147,12 +173,14 @@ export function BobbinStory() {
         onPointerLeave={() => (clock.current.held = false)}
       >
         <CardWash color="lavender" seed={9} />
-        <div className="relative overflow-hidden rounded-window border border-border bg-paper" style={{ aspectRatio: "6 / 5" }}>
+        <div
+          className="relative aspect-6/5 overflow-hidden rounded-window border border-border bg-paper max-md:aspect-(--phone)"
+          style={{ "--phone": `${PHONE.w} / ${PHONE.h}` } as React.CSSProperties}
+        >
           {FEATURES.map((f, i) => {
             const on = i === active
-            // A picture that isn't playing shows whole, so it fades out as it was. Its cover is a new one each
-            // time it starts playing (the key), so it starts from the top instead of sliding back up.
-            const shown = f.steps[on && !still ? step : f.steps.length - 1]
+            // A picture that isn't playing shows whole, so it fades out as it was.
+            const at = on && !still ? step : f.steps.length - 1
             return (
               <div
                 key={f.id}
@@ -162,19 +190,8 @@ export function BobbinStory() {
                 aria-hidden={!on}
                 className={cn("absolute inset-0 transition-opacity duration-500 motion-reduce:transition-none", on ? "opacity-100" : "opacity-0")}
               >
-                <div className="relative overflow-hidden" style={{ aspectRatio: `${f.w} / ${f.h}` }}>
-                  <Image src={`/app-shots/bobbin-${f.id}.webp`} alt={f.alt} width={f.w} height={f.h} unoptimized className="size-full" />
-                  {/* The cover over what hasn't happened yet: the app's own paper, with a soft top edge. */}
-                  <span
-                    key={on ? "playing" : "resting"}
-                    aria-hidden
-                    className={cn(
-                      "absolute inset-0 bg-paper ease-settle before:absolute before:inset-x-0 before:bottom-full before:h-5 before:bg-linear-to-b before:from-paper/0 before:to-paper motion-reduce:transition-none",
-                      on ? "transition-transform duration-700" : "transition-none",
-                    )}
-                    style={{ transform: `translateY(${((shown / f.h) * 100).toFixed(2)}%)` }}
-                  />
-                </div>
+                <Uncover src={`/app-shots/bobbin-${f.id}.webp`} w={f.w} h={f.h} shown={f.steps[at]} playing={on} alt={f.alt} className="max-md:hidden" />
+                <Uncover src={`/app-shots/bobbin-${f.id}-phone.webp`} w={PHONE.w} h={PHONE.h} shown={f.phone[at]} playing={on} alt={f.alt} className="md:hidden" />
               </div>
             )
           })}
