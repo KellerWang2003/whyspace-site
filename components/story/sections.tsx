@@ -4,7 +4,7 @@ import { cn } from "cn"
 import { Wash } from "@/components/brand/paint"
 import { ThreadBow, ThreadCarry } from "@/components/brand/thread-art"
 import { Reveal } from "@/components/reveal"
-import { AppShot, SHOT_H, SHOT_W } from "@/components/story/app-shot"
+import { AppShot, NEAR, SHOT_H, SHOT_W } from "@/components/story/app-shot"
 import { Fit } from "@/components/story/fit"
 import { PAGE, WASH_SOFT_TOP } from "@/components/story/layout"
 import { Cta } from "@/components/story/cta"
@@ -42,7 +42,7 @@ export function ProjectsStory() {
       <Wash color="apricot" corner="top-right" seed={6} className={WASH_SOFT_TOP} />
       <h2 className="mx-auto max-w-3xl px-6 text-center type-display-xl text-balance">Keep up with every project, and every agent.</h2>
       <Reveal className={cn(PAGE, "mt-16")}>
-        <Fit width={SHOT_W} height={SHOT_H}>
+        <Fit width={SHOT_W} height={SHOT_H} near={NEAR.board}>
           <AppShot shot="board" alt="Whyspace: the Projects overview, with what changed today in each project" />
         </Fit>
       </Reveal>

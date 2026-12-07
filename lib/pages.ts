@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import type { WashColor } from "@/components/brand/paint"
 import type { Shot } from "@/components/story/app-shot"
+import type { Near } from "@/components/story/fit"
 import type { CardData } from "@/components/story/page-kit"
 import type { Snippet } from "@/components/story/tool-snippet"
 import type { Qa } from "@/lib/site"
@@ -11,7 +12,7 @@ import type { Qa } from "@/lib/site"
 
 /** A page's first picture: a whole window of the app (with two AI tools working from it `beside` it), a dialog
     of it, or the night Bobbin answers in. */
-export type FirstPicture = { window: Shot; alt: string; beside?: [Snippet, Snippet] } | { dialog: string; w: number; h: number; alt: string } | { night: true }
+export type FirstPicture = { window: Shot; alt: string; beside?: [Snippet, Snippet] } | { dialog: string; w: number; h: number; alt: string; near?: Near } | { night: true }
 
 export type FeaturePageData = {
   name: string
@@ -112,7 +113,8 @@ export const AI_TOOLS: FeaturePageData = {
   color: "rose",
   title: "Works with the AI tools your team already uses.",
   line: "Connect once, and every chat can read and save your team’s decisions.",
-  first: { dialog: "connectors", w: 1104, h: 664, alt: "Whyspace settings: a Connect button beside each AI tool." },
+  // A phone shows the list of tools and their buttons, without the settings' own nav.
+  first: { dialog: "connectors", w: 1104, h: 664, alt: "Whyspace settings: a Connect button beside each AI tool.", near: { x: 352, w: 640 } },
   tools: true,
   cards: [
     {

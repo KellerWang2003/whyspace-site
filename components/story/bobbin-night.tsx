@@ -9,13 +9,16 @@ import { useEffect, useRef } from "react"
 import { Moon, Sun } from "lucide-react"
 import { cn } from "cn"
 import { BobbinFace, HOP, MINE } from "@/components/story/bobbin-face"
-import { Fit } from "@/components/story/fit"
+import { Fit, type Near } from "@/components/story/fit"
 import { PAGE } from "@/components/story/layout"
 import { Watercolor } from "@/components/story/watercolor"
 
 // The chat's picture (public/app-shots/bobbin-night.webp) in the app's own pixels, and how far down it shows at
 // each beat: nothing, her question, your Bobbin's answer, the decision it's from, why it answered, her thanks.
 const SHOT = { w: 672, h: 488, steps: [0, 75, 127, 284, 403, 488] }
+// A phone shows the chat near enough to read: the question, the answer and the decision fill the width, and the far
+// side of the decision's card runs off the edge.
+const NEAR: Near = { x: 8, w: 472 }
 const ALT = "Whyspace: at 23:42 a teammate asks how many projects the free plan keeps. Your Bobbin answers from your decision, because you were away, and she carries on."
 // When each beat happens, as progress through the scroll, and when the sun comes up.
 const BEATS = [0.03, 0.25, 0.49, 0.58, 0.7]
@@ -102,6 +105,17 @@ function Place({ initial, name, city, time, mine, className, children }: { initi
 const shot = (className: string, priority?: boolean) => (
   <Image src="/app-shots/bobbin-night.webp" alt={ALT} width={SHOT.w} height={SHOT.h} unoptimized priority={priority} className={className} />
 )
+
+// The finished chat on its own, for the still pictures.
+function StillChat({ priority }: { priority?: boolean }) {
+  return (
+    <div className="mx-auto mt-8 max-w-2xl">
+      <Fit width={SHOT.w} height={SHOT.h} near={NEAR}>
+        {shot("size-full md:rounded-window", priority)}
+      </Fit>
+    </div>
+  )
+}
 
 export function BobbinNight() {
   const section = useRef<HTMLElement>(null)
@@ -222,7 +236,7 @@ export function BobbinNight() {
           <Watercolor night className="-z-10" />
           <BobbinFace face={MINE} className="size-16" />
           <p className="mx-auto mt-4 max-w-xl type-title text-balance text-paper">{STILL}</p>
-          {shot("mx-auto mt-8 h-auto w-full max-w-2xl rounded-window")}
+          <StillChat />
         </div>
       </section>
     </>
@@ -251,7 +265,7 @@ export function NightScene({ className }: { className?: string }) {
       </div>
       <div className="px-4 pt-10 pb-4 text-center sm:px-10 sm:pb-10 md:hidden">
         <BobbinFace face={MINE} joy className="size-16" />
-        {shot("mx-auto mt-8 h-auto w-full max-w-2xl rounded-window")}
+        <StillChat priority />
       </div>
     </div>
   )

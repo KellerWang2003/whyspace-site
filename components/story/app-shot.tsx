@@ -1,5 +1,6 @@
 import Image from "next/image"
 import { cn } from "cn"
+import type { Near } from "@/components/story/fit"
 
 // Pictures of the app are real screenshots of the app itself, never drawings, so they always match its newest
 // design. They come from the app's own code running on test data with a generic team (Acme, Mobile app), taken
@@ -10,6 +11,18 @@ export const SHOT_H = 760
 
 /** The whole windows there are pictures of. */
 export type Shot = "home" | "decisions" | "board" | "chats"
+
+/** The part of each window a phone shows (see Fit's `near`): the part the picture is there for. */
+export const NEAR: Record<Shot, Near> = {
+  // The Decisions panel.
+  home: { x: 856, w: 408 },
+  // The table: the thread, the decision and its mark.
+  decisions: { x: 262, w: 600 },
+  // The first project, and the start of the next.
+  board: { x: 232, w: 440 },
+  // The conversation, up to the end of the decision's words.
+  chats: { x: 496, w: 520 },
+}
 
 export function AppShot({
   shot,

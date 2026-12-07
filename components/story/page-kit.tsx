@@ -8,7 +8,7 @@ import { CardWash, Wash, type WashColor } from "@/components/brand/paint"
 import { Faq } from "@/components/ds/blocks"
 import { Reveal } from "@/components/reveal"
 import { Cta } from "@/components/story/cta"
-import { Fit } from "@/components/story/fit"
+import { Fit, type Near } from "@/components/story/fit"
 import { PAGE } from "@/components/story/layout"
 import { ToolSnippet, type Snippet } from "@/components/story/tool-snippet"
 
@@ -65,9 +65,9 @@ export function Ground({ color, seed = 5, className, children }: { color: WashCo
 }
 
 /** A real screen that isn't a whole window (a dialog), at its own size, scaled to the width it's given. */
-export function ScreenShot({ shot, w, h, alt, priority }: { shot: string; w: number; h: number; alt: string; priority?: boolean }) {
+export function ScreenShot({ shot, w, h, alt, near, priority }: { shot: string; w: number; h: number; alt: string; near?: Near; priority?: boolean }) {
   return (
-    <Fit width={w} height={h}>
+    <Fit width={w} height={h} near={near}>
       <div className="relative overflow-hidden rounded-card bg-paper" style={{ width: w, height: h }}>
         <Image src={`/app-shots/${shot}.webp`} alt={alt} width={w} height={h} unoptimized priority={priority} className="absolute inset-0 size-full" />
         <div aria-hidden className="pointer-events-none absolute inset-0 rounded-card border" />

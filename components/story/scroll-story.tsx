@@ -27,6 +27,15 @@ const ROWS: [number, number][] = [
   [521, 51],
 ]
 
+// A phone has no room for the whole window at a size you can read, so it shows this much of the table across its
+// screen (the thread, the decision and its mark) and lets the rest of the window run off both edges.
+const NEAR = { x: 262, w: 600 }
+// Below this width the stage is laid out for a phone (Tailwind's md).
+const PHONE = 768
+
+// Where the lowest of the story's rows ends, with a little room under it.
+const LAST_ROW = Math.max(...ROWS.map(([top, h]) => top + h)) + 12
+
 const CARD_W = 264
 const CARD_H = 172
 
@@ -44,6 +53,9 @@ const SCATTER: [number, number, number][] = [
   [0.38, 0.12, -18],
 ]
 
+// The highest and lowest of those, to spread a phone's cards over the room it has.
+const FY = [Math.min(...SCATTER.map((c) => c[1])), Math.max(...SCATTER.map((c) => c[1]))]
+
 const clamp = (v: number) => Math.min(1, Math.max(0, v))
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
 const out = (t: number) => 1 - Math.pow(1 - t, 3)
@@ -54,27 +66,46 @@ const mix = (a: Pose, b: Pose, t: number): Pose => ({
   s: a.s + (b.s - a.s) * t,
 })
 
-function poses(vw: number, vh: number) {
-  const small = vw < 760
+// `under`: where each line of copy ends, from the top of the stage. A phone's lines run to three or four rows, so
+// its pictures are laid out in the room below them.
+function poses(vw: number, vh: number, under: number[]) {
+  const small = vw < PHONE
   const cols = small ? 2 : 4
   const rows = DECISIONS.length / cols
+  const below = (i: number) => (under[i] ?? vh * 0.3) + 20
   // The grid, in the middle of the screen under the line of copy.
-  const gs = Math.min(1, (vw - 48 - (cols - 1) * 16) / (cols * CARD_W), (vh * 0.5) / (rows * CARD_H))
+  const gs = Math.min(
+    1,
+    (vw - 48 - (cols - 1) * 16) / (cols * CARD_W),
+    small ? (vh - 20 - below(1)) / (rows * CARD_H + (rows - 1) * 24) : (vh * 0.5) / (rows * CARD_H),
+  )
   const gap = 24 * gs
   const gw = cols * CARD_W * gs + (cols - 1) * gap
   const gh = rows * CARD_H * gs + (rows - 1) * gap
-  const gy = vh * 0.1
-  // The window.
-  const ws = Math.min((vw - 48) / WIN_W, (vh * 0.64) / WIN_H, 1.1)
-  const wy = vh * 0.115
+  const gy = small ? below(1) + gh / 2 - vh / 2 : vh * 0.1
+  // The window: whole on a wide screen. On a phone it's near enough to read, shifted so NEAR is what shows, and as
+  // tall as fits the story's rows on the screen; the rest of it runs off the bottom.
+  const ws = small ? Math.min(vw / NEAR.w, (vh - 12 - below(2)) / LAST_ROW) : Math.min((vw - 48) / WIN_W, (vh * 0.64) / WIN_H, 1.1)
+  const wx = small ? (WIN_W / 2 - (NEAR.x + NEAR.w / 2)) * ws : 0
+  const wy = small ? below(2) + (WIN_H * ws) / 2 - vh / 2 : vh * 0.115
+  // A phone's last line is longer than the one before it, so the window moves down to make room for it.
+  const sink = small ? Math.max(0, (under[3] ?? 0) - (under[2] ?? 0)) : 0
+  // Where a phone's cards tumble: between the line of copy and the bottom of the screen.
+  const TUMBLE = 0.72
+  const high = below(0) + (CARD_H * TUMBLE) / 2
+  const low = vh - 8 - (CARD_H * TUMBLE) / 2
   return {
     ws,
+    wx,
     wy,
+    sink,
     cards: DECISIONS.map((_, i) => {
       const c = i % cols,
         r = Math.floor(i / cols)
       const [fx, fy, rot] = SCATTER[i]
-      const scatter: Pose = { x: fx * vw * (small ? 0.8 : 1), y: fy * vh + vh * 0.06, r: rot, s: small ? 0.72 : 1.25 }
+      const scatter: Pose = small
+        ? { x: fx * vw * 0.8, y: high + ((fy - FY[0]) / (FY[1] - FY[0])) * (low - high) - vh / 2, r: rot, s: TUMBLE }
+        : { x: fx * vw, y: fy * vh + vh * 0.06, r: rot, s: 1.25 }
       const start: Pose = { x: scatter.x + vw * 0.75, y: scatter.y + vh * 0.9, r: rot * 2.6 + 24, s: scatter.s * 1.5 }
       const grid: Pose = {
         x: -gw / 2 + (c + 0.5) * CARD_W * gs + c * gap,
@@ -86,7 +117,7 @@ function poses(vw: number, vh: number) {
       const [top, h] = ROWS[i]
       const fit = (h - 8) / CARD_H
       const win: Pose = {
-        x: (-WIN_W / 2 + TABLE.text + (CARD_W * fit) / 2) * ws,
+        x: wx + (-WIN_W / 2 + TABLE.text + (CARD_W * fit) / 2) * ws,
         y: wy + (-WIN_H / 2 + top + h / 2) * ws,
         r: 0,
         s: fit * ws,
@@ -135,7 +166,7 @@ function StoryCard({ d, i }: { d: StoryDecision; i: number }) {
 
 // Whyspace inside another AI tool, marked the same way as in the hero: the tool by name, whose chat it is, and a
 // chip with the w for what Whyspace did there.
-function AgentChat({ tool, who, ask, answer, clash, className }: { tool: string; who: string; ask: string; answer: string; clash?: boolean; className?: string }) {
+function AgentChat({ tool, who, ask, answer, clash, short, className }: { tool: string; who: string; ask: string; answer: string; clash?: boolean; short?: boolean; className?: string }) {
   return (
     <div data-agent className={cn("absolute w-80 overflow-hidden rounded-2xl border bg-paper text-left opacity-0", className)}>
       <div className="flex h-10 items-center gap-2 border-b px-4 type-body">
@@ -150,16 +181,24 @@ function AgentChat({ tool, who, ask, answer, clash, className }: { tool: string;
           {clash ? "Goes against a decision" : "Read from Whyspace"}
         </span>
         <p>{answer}</p>
-        <div className="flex items-center justify-between rounded-xl border px-3 py-2 text-muted-foreground">
-          Reply
-          <span className="grid size-6 place-items-center rounded-full bg-foreground text-paper">
-            <ArrowUp strokeWidth={1.5} className="size-3.5" />
-          </span>
-        </div>
+        {!short && (
+          <div className="flex items-center justify-between rounded-xl border px-3 py-2 text-muted-foreground">
+            Reply
+            <span className="grid size-6 place-items-center rounded-full bg-foreground text-paper">
+              <ArrowUp strokeWidth={1.5} className="size-3.5" />
+            </span>
+          </div>
+        )}
       </div>
     </div>
   )
 }
+
+// The two chats that read from the table: one plans from a decision, one stops before going against one.
+const AGENTS = [
+  { tool: "ChatGPT", who: "Marketer", ask: "Write the pricing page intro.", answer: "The free plan keeps three projects, so I’ll lead with that." },
+  { tool: "Codex", who: "Engineer", ask: "Add a phone number field to sign-up.", answer: "Before I do: your team decided sign-up asks for email only. Change that, or keep it?", clash: true },
+]
 
 export function ScrollStory({ still }: { still?: number }) {
   const section = useRef<HTMLElement>(null)
@@ -177,7 +216,17 @@ export function ScrollStory({ still }: { still?: number }) {
     const rows = [...st.querySelectorAll<HTMLElement>("[data-row]")]
     const win = st.querySelector<HTMLElement>("[data-window]")!
     const over = st.querySelector<HTMLElement>("[data-agents]")!
-    let P = poses(st.clientWidth, st.clientHeight)
+    const near = st.querySelector<HTMLElement>("[data-near]")!
+    const copy = st.querySelector<HTMLElement>("[data-lines]")!
+    const lay = () => {
+      const under = lines.map((l) => copy.offsetTop + l.offsetHeight)
+      // A phone's two chats start under their line, and shrink if the screen is too short for both.
+      const top = under[under.length - 1] + 20
+      near.style.top = `${top}px`
+      near.style.scale = String(Math.min(1, (st.clientHeight - top - 12) / Math.max(near.offsetHeight, 1)))
+      return poses(st.clientWidth, st.clientHeight, under)
+    }
+    let P = lay()
     let frame = 0
 
     const draw = () => {
@@ -206,9 +255,11 @@ export function ScrollStory({ still }: { still?: number }) {
       })
       const w = out(clamp((p - 0.5) / 0.14))
       win.style.opacity = String(w)
-      win.style.transform = `translate(-50%, -50%) translateY(${P.wy + (1 - w) * 60}px) scale(${P.ws * (0.94 + 0.06 * w)})`
+      const down = P.sink * ease(clamp((p - 0.79) / 0.05))
+      win.style.transform = `translate(-50%, -50%) translate(${P.wx}px, ${P.wy + down + (1 - w) * 60}px) scale(${P.ws * (0.94 + 0.06 * w)})`
       over.style.transform = `translate(-50%, -50%) translateY(${P.wy}px) scale(${P.ws})`
-      agents.forEach((el, i) => {
+      agents.forEach((el, n) => {
+        const i = n % AGENTS.length
         const t = out(clamp((p - 0.8 - i * 0.08) / 0.07))
         el.style.opacity = String(t)
         el.style.transform = `translateY(${(1 - t) * 28}px) scale(${0.94 + 0.06 * t})`
@@ -224,11 +275,13 @@ export function ScrollStory({ still }: { still?: number }) {
       if (!frame) frame = requestAnimationFrame(draw)
     }
     const size = () => {
-      P = poses(st.clientWidth, st.clientHeight)
+      P = lay()
       setCalm(reduce.matches)
       ask()
     }
     size()
+    // The lines of copy change height when their font arrives.
+    document.fonts.ready.then(size)
     addEventListener("scroll", ask, { passive: true })
     addEventListener("resize", size)
     reduce.addEventListener("change", size)
@@ -245,7 +298,7 @@ export function ScrollStory({ still }: { still?: number }) {
       <div ref={stage} className="sticky top-0 isolate h-svh overflow-hidden">
         <Wash color="apricot" corner="top-left" seed={5} className={WASH_SOFT_TOP} />
         <Wash color="sky" corner="bottom-right" seed={9} className={WASH_SOFT_BOTTOM} />
-        <div className="absolute inset-x-0 top-[14svh] z-10 px-page">
+        <div data-lines className="absolute inset-x-0 top-[14svh] z-10 px-page">
           {LINES.map(([, , text]) => (
             <p key={text} data-line className="absolute inset-x-0 mx-auto max-w-5xl px-6 text-center type-display-xl text-balance opacity-0">
               {text}
@@ -259,22 +312,14 @@ export function ScrollStory({ still }: { still?: number }) {
             ))}
           </AppShot>
         </div>
-        <div data-agents className="pointer-events-none absolute top-1/2 left-1/2 z-5" style={{ width: WIN_W, height: WIN_H }}>
-          <AgentChat
-            tool="ChatGPT"
-            who="Marketer"
-            ask="Write the pricing page intro."
-            answer="The free plan keeps three projects, so I'll lead with that."
-            className="-bottom-12 -left-24"
-          />
-          <AgentChat
-            clash
-            tool="Codex"
-            who="Engineer"
-            ask="Add a phone number field to sign-up."
-            answer="Before I do: your team decided sign-up asks for email only. Change that, or keep it?"
-            className="-right-24 -bottom-12"
-          />
+        <div data-agents className="pointer-events-none absolute top-1/2 left-1/2 z-5 max-md:hidden" style={{ width: WIN_W, height: WIN_H }}>
+          <AgentChat {...AGENTS[0]} className="-bottom-12 -left-24" />
+          <AgentChat {...AGENTS[1]} className="-right-24 -bottom-12" />
+        </div>
+        {/* On a phone the two chats sit over the table at their own size, one under the other. */}
+        <div data-near className="pointer-events-none absolute inset-x-4 top-[38svh] z-5 flex origin-top flex-col gap-3 md:hidden">
+          <AgentChat short {...AGENTS[0]} className="relative mr-8 w-auto" />
+          <AgentChat short {...AGENTS[1]} className="relative ml-8 w-auto" />
         </div>
         {DECISIONS.map((d, i) => (
           <StoryCard key={d.title} d={d} i={i} />

@@ -3,7 +3,7 @@
 // closes the page. What each page says and shows is in lib/pages.ts.
 import type { WashColor } from "@/components/brand/paint"
 import { LogoStrip } from "@/components/ds/logo-strip"
-import { AppShot, SHOT_H, SHOT_W } from "@/components/story/app-shot"
+import { AppShot, NEAR, SHOT_H, SHOT_W } from "@/components/story/app-shot"
 import { NightScene } from "@/components/story/bobbin-night"
 import { Fit } from "@/components/story/fit"
 import { StoryNav } from "@/components/story/nav"
@@ -35,7 +35,7 @@ function First({ picture, color }: { picture: FirstPicture; color: WashColor }) 
         {/* On a phone they stack: said in one tool, kept in Whyspace, read in another. */}
         <div className="mx-auto flex max-w-sm flex-col gap-3 md:hidden">
           <ToolSnippet {...left} className="w-full" />
-          <Fit width={SHOT_W} height={SHOT_H}>
+          <Fit width={SHOT_W} height={SHOT_H} near={NEAR[picture.window]}>
             {shot}
           </Fit>
           <ToolSnippet {...right} className="w-full" />
@@ -46,13 +46,13 @@ function First({ picture, color }: { picture: FirstPicture; color: WashColor }) 
   return (
     <Ground color={color}>
       {"window" in picture ? (
-        <Fit width={SHOT_W} height={SHOT_H}>
+        <Fit width={SHOT_W} height={SHOT_H} near={NEAR[picture.window]}>
           <AppShot shot={picture.window} alt={picture.alt} priority />
         </Fit>
       ) : (
         // A dialog shows near its own size, with the page's color around it.
         <div className="mx-auto max-w-5xl">
-          <ScreenShot shot={picture.dialog} w={picture.w} h={picture.h} alt={picture.alt} priority />
+          <ScreenShot shot={picture.dialog} w={picture.w} h={picture.h} alt={picture.alt} near={picture.near} priority />
         </div>
       )}
     </Ground>
