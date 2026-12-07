@@ -101,9 +101,9 @@ export function BobbinStory() {
             <BobbinFace key={t.label} face={t.face} label={t.label} className="size-10" />
           ))}
         </div>
-        <h2 className="mx-auto mt-7 max-w-3xl type-display-xl text-balance">Your Bobbin answers while you’re away.</h2>
+        <h2 className="mx-auto mt-7 max-w-3xl type-display-xl text-balance">Keep your product team running 24/7.</h2>
         <p className="mx-auto mt-4 max-w-2xl type-lead text-pretty text-muted-foreground">
-          Everyone on your team gets their own AI teammate. It learns from your decisions, and answers from them when you can’t.
+          Everyone on your team gets a Bobbin, their own AI teammate. It learns from your decisions, and answers for you while you’re away.
         </p>
       </div>
       <Reveal className="mt-14">
