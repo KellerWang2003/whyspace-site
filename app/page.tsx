@@ -7,8 +7,7 @@ export const metadata: Metadata = {
   description: "Whyspace turns everyday chats with AI into one source of truth for your team.",
 }
 
-// The homepage (Keller, Dec 6): a story told as you scroll, in components/story. The mid-fidelity homepage it
-// replaced is still at /home-midfi.
+// The homepage (Keller, Dec 6): a story told as you scroll, in components/story.
 export default function Home() {
   return (
     <>
