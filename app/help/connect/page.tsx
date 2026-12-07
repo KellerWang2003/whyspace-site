@@ -71,14 +71,13 @@ export default function ConnectPage() {
 
       <Tool id="claude">
         <ol>
-          <li>Press Add to Claude, or open Customize › Connectors › Add › Add custom connector and paste the address.</li>
-          <li>Press Add, then Connect.</li>
+          <li>Press Add to Claude to open Whyspace in Claude&rsquo;s directory, then press Connect.</li>
           <li>{ALLOW}</li>
           <li>In a chat, check that Whyspace is on under + › Connectors.</li>
         </ol>
         <p>
-          Every Claude plan can add it, and a Free plan has room for one custom connector. On Team and Enterprise,
-          an owner adds Whyspace for the organization first, and then each person connects. Once added, it works
+          Every Claude plan can add it. On Team and Enterprise, an owner adds Whyspace for the organization
+          first, and then each person connects. Once added, it works
           in Claude on the web, on your computer and on your phone.
         </p>
         <Buttons>
