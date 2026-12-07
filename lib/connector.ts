@@ -1,10 +1,8 @@
 // The address AI tools connect to, and the links that add it to a tool in one step.
 export const CONNECTOR_URL = "https://mcp.whyspace.app"
 
-const encoded = encodeURIComponent(CONNECTOR_URL)
-
-/** Opens Claude's Add custom connector dialog with Whyspace filled in (Claude's connector docs). */
-export const ADD_TO_CLAUDE = `https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Whyspace&connectorUrl=${encoded}`
+/** Whyspace's page in Claude's connector directory (listed Dec 7, 2026; the slug never changes), the same as the app's (lib/tools.ts). */
+export const ADD_TO_CLAUDE = "https://claude.ai/directory/connectors/whyspace"
 
 /** Opens Grok Build's desktop app with Whyspace filled in, the same link as the app's (lib/tools.ts). */
 export const ADD_TO_GROK_BUILD = `https://cursor.com/en-US/install-mcp?name=Whyspace&config=${encodeURIComponent(
