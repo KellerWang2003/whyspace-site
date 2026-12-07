@@ -25,4 +25,4 @@ export const FACT_BLANKS: Record<FactName, string> = {
 }
 
 /** The day these pages were last changed. */
-export const UPDATED = "December 5, 2026"
+export const UPDATED = "December 7, 2026"

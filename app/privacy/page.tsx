@@ -30,7 +30,7 @@ export default function PrivacyPage() {
       </p>
       <h3>Your team&rsquo;s work</h3>
       <p>
-        The workspaces, projects, threads, decisions, knots, docs, links, files and chat messages that you and
+        The workspaces, projects, threads, decisions, tasks, docs, links, files and chat messages that you and
         your teammates add, and the earlier versions of decisions and docs, each with who changed it and when.
       </p>
       <h3>Your settings and what you&rsquo;ve seen</h3>
@@ -42,14 +42,22 @@ export default function PrivacyPage() {
       <h3>AI tools you connect</h3>
       <p>
         Which tool you allowed, when, and the address it signed in from, so Settings can show each connection.
-        We save what the tool logs or saves for you: decisions, open questions, docs and links, with the short
-        quote, chat title and note it sends. We never receive the rest of your chat with the tool.
+        We save what the tool logs or saves for you: decisions, open questions, docs and links, tasks and their
+        comments, and the projects and threads it starts, with the short quote, chat title and note it sends. We
+        never receive the rest of your chat with the tool.
       </p>
       <h3>GitHub, if you connect it</h3>
       <p>
         Your GitHub user name and ID. For public repos linked to a project, we keep their pull requests and
         branches: titles, numbers, links, states, times and the GitHub user names of the people who made them.
         We don&rsquo;t store code, and we don&rsquo;t keep your GitHub sign-in.
+      </p>
+      <h3>Granola, if you connect it</h3>
+      <p>
+        Your Granola sign-in, which we keep so your Bobbin can read your meetings for you. From the day you
+        connect, it reads the summary and your own notes of each new meeting once, and we keep only which
+        meetings it read and the decisions it found, waiting for you to log or dismiss them. We never keep the
+        meeting&rsquo;s words, and we never write to Granola. Disconnecting deletes the sign-in.
       </p>
       <h3>Technical data</h3>
       <p>
@@ -83,7 +91,7 @@ export default function PrivacyPage() {
         <li>Your name, and the workspaces you&rsquo;re in with your access in each: owner, member or limited.</li>
         <li>
           Projects: names, briefs, threads and what each thread is for. For an archived project, when it was
-          archived, who archived it and with which AI tool.
+          archived, who archived it and with which AI tool, and for an archived thread, when it was archived.
         </li>
         <li>
           Decisions: the title, the why, whether it&rsquo;s decided or open, who decided it, when, and which AI tool
@@ -95,8 +103,14 @@ export default function PrivacyPage() {
           one sentence on how the two clash.
         </li>
         <li>
-          Docs and other artifacts: the name, summary, link, text and version, and for the latest five versions
-          who saved each, with which AI tool, their note and when.
+          Docs and other artifacts: the name, summary, link, text and version, when it last changed, and for the
+          latest five versions who saved each, with which AI tool, their note and when. For an archived one,
+          when it was archived and who archived it.
+        </li>
+        <li>
+          Tasks: the title, description and status, its project and thread, who it&rsquo;s on, its due date and
+          the day it was done, who added it and when, and the decisions and docs it came from. For one task in
+          full, also its comments with who wrote each and when, and its ready prompt and the AI tool it&rsquo;s for.
         </li>
         <li>A link back to each of these in Whyspace.</li>
       </ul>
@@ -124,6 +138,7 @@ export default function PrivacyPage() {
           ["Anthropic", "Claude, which powers your Bobbin and Whyspace's other AI features. Its terms don't let it train models on what we send"],
           ["Resend", "Sends Whyspace's emails, such as invites"],
           ["GitHub", "Only if you connect it: signs you in to GitHub and sends activity from the public repos you link"],
+          ["Granola", "Only if you connect it: signs you in to Granola and sends the meetings your Bobbin reads"],
         ]}
       />
       <p>
@@ -154,7 +169,7 @@ export default function PrivacyPage() {
         <li>See and change your profile and your work in Whyspace at any time.</li>
         <li>Choose which emails you get in Settings › Notifications.</li>
         <li>Choose how your Bobbin replies, or turn it off, in Settings › Bobbin.</li>
-        <li>Disconnect AI tools and GitHub in Settings › Connectors.</li>
+        <li>Disconnect AI tools, GitHub and Granola in Settings › Connectors.</li>
         <li>As a workspace&rsquo;s owner, turn AI off for everyone in Settings › General, or delete the workspace.</li>
         <li>
           Email <Email subject="My data" /> for a copy of your data, to correct it, or to delete it.

@@ -16,6 +16,7 @@ const ROWS: [string, string][] = [
   ["Anthropic", "Claude, which powers your Bobbin and Whyspace's other AI features. Its terms don't let it train models on what we send"],
   ["Resend", "Sends Whyspace's emails, such as invites"],
   ["GitHub", "Only if you connect it: signs you in to GitHub and sends activity from the public repos you link"],
+  ["Granola", "Only if you connect it: signs you in to Granola and sends the meetings your Bobbin reads"],
 ]
 
 export default function SubprocessorsPage() {
