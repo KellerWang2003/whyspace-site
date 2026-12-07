@@ -1,15 +1,17 @@
 "use client"
-// The pricing page's plans and the table that compares them, with one switch for paying monthly or yearly that
-// both follow. The table answers what's the same on every plan, then what's different (Keller, Dec 7).
+// The pricing page's plans, with one switch for paying monthly or yearly. The comparison lives in the cards
+// (Keller, Dec 7): Compare plans opens all three at once, what's the same on every plan, then what's different,
+// row for row, so the cards read side by side.
 import { useState } from "react"
 import Link from "next/link"
-import { Check, Minus } from "lucide-react"
+import { Check, ChevronDown, Minus } from "lucide-react"
 import { cn } from "cn"
 import { CardWash, type WashColor } from "@/components/brand/paint"
 import { Reveal } from "@/components/reveal"
 import { Button } from "@/components/ui/button"
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { APP_URL } from "@/lib/site"
-import { DIFFERENT, PLANS, priceOf, SAME, YEARLY_OFF, type Billing, type Mark, type Plan, type PlanId } from "@/lib/plans"
+import { DIFFERENT, PLANS, priceOf, SAME, YEARLY_OFF, type Billing, type Plan, type PlanId } from "@/lib/plans"
 
 const COLOR: Record<PlanId, WashColor> = { free: "leaf", pro: "lavender", teams: "sky" }
 
@@ -54,10 +56,13 @@ function PlanButton({ plan }: { plan: Plan }) {
   )
 }
 
-function PlanCard({ plan, billing, seed }: { plan: Plan; billing: Billing; seed: number }) {
+type Open = { open: boolean; onOpenChange: (open: boolean) => void }
+
+function PlanCard({ plan, billing, seed, open, onOpenChange }: { plan: Plan; billing: Billing; seed: number } & Open) {
   return (
     <div className="relative isolate flex h-full flex-col overflow-hidden rounded-card p-7 sm:p-9">
-      <CardWash color={COLOR[plan.id]} seed={seed} />
+      {/* The painted top keeps its height when the comparison opens, so the wash isn't painted again. */}
+      <CardWash color={COLOR[plan.id]} seed={seed} className="h-96" />
       <h2 className="type-title">{plan.name}</h2>
       <p className="mt-2 min-h-12 max-w-xs type-subhead text-balance text-muted-foreground">{plan.line}</p>
       <p className="mt-10 type-hero tabular-nums" style={NUMBER}>
@@ -73,108 +78,65 @@ function PlanCard({ plan, billing, seed }: { plan: Plan; billing: Billing; seed:
           </li>
         ))}
       </ul>
+      <Details plan={plan} open={open} onOpenChange={onOpenChange} />
     </div>
   )
 }
 
-function Cell({ mark }: { mark: Mark }) {
-  if (typeof mark === "object")
-    return (
-      <span className="type-body text-balance">
-        <span className="sm:hidden">{mark.short}</span>
-        <span className="max-sm:hidden">{mark.long}</span>
-      </span>
-    )
-  return mark ? (
-    <>
-      <Check aria-hidden strokeWidth={1.5} className="mx-auto size-5 text-primary" />
-      <span className="sr-only">Included</span>
-    </>
-  ) : (
-    <>
-      <Minus aria-hidden strokeWidth={1.5} className="mx-auto size-5 text-muted-foreground/40" />
-      <span className="sr-only">Not included</span>
-    </>
+/** One row of the comparison: the same rows in the same order in every card, with a fixed slot for the mark, so
+ * each name wraps the same way and the rows line up across the three cards. */
+function Line({ name, on }: { name: string; on: boolean }) {
+  return (
+    <li className={cn("flex items-start gap-4 border-t border-foreground/10 py-3 type-body", !on && "text-muted-foreground")}>
+      <span className="flex-1 text-balance">{name}</span>
+      {on ? (
+        <Check aria-label="Included" strokeWidth={1.5} className="mt-0.5 size-4 shrink-0 text-primary" />
+      ) : (
+        <Minus aria-label="Not included" strokeWidth={1.5} className="mt-0.5 size-4 shrink-0 text-muted-foreground/40" />
+      )}
+    </li>
   )
 }
 
-function GroupRow({ title }: { title: string }) {
+/** The card's part of the comparison, at its bottom so it starts at the same height in every card. */
+function Details({ plan, open, onOpenChange }: { plan: Plan } & Open) {
   return (
-    <tr>
-      <th scope="colgroup" colSpan={4} className="pt-14 pb-4 text-left type-heading">
-        {title}
-      </th>
-    </tr>
-  )
-}
-
-function Row({ name, marks }: { name: string; marks: Record<PlanId, Mark> }) {
-  return (
-    <tr className="border-t">
-      <th scope="row" className="py-4 pr-4 text-left type-subhead font-normal text-balance">
-        {name}
-      </th>
-      {PLANS.map((p) => (
-        <td key={p.id} className="px-2 py-4 text-center">
-          <Cell mark={marks[p.id]} />
-        </td>
-      ))}
-    </tr>
-  )
-}
-
-const EVERY = { free: true, pro: true, teams: true } as const
-
-function Compare({ billing }: { billing: Billing }) {
-  return (
-    <section className="py-section">
-      <h2 className="type-display-xl">Compare plans</h2>
-      <table className="mt-10 w-full table-fixed border-collapse">
-        <caption className="sr-only">What every plan has, then what changes from plan to plan.</caption>
-        <thead>
-          <tr>
-            <th scope="col" className="sticky top-16 z-10 w-2/5 bg-paper py-4">
-              <span className="sr-only">Feature</span>
-            </th>
-            {PLANS.map((p) => (
-              <th key={p.id} scope="col" className="sticky top-16 z-10 bg-paper px-2 py-4 text-center font-normal">
-                <span className="block type-heading">{p.name}</span>
-                <span className="mt-1 block type-body text-muted-foreground tabular-nums">
-                  ${priceOf(p, billing)}
-                  {p.monthly > 0 && <span className="max-sm:hidden"> a member</span>}
-                </span>
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          <GroupRow title="The same on every plan" />
+    <Collapsible open={open} onOpenChange={onOpenChange} className="mt-auto pt-8">
+      <CollapsibleTrigger className="group/compare -mx-3 flex w-[calc(100%+--spacing(6))] items-center justify-between rounded-xl px-3 py-3 type-subhead font-medium focus-ring hover:bg-foreground/5">
+        Compare plans
+        <ChevronDown strokeWidth={1.5} className="size-4 text-muted-foreground transition-transform duration-300 group-data-panel-open/compare:rotate-180 motion-reduce:transition-none" />
+      </CollapsibleTrigger>
+      <CollapsibleContent>
+        <h3 className="pt-5 pb-3 type-label text-muted-foreground">The same on every plan</h3>
+        <ul>
           {SAME.map((name) => (
-            <Row key={name} name={name} marks={EVERY} />
+            <Line key={name} name={name} on />
           ))}
-          <GroupRow title="What’s different" />
+        </ul>
+        <h3 className="pt-8 pb-3 type-label text-muted-foreground">What’s different</h3>
+        <ul>
           {DIFFERENT.map((row) => (
-            <Row key={row.name} name={row.name} marks={row.marks} />
+            <Line key={row.name} name={row.name} on={row.on[plan.id]} />
           ))}
-        </tbody>
-      </table>
-    </section>
+        </ul>
+      </CollapsibleContent>
+    </Collapsible>
   )
 }
 
 export function PricingPlans() {
   const [billing, setBilling] = useState<Billing>("monthly")
+  const [open, setOpen] = useState(false)
   return (
     <>
       <BillingSwitch billing={billing} onChange={setBilling} />
-      <div className="mt-10 grid gap-4 lg:grid-cols-3">
+      <div className="mt-10 grid gap-4 pb-section lg:grid-cols-3">
         {PLANS.map((p, i) => (
           <Reveal key={p.id} order={i}>
-            <PlanCard plan={p} billing={billing} seed={i + 4} />
+            <PlanCard plan={p} billing={billing} seed={i + 4} open={open} onOpenChange={setOpen} />
           </Reveal>
         ))}
       </div>
-      <Compare billing={billing} />
     </>
   )
 }

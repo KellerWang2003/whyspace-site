@@ -1,8 +1,8 @@
-// The plans on the pricing page (Keller, Dec 7): Free, Pro and Teams. Pro is $25 for each member a month, Teams
-// costs more ($35 until Keller picks its price), and paying for a year takes 20% off. Every plan keeps the team's
-// decisions in one place; the paid plans add the premium features (clash detection, Slack) and more AI credits,
-// and Teams adds what a bigger team needs. The credits are the app's (Settings › Plan): 300 a month for a Free
-// workspace, 600 for each Pro member.
+// The plans on the pricing page (Keller, Dec 7): Free, Pro and Teams. Pro is $25 for each member a month, Teams $35,
+// and paying for a year takes 20% off. Every plan keeps the team's decisions in one place, with a Bobbin for every
+// member; the paid plans add the premium features (clash detection, Slack) and more AI credits, and Teams adds what
+// a bigger team needs (single sign-on, priority support, invoices). The credits are the app's (Settings › Plan): 300
+// a month for a Free workspace, 600 for each Pro member, 1,000 for each Teams member.
 
 export type Billing = "monthly" | "yearly"
 export type PlanId = "free" | "pro" | "teams"
@@ -73,20 +73,11 @@ export const SAME = [
   "The Mac app with its overlay, and the web app",
 ]
 
-/** What changes from plan to plan: true is included, false isn't, and words say how much (`short` on a phone). */
-export type Mark = boolean | { long: string; short: string }
-export const DIFFERENT: { name: string; marks: Record<PlanId, Mark> }[] = [
-  {
-    name: "AI credits a month",
-    marks: {
-      free: { long: "300 for the workspace", short: "300 shared" },
-      pro: { long: "600 for each member", short: "600 each" },
-      teams: { long: "1,000 for each member", short: "1,000 each" },
-    },
-  },
-  { name: "Clash detection", marks: { free: false, pro: true, teams: true } },
-  { name: "Slack integration", marks: { free: false, pro: true, teams: true } },
-  { name: "Single sign-on", marks: { free: false, pro: false, teams: true } },
-  { name: "Priority support", marks: { free: false, pro: false, teams: true } },
-  { name: "Pay by invoice", marks: { free: false, pro: false, teams: true } },
+/** What changes from plan to plan (the AI credits are in each card's list already). */
+export const DIFFERENT: { name: string; on: Record<PlanId, boolean> }[] = [
+  { name: "Clash detection", on: { free: false, pro: true, teams: true } },
+  { name: "Slack integration", on: { free: false, pro: true, teams: true } },
+  { name: "Single sign-on", on: { free: false, pro: false, teams: true } },
+  { name: "Priority support", on: { free: false, pro: false, teams: true } },
+  { name: "Pay by invoice", on: { free: false, pro: false, teams: true } },
 ]
