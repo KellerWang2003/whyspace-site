@@ -30,7 +30,8 @@ export function StoryHero({ still }: { still?: boolean }) {
       <div className={cn(PAGE, "mt-12 sm:mt-14")}>
         {/* A band of sky over the app window (Keller, Dec 7: less than 70px, more than 24px). */}
         <div className="relative isolate overflow-hidden rounded-card px-3 pt-6 pb-6 sm:px-12 sm:pt-12 sm:pb-10">
-          <Watercolor className="-z-10" />
+          {/* The painting with some of its color taken out, so the app and the chats stand out on it (Keller, Dec 7). */}
+          <Watercolor className="-z-10 brightness-104 contrast-90 saturate-60" />
           <div className="max-md:hidden">
             <Fit width={FLOW_W} height={FLOW_H}>
               <HeroFlow land={{ x: FLOW_WINDOW.left + HOME_LANDS.x, y: FLOW_WINDOW.top + HOME_LANDS.y }} still={still}>
