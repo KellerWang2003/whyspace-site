@@ -4,8 +4,7 @@ import Link from "next/link"
 import { ChevronDown, Download, Image as ImageIcon, Quote as QuoteIcon } from "lucide-react"
 import { cn } from "cn"
 import { Button } from "@/components/ui/button"
-import { SiteFooter } from "@/components/site-footer"
-import { SiteHeader } from "@/components/site-header"
+import { StoryNav } from "@/components/story/nav"
 import type { Qa } from "@/lib/site"
 
 export function PageShell({ children }: { children: React.ReactNode }) {
@@ -14,9 +13,8 @@ export function PageShell({ children }: { children: React.ReactNode }) {
       <div className="bg-foreground px-6 py-1.5 text-center type-body text-background">
         Mid-fidelity mock. The copy and visuals are placeholders.
       </div>
-      <SiteHeader />
+      <StoryNav />
       <main className="flex flex-1 flex-col">{children}</main>
-      <SiteFooter />
     </>
   )
 }

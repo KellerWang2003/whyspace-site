@@ -6,8 +6,10 @@ export const metadata: Metadata = { title: "Request a demo · Whyspace" }
 export default function DemoPage() {
   return (
     <FormPage
+      name="Request a demo"
+      color="leaf"
       title="See Whyspace with your team."
-      line="We'll walk you through it in 20 minutes."
+      line="Tell us about your team and we’ll walk you through it."
       submit="Request a demo"
       fields={[
         { label: "Name" },

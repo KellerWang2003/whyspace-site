@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "./app-look.css";
 
 /* The site's theme, taken from the app (whyspace-app, src/renderer/src/styles/globals.css): paper, grays,
    Forest only on primary actions, Geist Serif titles and Instrument Sans text. Change a value there first.
@@ -11,7 +12,12 @@
   --color-forest: #40542e;
   --color-leaf: #6a854c;
   --color-rose-ink: #a8486a;
-  --color-layer: #f0f0ec;
+  --color-layer: #eef0eb;
+  /* The sample project's color in the download page's pictures of the app (components/download). */
+  --color-sample-project: #6f8fb5;
+  /* A project's small square tile in those pictures, and the letter in it. */
+  --radius-tile: 0.25rem;
+  --text-tile: 0.5625rem;
 }
 
 :root {
@@ -69,9 +75,10 @@
 
 /* Type ramp: the app's roles, plus hero for the landing headline. Serif: hero, display, title. */
 @theme {
-  --text-hero: 4rem;
-  --text-hero--line-height: 4.25rem;
-  --text-hero--letter-spacing: -0.02em;
+  /* Grows with the screen: 48 px on a phone, 80 px from about 1440 px wide. */
+  --text-hero: clamp(3rem, 1.8rem + 3.6vw, 5rem);
+  --text-hero--line-height: 1.05;
+  --text-hero--letter-spacing: -0.03em;
   --text-display: 2.25rem;
   --text-display--line-height: 2.5rem;
   --text-display--letter-spacing: -0.01em;
@@ -84,6 +91,10 @@
   --text-body--line-height: 1.25rem;
   --text-heading: 1.25rem;
   --text-heading--line-height: 1.625rem;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1rem;
+  --text-label--letter-spacing: 0.01em;
+  --text-label--font-weight: 500;
 }
 @utility type-hero {
   font-family: var(--font-serif);
@@ -123,6 +134,14 @@
   font-size: var(--text-body);
   line-height: var(--text-body--line-height);
   font-weight: 400;
+}
+
+@utility type-label {
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  letter-spacing: var(--text-label--letter-spacing);
+  font-weight: var(--text-label--font-weight);
 }
 
 @layer base {
@@ -187,4 +206,235 @@
   .animate-breathe {
     animation: none;
   }
+}
+
+/* ---------------------------------------------------------------------------------------------------
+   The expressive layer (design system, Dec 6 2026; shown on /design-system).
+   Everything above is the app's. Below is what only the site adds on top of it: bigger type for display
+   moments, the app's pigments and washes (components/brand/hand.ts PIGMENT there), paper, motion.
+   --------------------------------------------------------------------------------------------------- */
+@theme {
+  /* Ink for text on paint; night for the rare dark band. */
+  --color-ink: #2b2b27;
+  --color-night: #1f1f1c;
+  /* Pigments: only in paint (washes, ribbons, dots), never on text or buttons. */
+  --color-apricot: #f1b348;
+  --color-sky: #75a6c4;
+  --color-rose: #e97ea1;
+  --color-lavender: #9c88cb;
+  --color-leaf-wash: #eaf5df;
+  --color-apricot-wash: #fff0cc;
+  --color-sky-wash: #e2f3fe;
+  --color-rose-wash: #ffe4ef;
+  --color-lavender-wash: #efeafa;
+
+  /* Display type, fluid between a phone (390 px) and 1440 px. One mega line per page at most. */
+  --text-mega: clamp(4rem, 1.6rem + 8vw, 7.5rem);
+  --text-mega--line-height: 0.94;
+  --text-mega--letter-spacing: -0.035em;
+  --text-display-xl: clamp(2.5rem, 1.9rem + 2vw, 3.5rem);
+  --text-display-xl--line-height: 1.07;
+  --text-display-xl--letter-spacing: -0.02em;
+  /* The line under a hero or a section title. */
+  --text-lead: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  --text-lead--line-height: 1.45;
+  /* From the app. */
+  --text-subhead: 1rem;
+  --text-subhead--line-height: 1.5rem;
+
+  /* Shape: the app's card and window corners. Inner corners take the outer one minus the gap. */
+  --radius-card: 24px;
+  --radius-window: 16px;
+  --radius-card-inner: calc(24px - var(--spacing) * 3);
+
+  /* Rhythm: the space above and below a section, and the page's side margin. */
+  --spacing-section: clamp(6rem, 3rem + 8vw, 10rem);
+  --spacing-page: clamp(1.5rem, 0.5rem + 3vw, 4rem);
+
+  /* Motion. Settle is the app's curve: things arrive fast and rest. Glide moves things across. */
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-glide: cubic-bezier(0.65, 0, 0.35, 1);
+  --animate-rise: rise 800ms var(--ease-settle) both;
+  --animate-bloom: bloom 1600ms var(--ease-settle) both;
+  --animate-land: land 900ms var(--ease-settle) both;
+  --animate-draw: draw 1400ms var(--ease-glide) both;
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+      filter: blur(2px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+      filter: blur(0);
+    }
+  }
+  @keyframes bloom {
+    from {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+    60% {
+      opacity: 1;
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @keyframes land {
+    0% {
+      opacity: 0;
+      transform: translateY(-28px) rotate(-3deg);
+    }
+    60% {
+      opacity: 1;
+      transform: translateY(3px) rotate(0.5deg);
+    }
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  /* A ribbon paints itself on (its path has pathLength 100). */
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 100;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+}
+:root {
+  /* Durations, by what moves. */
+  --duration-quick: 200ms;
+  --duration-settle: 450ms;
+  --duration-reveal: 800ms;
+  --duration-bloom: 1600ms;
+  --duration-loop: 40s;
+}
+
+@utility type-mega {
+  font-family: var(--font-serif);
+  font-size: var(--text-mega);
+  line-height: var(--text-mega--line-height);
+  letter-spacing: var(--text-mega--letter-spacing);
+  font-weight: 400;
+}
+@utility type-display-xl {
+  font-family: var(--font-serif);
+  font-size: var(--text-display-xl);
+  line-height: var(--text-display-xl--line-height);
+  letter-spacing: var(--text-display-xl--letter-spacing);
+  font-weight: 400;
+}
+@utility type-lead {
+  font-family: var(--font-sans);
+  font-size: var(--text-lead);
+  line-height: var(--text-lead--line-height);
+  font-weight: 400;
+}
+@utility type-subhead {
+  font-family: var(--font-sans);
+  font-size: var(--text-subhead);
+  line-height: var(--text-subhead--line-height);
+  font-weight: 600;
+}
+
+/* Paper: a faint grain over a surface, like the logo tile's. Put it on a section or a card. */
+@utility paper-grain {
+  position: relative;
+  isolation: isolate;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: inherit;
+    opacity: 0.5;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.48  0 0 0 0 0.44  0 0 0 -0.55 0.32'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E");
+  }
+}
+
+/* The app's focus ring: one 2px ring inside the edge (the components ported from the app use it). */
+@utility focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+  }
+}
+
+/* Scroll reveal (components/reveal.tsx): hidden until it scrolls in, then rises. */
+[data-reveal] {
+  opacity: 0;
+}
+[data-reveal="in"] {
+  animation: var(--animate-rise);
+  animation-delay: calc(var(--reveal-order, 0) * 90ms);
+}
+[data-reveal="in"][data-reveal-kind="bloom"] {
+  animation: var(--animate-bloom);
+}
+[data-reveal="in"][data-reveal-kind="land"] {
+  animation: var(--animate-land);
+  animation-delay: calc(300ms + var(--reveal-order, 0) * 90ms);
+}
+.ribbon-draw {
+  stroke-dasharray: 100 300;
+}
+[data-reveal] .ribbon-end {
+  opacity: 0;
+}
+[data-reveal="in"] .ribbon-end {
+  animation: ribbon-end 300ms ease-out both;
+}
+@keyframes ribbon-end {
+  to {
+    opacity: 1;
+  }
+}
+[data-reveal="in"] .ribbon-draw,
+.ribbon-draw[data-play] {
+  animation: var(--animate-draw);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal],
+  [data-reveal="in"] {
+    opacity: 1;
+    animation: none !important;
+  }
+  .ribbon-draw {
+    stroke-dasharray: none;
+    animation: none !important;
+  }
+  [data-reveal] .ribbon-end {
+    opacity: 1;
+    animation: none !important;
+  }
+}
+@media (scripting: none) {
+  [data-reveal] {
+    opacity: 1;
+  }
+}
+
+/* Sizes of the site's mock pieces: the small app window's columns, a bento row. */
+:root {
+  --app-window-cols: 13rem 1fr 16rem;
+  --bento-row: 15rem;
+  /* The design system page's specimen rows. */
+  --spec-cols: 14rem 1fr;
+  --duration-cols: 10rem 5rem 1fr;
+}
+
+/* A decision's folded corner, from the app: cuts the top right corner off its slip. */
+@theme {
+  --decision-fold: 22px;
+}
+@utility decision-fold {
+  mask-image: linear-gradient(225deg, transparent calc(var(--decision-fold) * 0.7071), black calc(var(--decision-fold) * 0.7071 + 0.5px));
 }

@@ -36,7 +36,16 @@ export const NAV: (NavGroup | NavLink)[] = [
 export const FOOTER: NavGroup[] = [
   { label: "Product", links: [...PRODUCT, { href: "/pricing", label: "Pricing" }] },
   { label: "Solutions", links: SOLUTIONS },
-  { label: "Resources", links: [...RESOURCES, { href: "/brand", label: "Brand and press" }, { href: "/status", label: "Status" }] },
+  {
+    label: "Resources",
+    links: [
+      ...RESOURCES,
+      { href: "/help/connect", label: "Connect AI tools" },
+      { href: "/support", label: "Support" },
+      { href: "/brand", label: "Brand and press" },
+      { href: "/status", label: "Status" },
+    ],
+  },
   {
     label: "Company",
     links: [
@@ -62,15 +71,15 @@ export type Qa = { q: string; a: string }
 export const HOME_FAQ: Qa[] = [
   {
     q: "How is Whyspace different from Notion?",
-    a: "Notion keeps your team's documents. Whyspace keeps what your team decided, saves it as you chat with AI, and makes sure every agent works from it.",
+    a: "Notion keeps your team’s documents. Whyspace keeps what your team decided, saves it as you chat with AI, and makes sure every agent works from it.",
   },
   {
     q: "What does my AI see?",
-    a: "Only the decisions and docs in projects you're part of. Whyspace's access rules decide what any agent can read.",
+    a: "Only the decisions and docs in projects you’re part of. Whyspace’s access rules decide what any agent can read.",
   },
   {
     q: "Which AI tools work with Whyspace?",
-    a: "Every AI tool that supports MCP connectors, like Claude, ChatGPT and Cursor.",
+    a: "Claude, ChatGPT, Codex, Gemini, Grok, Perplexity and GitHub Copilot.",
   },
   {
     q: "What if my Bobbin gets something wrong?",
@@ -78,10 +87,10 @@ export const HOME_FAQ: Qa[] = [
   },
   {
     q: "Is my data used to train AI models?",
-    a: "The answer goes here once it's confirmed.",
+    a: "No. We don’t use your data to train AI models.",
   },
   {
     q: "What does it cost?",
-    a: "Start free, and move to a paid plan when your team grows.",
+    a: "Whyspace is free to start. Every plan has every feature, and Pro adds more AI credits.",
   },
 ]

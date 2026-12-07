@@ -1,117 +1,98 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { Check } from "lucide-react"
-import { cn } from "cn"
-import { ClosingBand, FaqList, PageHero, PageShell, Section, SectionTitle } from "@/components/mid"
+import { CardWash, type WashColor } from "@/components/brand/paint"
+import { Reveal } from "@/components/reveal"
 import { Button } from "@/components/ui/button"
+import { StoryNav } from "@/components/story/nav"
+import { PageHero, Questions } from "@/components/story/page-kit"
+import { ClosingStory } from "@/components/story/sections"
 
-export const metadata: Metadata = { title: "Pricing · Whyspace" }
+const LINE = "The only difference is how many AI credits your team gets each month."
 
-const PLANS = [
-  {
-    name: "Free",
-    price: "$0",
-    line: "For small teams getting started.",
-    cta: "Download",
-    href: "/download",
-    primary: true,
-    features: ["Unlimited projects", "Bobbin for every member", "Connect any AI tool", "Desktop and web apps"],
-  },
-  {
-    name: "Team",
-    price: "Price to come",
-    line: "For small product teams.",
-    cta: "Request a demo",
-    href: "/demo",
-    features: ["Everything in Free", "Guests with limited access", "Version history", "Email support"],
-  },
-  {
-    name: "Business",
-    price: "Price to come",
-    line: "For larger teams with many projects.",
-    cta: "Request a demo",
-    href: "/demo",
-    features: ["Everything in Team", "Admin controls", "Priority support", "Custom terms"],
-  },
+export const metadata: Metadata = { title: "Pricing · Whyspace", description: `Every feature on every plan. ${LINE}` }
+
+// The app's two plans, as Settings › Plan has them: the same features, different AI credits. Pro has no price
+// yet, so it says Coming soon, as the app does. Never a price that isn't set.
+const PLANS: { name: string; color: WashColor; soon?: boolean; credits: string; per: string; cta: string; href: string }[] = [
+  { name: "Free", color: "leaf", credits: "300", per: "AI credits a month, shared by your workspace.", cta: "Download", href: "/download" },
+  { name: "Pro", color: "lavender", soon: true, credits: "600", per: "AI credits a month for each member.", cta: "Request a demo", href: "/demo" },
 ]
 
-const ROWS = [
-  ["Projects", "Unlimited", "Unlimited", "Unlimited"],
-  ["Bobbin", "Every member", "Every member", "Every member"],
-  ["AI tools", "Any", "Any", "Any"],
-  ["Guests", "Yes", "Yes", "Yes"],
-  ["Version history", "Full", "Full", "Full"],
-  ["Support", "Email", "Email", "Priority"],
+const INCLUDED = [
+  "A Bobbin for every member",
+  "Every AI tool you connect",
+  "Decisions logged as you chat",
+  "Clash checks",
+  "Projects, threads and tasks",
+  "Context docs",
+  "Every version kept",
+  "Team chat",
+  "GitHub pull requests",
+  "Mac and web apps",
 ]
+
+const QUESTIONS = [
+  { q: "What uses AI credits?", a: "Whyspace’s own AI: your Bobbin’s answers, catch-ups, clash checks and logging decisions from chats. Chatting in your own AI tools doesn’t." },
+  { q: "What happens when we run out?", a: "Your Bobbin’s answers pause until the next month starts. Your decisions and docs stay as they are." },
+  { q: "When does Pro arrive?", a: "Soon. Until then, every team starts on Free." },
+]
+
+// The number of credits, as big as a headline.
+const NUMBER = { "--text-hero": "clamp(3.5rem, 2.4rem + 3.4vw, 5.5rem)" } as React.CSSProperties
 
 export default function PricingPage() {
   return (
-    <PageShell>
-      <PageHero title="Simple pricing for small teams." />
-      <Section className="grid gap-4 pt-0 md:grid-cols-3">
-        {PLANS.map((p) => (
-          <div key={p.name} className={cn("flex flex-col rounded-xl border p-6", p.primary && "border-foreground")}>
-            <p className="type-prose font-medium">{p.name}</p>
-            <p className="mt-4 type-display">{p.price}</p>
-            <p className="mt-2 type-body text-muted-foreground">{p.line}</p>
-            <ul className="mt-6 flex-1 space-y-3">
-              {p.features.map((f) => (
-                <li key={f} className="flex items-center gap-2 type-body">
-                  <Check strokeWidth={1.5} className="size-4" />
-                  {f}
-                </li>
+    <>
+      <StoryNav />
+      <main className="flex flex-1 flex-col">
+        <PageHero color="leaf" name="Pricing" title="Every feature on every plan." line={LINE} buttons={false}>
+          <div className="pb-section">
+            <div className="mx-auto grid max-w-5xl gap-4 md:grid-cols-2">
+              {PLANS.map((p, i) => (
+                <Reveal key={p.name} order={i}>
+                  <div className="relative isolate flex h-full flex-col overflow-hidden rounded-card p-8 sm:p-10">
+                    <CardWash color={p.color} seed={i + 4} />
+                    <div className="flex items-center gap-3">
+                      <h2 className="type-title">{p.name}</h2>
+                      {p.soon && <span className="rounded-full bg-paper px-3 py-1 type-label">Coming soon</span>}
+                    </div>
+                    <p className="mt-12 type-hero tabular-nums" style={NUMBER}>
+                      {p.credits}
+                    </p>
+                    <p className="mt-3 max-w-xs type-lead text-balance text-muted-foreground">{p.per}</p>
+                    <Button
+                      size="xl"
+                      variant={p.soon ? "outline" : "default"}
+                      className="mt-12 self-start"
+                      style={p.soon ? { background: "var(--color-paper)" } : undefined}
+                      nativeButton={false}
+                      render={<Link href={p.href} />}
+                    >
+                      {p.cta}
+                    </Button>
+                  </div>
+                </Reveal>
               ))}
-            </ul>
-            <Button
-              className="mt-8"
-              size="lg"
-              variant={p.primary ? "default" : "outline"}
-              nativeButton={false}
-              render={p.href.startsWith("http") ? <a href={p.href} /> : <Link href={p.href} />}
-            >
-              {p.cta}
-            </Button>
-          </div>
-        ))}
-      </Section>
-      <Section tone="layer">
-        <SectionTitle title="Compare plans" />
-        <div className="mt-8 overflow-x-auto rounded-xl border bg-background">
-          <table className="w-full type-body">
-            <thead>
-              <tr className="border-b text-left">
-                <th className="p-4 font-medium" />
-                {PLANS.map((p) => (
-                  <th key={p.name} className="p-4 font-medium">{p.name}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody className="divide-y">
-              {ROWS.map(([label, ...cells]) => (
-                <tr key={label}>
-                  <td className="p-4">{label}</td>
-                  {cells.map((c, i) => (
-                    <td key={i} className="p-4 text-muted-foreground">{c}</td>
+            </div>
+            <Reveal className="mx-auto mt-4 max-w-5xl">
+              <div className="grid gap-10 rounded-card bg-layer p-8 sm:p-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)]">
+                <h2 className="type-display text-balance">Both plans include everything.</h2>
+                <ul className="grid content-start gap-x-8 gap-y-4 sm:grid-cols-2">
+                  {INCLUDED.map((item) => (
+                    <li key={item} className="flex items-center gap-3 type-subhead font-normal">
+                      <Check strokeWidth={1.5} className="size-4 shrink-0 text-primary" />
+                      {item}
+                    </li>
                   ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </Section>
-      <Section className="grid gap-12 lg:grid-cols-3">
-        <SectionTitle title="Questions" />
-        <div className="lg:col-span-2">
-          <FaqList
-            items={[
-              { q: "Can we start free?", a: "Yes. Start on Free and move to a paid plan when your team grows." },
-              { q: "Do guests count as members?", a: "The answer goes here once plans are set." },
-              { q: "Can I cancel any time?", a: "Yes." },
-            ]}
-          />
-        </div>
-      </Section>
-      <ClosingBand />
-    </PageShell>
+                </ul>
+              </div>
+            </Reveal>
+          </div>
+        </PageHero>
+        <Questions items={QUESTIONS} />
+        <ClosingStory />
+      </main>
+    </>
   )
 }

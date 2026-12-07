@@ -1,5 +1,9 @@
 import type { Metadata } from "next"
-import { ClosingBand, FaqList, PageHero, PageShell, Section } from "@/components/mid"
+import { Faq } from "@/components/ds/blocks"
+import { Reveal } from "@/components/reveal"
+import { StoryNav } from "@/components/story/nav"
+import { PageHero } from "@/components/story/page-kit"
+import { ClosingStory } from "@/components/story/sections"
 import { HOME_FAQ } from "@/lib/site"
 
 export const metadata: Metadata = { title: "FAQ · Whyspace" }
@@ -10,7 +14,7 @@ const GROUPS = [
     title: "Bobbin",
     items: [
       { q: "Does my Bobbin pretend to be me?", a: "No. It always speaks as your Bobbin, and it names you." },
-      { q: "Can I turn it off?", a: "Yes. Settings › Bobbin has Answer, Draft and Off." },
+      { q: "Can I turn it off?", a: "Yes. In Settings, choose Answer from my decisions, Draft for me or Off." },
     ],
   },
   {
@@ -24,17 +28,23 @@ const GROUPS = [
 
 export default function FaqPage() {
   return (
-    <PageShell>
-      <PageHero title="Questions and answers" />
-      {GROUPS.map((g) => (
-        <Section key={g.title} className="grid gap-8 py-12 sm:py-12 lg:grid-cols-3">
-          <h2 className="type-title">{g.title}</h2>
-          <div className="lg:col-span-2">
-            <FaqList items={g.items} />
+    <>
+      <StoryNav />
+      <main className="flex flex-1 flex-col">
+        <PageHero color="sky" name="FAQ" title="Questions and answers." buttons={false}>
+          <div className="grid gap-16 pb-section">
+            {GROUPS.map((g) => (
+              <Reveal key={g.title}>
+                <div className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)]">
+                  <h2 className="type-display text-balance">{g.title}</h2>
+                  <Faq items={g.items} />
+                </div>
+              </Reveal>
+            ))}
           </div>
-        </Section>
-      ))}
-      <ClosingBand />
-    </PageShell>
+        </PageHero>
+        <ClosingStory />
+      </main>
+    </>
   )
 }
