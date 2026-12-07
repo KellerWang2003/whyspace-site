@@ -1,28 +1,27 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { PageHero, PageShell, Section, Visual } from "@/components/mid"
+import { Button } from "@/components/ui/button"
+import { StoryNav } from "@/components/story/nav"
+import { PageHero } from "@/components/story/page-kit"
+import { ClosingStory } from "@/components/story/sections"
 
 export const metadata: Metadata = { title: "Blog · Whyspace" }
 
-const POSTS = [
-  { title: "Introducing Whyspace", line: "Why we built one place for your team's decisions." },
-  { title: "Your AI keeps forgetting what your team decided", line: "What happens when every chat starts from zero." },
-  { title: "How a team in three time zones stopped waiting on each other", line: "A customer story." },
-]
-
+// No posts yet, and the page says so instead of showing made-up ones. Until there are, it points to the changelog.
 export default function BlogPage() {
   return (
-    <PageShell>
-      <PageHero title="Blog" />
-      <Section className="grid gap-8 pt-0 md:grid-cols-3">
-        {POSTS.map((p) => (
-          <Link key={p.title} href="/blog" className="group">
-            <Visual className="aspect-4/3" label="Cover art" />
-            <h2 className="mt-5 type-prose font-medium group-hover:underline">{p.title}</h2>
-            <p className="mt-1 type-body text-muted-foreground">{p.line}</p>
-          </Link>
-        ))}
-      </Section>
-    </PageShell>
+    <>
+      <StoryNav />
+      <main className="flex flex-1 flex-col">
+        <PageHero color="lavender" name="Blog" title="Nothing posted yet." buttons={false} />
+        <div className="mt-16 sm:mt-20">
+          <ClosingStory title="Everything we’ve shipped is in the changelog.">
+            <Button size="xl" variant="outline" nativeButton={false} render={<Link href="/changelog" />} className="mt-10" style={{ background: "var(--color-paper)" }}>
+              See the changelog
+            </Button>
+          </ClosingStory>
+        </div>
+      </main>
+    </>
   )
 }

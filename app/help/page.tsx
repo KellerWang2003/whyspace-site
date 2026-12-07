@@ -1,44 +1,34 @@
 import type { Metadata } from "next"
-import Link from "next/link"
-import { Search } from "lucide-react"
-import { PageHero, PageShell, Section } from "@/components/mid"
+import { StoryNav } from "@/components/story/nav"
+import { PageHero, PaintedCards } from "@/components/story/page-kit"
+import { ClosingStory } from "@/components/story/sections"
+import { FACTS } from "@/lib/facts"
 
 export const metadata: Metadata = { title: "Help center · Whyspace" }
 
-const TOPICS = [
-  { title: "Getting started", articles: ["Join your team", "Your first project", "Invite a teammate"] },
-  { title: "AI tools", articles: ["Connect Claude", "Connect ChatGPT", "Connect another AI tool", "Disconnect a tool"] },
-  { title: "Bobbin", articles: ["What your Bobbin does", "Choose how your Bobbin replies", "Log decisions with @Bobbin"] },
-  { title: "Decisions", articles: ["Log a decision", "Settle a clash", "Bring back an older version"] },
-  { title: "Projects", articles: ["Threads and knots", "Context docs", "Archive a project"] },
-  { title: "Account", articles: ["Change your photo", "Sign out", "Leave a workspace"] },
-]
-
+// Where to go for help: every card leads to a page that exists, and the last one to a person.
 export default function HelpPage() {
   return (
-    <PageShell>
-      <PageHero title="How can we help?">
-        <div className="mx-auto mt-8 flex max-w-xl items-center gap-2 rounded-lg border bg-background px-4 py-3">
-          <Search strokeWidth={1.5} className="size-4 text-muted-foreground" />
-          <input placeholder="Search help" className="flex-1 bg-transparent type-prose outline-none" />
+    <>
+      <StoryNav />
+      <main className="flex flex-1 flex-col">
+        <PageHero color="leaf" name="Help" title="How can we help?" buttons={false} />
+        <div className="mt-20 sm:mt-28">
+          <PaintedCards
+            cards={[
+              { art: "chat", title: "Connect your AI tools", line: "Add Whyspace to Claude, ChatGPT, Gemini and the other AI tools your team uses.", href: "/help/connect", go: "See how" },
+              { art: "docs", title: "Common questions", line: "What Whyspace saves, who sees it, and how your Bobbin answers.", href: "/faq", go: "Read the answers" },
+              { art: "overlay", title: "The desktop app", line: "Keep Whyspace on the edge of your screen, beside every app you use.", href: "/download", go: "Get the app" },
+              { art: "credits", title: "Plans and AI credits", line: "What each plan includes, and how AI credits work.", href: "/pricing", go: "See pricing" },
+              { art: "versions", title: "What’s new", line: "Everything we’ve shipped, newest first.", href: "/changelog", go: "See the changelog" },
+              { art: "mail", title: "Write to us", line: `Still stuck? Email ${FACTS.email ?? "us"}.`, href: "/support", go: "Get support" },
+            ]}
+          />
         </div>
-      </PageHero>
-      <Section className="grid gap-4 pt-0 sm:grid-cols-2 lg:grid-cols-3">
-        {TOPICS.map((t) => (
-          <div key={t.title} className="rounded-xl border p-6">
-            <p className="type-prose font-medium">{t.title}</p>
-            <ul className="mt-4 space-y-2">
-              {t.articles.map((a) => (
-                <li key={a}>
-                  <Link href="/help" className="type-body text-muted-foreground hover:text-foreground hover:underline">
-                    {a}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </Section>
-    </PageShell>
+        <div className="mt-section">
+          <ClosingStory />
+        </div>
+      </main>
+    </>
   )
 }

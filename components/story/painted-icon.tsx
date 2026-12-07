@@ -39,6 +39,17 @@ const ART = {
   who: () => shape(circle(62, 74, 34), C.apricot) + shape(circle(100, 66, 34), C.sky) + shape(circle(138, 74, 34), C.leaf) + shape(circle(100, 66, 7), C.forest, 0.9),
   // A panel floating over a window.
   overlay: () => shape(rr(26, 26, 128, 88, 12), C.sky, 0.7) + shape(rr(118, 44, 56, 78, 14), C.rose) + shape(circle(146, 62, 6), C.forest, 0.9),
+  // A lock: the shackle, the body under it and the keyhole.
+  lock: () =>
+    shape(`<path d="M76 66V50a24 24 0 0 1 48 0v16" stroke-width="10" stroke-linecap="round"/>`, "none").replace('fill="none"', `fill="none" stroke="${C.lavender}"`) +
+    shape(rr(54, 60, 92, 62, 16), C.sky, 0.8) +
+    shape(circle(100, 90, 8), C.forest, 0.9),
+  // A stack of credits, seen from the side.
+  credits: () => [0, 1, 2].map((i) => shape(rr(52, 88 - i * 24, 96, 30, 15), C.apricot, 0.45 + i * 0.2)).join(""),
+  // A letter: the envelope and its fold.
+  mail: () =>
+    shape(rr(40, 34, 120, 78, 14), C.sky, 0.75) +
+    shape(`<path d="M46 42l54 38 54-38" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`, "none").replace('fill="none"', `fill="none" stroke="${C.lavender}"`),
   // Branches meeting.
   repo: () =>
     shape(`<path d="M62 30v80M62 74c0-22 76-10 76-34" stroke-width="9" stroke-linecap="round"/>`, "none").replace('fill="none"', `fill="none" stroke="${C.lavender}"`) +

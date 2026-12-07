@@ -70,15 +70,16 @@ export function FeaturesStory() {
 
 // The close, as one card that pulls the eye (Keller, Dec 6): the valley the page opened on, seen from further
 // back, with the line and the download. No bow above it and no steps under it, and the line at the section titles'
-// size (Keller, Dec 7). Other pages end on the same card, with their own line.
-export function ClosingStory({ title = "Bring your team’s decisions into every chat." }: { title?: string }) {
+// size (Keller, Dec 7). Other pages end on the same card, with their own line, and their own button when the
+// download isn't what comes next (`children`).
+export function ClosingStory({ title = "Bring your team’s decisions into every chat.", children }: { title?: string; children?: React.ReactNode }) {
   return (
     <section className="pb-section">
       <div className={PAGE}>
         <div className="relative isolate overflow-hidden rounded-card px-6 pt-20 pb-40 text-center sm:pt-28 sm:pb-48">
           <Watercolor low seed={7} className="-z-10" />
           <h2 className="mx-auto max-w-3xl type-display-xl text-balance">{title}</h2>
-          <Cta onPaint className="mt-10" />
+          {children ?? <Cta onPaint className="mt-10" />}
         </div>
       </div>
     </section>

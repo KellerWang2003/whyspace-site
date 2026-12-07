@@ -3,6 +3,8 @@
 // screen, a few questions, and the card that closes the page. Pictures of the app are real screenshots
 // (public/app-shots), and Whyspace inside another AI tool is drawn the way the homepage draws it (tool-snippet.tsx).
 import Image from "next/image"
+import Link from "next/link"
+import { ArrowRight } from "lucide-react"
 import { cn } from "cn"
 import { CardWash, Wash, type WashColor } from "@/components/brand/paint"
 import { Faq } from "@/components/ds/blocks"
@@ -11,6 +13,7 @@ import { Cta } from "@/components/story/cta"
 import { Fit, type Near } from "@/components/story/fit"
 import { PAGE } from "@/components/story/layout"
 import { NavRoom } from "@/components/story/nav"
+import { PaintedIcon, type Art } from "@/components/story/painted-icon"
 import { ToolSnippet, type Snippet } from "@/components/story/tool-snippet"
 
 // A page's color, as the pill that names it.
@@ -36,9 +39,11 @@ export function PagePill({ color, className, children }: { color: WashColor; cla
 export const HERO_SIZE = { "--text-hero": "clamp(2.75rem, 1.9rem + 2.6vw, 4.25rem)" } as React.CSSProperties
 
 /** A page's first screen: its name, its line, the two buttons, then its picture (`children`), as wide as the page. */
+// It clips its painted corner without becoming a scroll box (overflow-clip, not hidden), so a sticky header inside
+// it, like the pricing table's, still sticks to the window.
 export function PageHero({ color, name, title, line, buttons = true, children }: { color: WashColor; name: string; title: string; line?: string; buttons?: boolean; children?: React.ReactNode }) {
   return (
-    <section className="relative isolate overflow-hidden">
+    <section className="relative isolate overflow-clip">
       <Wash color={color} corner="top-right" seed={name.length + 3} />
       <NavRoom />
       <div className="mx-auto max-w-5xl px-page pt-20 text-center sm:pt-28">
@@ -153,6 +158,73 @@ export function Questions({ items }: { items: { q: string; a: string }[] }) {
       <div className={cn(PAGE, "grid gap-x-20 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)]")}>
         <h2 className="type-display-xl">Questions</h2>
         <Faq items={items} />
+      </div>
+    </section>
+  )
+}
+
+// A quiet card that carries one small painting, like the homepage's last cards: its title, the painting, a line,
+// and where it leads when it leads somewhere. A link to another site opens in a new tab.
+export type PaintedCardData = { art: Art; title: string; line: string; href?: string; go?: string }
+
+function PaintedCard({ card }: { card: PaintedCardData }) {
+  const body = (
+    <>
+      <p className="type-title text-balance">{card.title}</p>
+      <PaintedIcon
+        art={card.art}
+        className={cn("mx-auto my-8", card.href && "transition-transform duration-500 ease-settle group-hover:scale-110 group-hover:-rotate-3 motion-reduce:group-hover:transform-none")}
+      />
+      <p className="type-subhead font-normal text-muted-foreground">{card.line}</p>
+      {card.href && (
+        <span className="mt-auto inline-flex items-center gap-1.5 pt-5 type-body font-medium">
+          {card.go ?? "Learn more"}
+          <ArrowRight strokeWidth={1.5} className="size-4 transition-transform duration-200 ease-settle group-hover:translate-x-1" />
+        </span>
+      )}
+    </>
+  )
+  const look = "flex h-full flex-col rounded-card bg-paper p-7"
+  if (!card.href) return <div className={look}>{body}</div>
+  const lift = "group transition-transform duration-300 ease-settle hover:-translate-y-1 motion-reduce:hover:translate-y-0"
+  if (card.href.startsWith("http"))
+    return (
+      <a href={card.href} target="_blank" rel="noopener noreferrer" className={cn(look, lift)}>
+        {body}
+      </a>
+    )
+  return (
+    <Link href={card.href} className={cn(look, lift)}>
+      {body}
+    </Link>
+  )
+}
+
+/** Cards that each carry one small painting, three across on the gray layer. */
+export function PaintedCards({ cards, title }: { cards: PaintedCardData[]; title?: string }) {
+  return (
+    <section className="bg-layer py-section">
+      <div className={PAGE}>
+        {title && <h2 className="mb-14 max-w-2xl type-display-xl text-balance">{title}</h2>}
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {cards.map((c, i) => (
+            <Reveal key={c.title} order={i % 3}>
+              <PaintedCard card={c} />
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/** A heading on the left and what it says on the right, as reading text. */
+export function Words({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="py-section">
+      <div className={cn(PAGE, "grid gap-x-20 gap-y-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)]")}>
+        <h2 className="type-display-xl text-balance">{title}</h2>
+        <div className="flex max-w-3xl flex-col gap-6 type-lead text-pretty [&_a]:underline [&_a]:underline-offset-4">{children}</div>
       </div>
     </section>
   )
