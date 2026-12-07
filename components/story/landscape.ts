@@ -247,23 +247,25 @@ export function valley(w: number, h: number, seed: number, low = false) {
   // The sky wetter in places: blue gathering at the top, a breath of lavender.
   out += `<ellipse cx="${f(w * 0.18)}" cy="0" rx="${f(w * 0.5)}" ry="${f(h * (low ? 0.3 : 0.2))}" fill="${mixHex(PIGMENT.sky, PIGMENT.skyWash, 0.72)}" opacity="0.35" filter="url(#soft)"/>`
   out += `<ellipse cx="${f(w * 0.55)}" cy="${f(h * 0.04)}" rx="${f(w * 0.28)}" ry="${f(h * 0.07)}" fill="${PIGMENT.lavenderWash}" opacity="0.5" filter="url(#soft)"/>`
-  // In the hero the sun rises from behind the app's window, just over its top edge.
-  // On the closing card it's up in a corner, clear of the words: higher still when the card is tall and narrow.
+  // In the hero the sun rises from behind the app window's top right corner (the window's right edge is at about
+  // 0.875 of the card, and only a strip of sky shows over it). On the closing card it's up in a corner, clear of
+  // the words: higher still when the card is tall and narrow.
   const narrow = low && w < h
-  const sx = w * (narrow ? 0.8 : low ? 0.87 : 0.78),
+  const sx = w * (narrow ? 0.8 : low ? 0.87 : 0.885),
     sy = h * (narrow ? 0.09 : low ? 0.24 : 0.085),
     sr = Math.min(w, h) * (low ? 0.085 : 0.075)
   const sun = mixHex(PIGMENT.apricot, PIGMENT.paper, 0.18)
   out += `<circle cx="${f(sx)}" cy="${f(sy)}" r="${f(sr * 2.6)}" fill="${mixHex(PIGMENT.apricot, PIGMENT.apricotWash, 0.5)}" opacity="0.55" filter="url(#soft)"/>`
   out += `<g filter="url(#edge)"><circle cx="${f(sx)}" cy="${f(sy)}" r="${f(sr)}" fill="${sun}"/><circle cx="${f(sx)}" cy="${f(sy)}" r="${f(sr * 0.97)}" fill="none" stroke="${mixHex(PIGMENT.apricot, "#c0761c", 0.35)}" stroke-width="${f(sr * 0.07)}" opacity="0.4"/></g>`
   out += `<ellipse cx="${f(sx + sr * 0.25)}" cy="${f(sy + sr * 0.3)}" rx="${f(sr * 0.55)}" ry="${f(sr * 0.4)}" fill="${mixHex(PIGMENT.apricot, "#d98a2b", 0.4)}" opacity="0.2" filter="url(#wet)"/>`
-  // A few wisps of cloud (one across the sun) and birds, kept out of the middle, where the words or the app sit.
+  // A few wisps of cloud (one across the sun) and birds, kept out of the middle, where the words or the app sit:
+  // in the hero that leaves the sides and the strip over the window.
   const r = rng(seed * 31 + 7)
   const wisps: [number, number, number][] = low
     ? [[0.86, 0.22, 0.2], [0.9, 0.3, 0.13], [0.14, 0.12, 0.2], [0.6, 0.06, 0.12]]
-    : [[0.79, 0.07, 0.13], [0.84, 0.04, 0.09], [0.12, 0.05, 0.14], [0.38, 0.03, 0.1]]
+    : [[0.885, 0.095, 0.1], [0.95, 0.22, 0.06], [0.07, 0.07, 0.12], [0.32, 0.012, 0.12]]
   wisps.forEach(([x, y, len]) => (out += wisp(w * x, h * y, w * len, r)))
-  const flock: Pt[] = (low ? [[0.71, 0.15], [0.735, 0.185], [0.752, 0.14], [0.69, 0.18]] : [[0.62, 0.035], [0.645, 0.06], [0.665, 0.03]]).map(([x, y]) => [w * x, h * y])
+  const flock: Pt[] = (low ? [[0.71, 0.15], [0.735, 0.185], [0.752, 0.14], [0.69, 0.18]] : [[0.04, 0.14], [0.066, 0.175], [0.085, 0.13]]).map(([x, y]) => [w * x, h * y])
   out += birds(flock, Math.max(u * 0.13, 4), mixHex(PIGMENT.forest, PIGMENT.sky, 0.3))
   const colors = [
     mixHex(PIGMENT.sky, PIGMENT.skyWash, 0.5),

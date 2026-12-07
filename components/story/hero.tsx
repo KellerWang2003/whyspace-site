@@ -28,7 +28,8 @@ export function StoryHero({ still }: { still?: boolean }) {
         <Cta className="mt-10" />
       </div>
       <div className={cn(PAGE, "mt-12 sm:mt-14")}>
-        <div className="relative isolate overflow-hidden rounded-card px-3 pt-6 pb-6 sm:px-12 sm:pt-10 sm:pb-10">
+        {/* Only a strip of sky over the app window (Keller, Dec 7: less space at the top). */}
+        <div className="relative isolate overflow-hidden rounded-card px-3 pt-6 pb-6 sm:px-12 sm:pb-10">
           <Watercolor className="-z-10" />
           <div className="max-md:hidden">
             <Fit width={FLOW_W} height={FLOW_H}>

@@ -13,9 +13,9 @@ import { ChatHead } from "@/components/story/tool-snippet"
 // Everything is drawn at FLOW_W x FLOW_H, so wrap it in <Fit>.
 
 export const FLOW_W = 1560
-export const FLOW_H = 900
-/** Where the app window sits on the stage. */
-export const FLOW_WINDOW = { left: 148, top: 36 }
+export const FLOW_H = 864
+/** Where the app window sits on the stage: at its top, so the card's padding alone sets the sky above it. */
+export const FLOW_WINDOW = { left: 148, top: 0 }
 
 // When each mark turns on, in milliseconds from the start of a loop.
 const STEPS = ["said", "logged", "flying", "landed", "asked", "read", "answered"] as const
