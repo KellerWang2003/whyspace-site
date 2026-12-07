@@ -8,6 +8,7 @@ import { ArrowUp } from "lucide-react"
 import { cn } from "cn"
 import { CardWash, Wash } from "@/components/brand/paint"
 import { ToolMark } from "@/components/tool-mark"
+import { ChatHead } from "@/components/story/tool-snippet"
 import { AppMark } from "@/components/story/app"
 import { AppShot, SHOT_H as WIN_H, SHOT_W as WIN_W } from "@/components/story/app-shot"
 import { DECISIONS, type StoryDecision } from "@/components/story/data"
@@ -146,8 +147,8 @@ function StoryCard({ d, i }: { d: StoryDecision; i: number }) {
         <CardWash color={d.color} seed={i + 2} />
         <div data-said className="absolute inset-0 flex flex-col p-5">
           <span className="flex items-center gap-2 type-label font-normal text-muted-foreground">
-            <ToolMark name={d.tool} className="size-4" />
             {d.role}&apos;s AI chat
+            <ToolMark name={d.tool} className="ml-auto size-4" />
           </span>
           <p className="mt-3 type-subhead font-normal">&ldquo;{d.said}&rdquo;</p>
         </div>
@@ -155,8 +156,8 @@ function StoryCard({ d, i }: { d: StoryDecision; i: number }) {
           <span className="type-label text-primary">● Decided</span>
           <p className="mt-2 type-heading text-balance">{d.title}</p>
           <span className="mt-auto flex items-center gap-2 type-label font-normal text-muted-foreground">
-            <ToolMark name={d.tool} className="size-3.5" />
             {d.role}
+            <ToolMark name={d.tool} className="ml-auto size-3.5" />
           </span>
         </div>
       </div>
@@ -164,16 +165,12 @@ function StoryCard({ d, i }: { d: StoryDecision; i: number }) {
   )
 }
 
-// Whyspace inside another AI tool, marked the same way as in the hero: the tool by name, whose chat it is, and a
+// Whyspace inside another AI tool, marked the same way as in the hero: whose chat it is, the tool's mark, and a
 // chip with the w for what Whyspace did there.
 function AgentChat({ tool, who, ask, answer, clash, short, className }: { tool: string; who: string; ask: string; answer: string; clash?: boolean; short?: boolean; className?: string }) {
   return (
     <div data-agent className={cn("absolute w-80 overflow-hidden rounded-2xl border bg-paper text-left opacity-0", className)}>
-      <div className="flex h-10 items-center gap-2 border-b px-4 type-body">
-        <ToolMark name={tool} className="size-4" />
-        <span className="font-medium">{tool}</span>
-        <span className="text-muted-foreground">{who}</span>
-      </div>
+      <ChatHead tool={tool} who={who} />
       <div className="flex flex-col gap-3 p-4 type-body">
         <div className="max-w-5/6 self-end rounded-2xl bg-muted px-3.5 py-2">{ask}</div>
         <span className={cn("flex w-fit items-center gap-2 rounded-full py-1.5 pr-3.5 pl-3 type-label", clash ? "bg-rose-wash text-destructive" : "bg-leaf-wash")}>

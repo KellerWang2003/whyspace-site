@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { Email, mailto } from "@/components/fact"
-import { StoryNav } from "@/components/story/nav"
+import { NavRoom, StoryNav } from "@/components/story/nav"
 import { Button } from "@/components/ui/button"
 
 export const metadata: Metadata = { title: "Support · Whyspace" }
@@ -20,6 +20,7 @@ export default function SupportPage() {
     <>
       <StoryNav />
       <main className="mx-auto flex w-full max-w-xl flex-1 flex-col px-6 pt-24 pb-32">
+        <NavRoom />
         <h1 className="type-display text-balance">Support</h1>
         <ul className="mt-10 divide-y rounded-lg border">
           {ROWS.map((row) => {

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react"
-import { StoryNav } from "@/components/story/nav"
+import { NavRoom, StoryNav } from "@/components/story/nav"
 import { UPDATED } from "@/lib/facts"
 
 // Long reading text: the privacy policy, the terms and the help pages. Headings, paragraphs, lists
@@ -30,6 +30,7 @@ export function DocPage({
     <>
       <StoryNav />
       <main className="mx-auto w-full max-w-2xl flex-1 px-6 pt-24 pb-32">
+        <NavRoom />
         <h1 className="type-display text-balance">{title}</h1>
         {updated && <p className="mt-3 type-body text-muted-foreground">Last updated {UPDATED}</p>}
         <div className={PROSE}>{children}</div>

@@ -6,7 +6,7 @@ import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Textarea } from "@/components/ui/textarea"
 import { PAGE } from "@/components/story/layout"
-import { StoryNav } from "@/components/story/nav"
+import { NavRoom, StoryNav } from "@/components/story/nav"
 import { HERO_SIZE, PagePill } from "@/components/story/page-kit"
 
 export type FormField = { label: string; type?: string; textarea?: boolean; options?: string[] }
@@ -68,6 +68,7 @@ export function FormPage({
       <main className="flex flex-1 flex-col">
         <section className="relative isolate overflow-hidden pb-section">
           <Wash color={color} corner="top-right" seed={name.length + 3} />
+          <NavRoom />
           <div className={cn(PAGE, "grid items-start gap-12 pt-20 sm:pt-28 lg:grid-cols-2 lg:gap-20")}>
             <div>
               <PagePill color={color}>{name}</PagePill>

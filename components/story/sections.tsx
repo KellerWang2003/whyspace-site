@@ -2,7 +2,6 @@ import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { cn } from "cn"
 import { Wash } from "@/components/brand/paint"
-import { ThreadBow, ThreadCarry } from "@/components/brand/thread-art"
 import { Reveal } from "@/components/reveal"
 import { AppShot, NEAR, SHOT_H, SHOT_W } from "@/components/story/app-shot"
 import { Fit } from "@/components/story/fit"
@@ -10,29 +9,6 @@ import { PAGE, WASH_SOFT_TOP } from "@/components/story/layout"
 import { Cta } from "@/components/story/cta"
 import { PaintedIcon, type Art } from "@/components/story/painted-icon"
 import { Watercolor } from "@/components/story/watercolor"
-
-// Part two, Bobbin, opens on what it's for (Keller, Dec 6): your team keeps running when people are offline. The
-// thread that ran through the team's part carries on into it. Then the scroll introduces Bobbin (bobbin-intro.tsx)
-// and plays the night that shows it (bobbin-night.tsx).
-export function BobbinTurn() {
-  return (
-    // The room under the heading keeps the tails of its last line inside the section, which clips.
-    <section className="relative isolate overflow-hidden pt-section pb-10 text-center">
-      <Wash color="lavender" corner="top-left" seed={21} className={WASH_SOFT_TOP} />
-      <Reveal>
-        <ThreadCarry draw className="mx-auto h-36 w-full max-w-3xl" />
-      </Reveal>
-      <p className="mx-auto mt-8 flex w-fit items-center gap-2.5 rounded-full bg-lavender-wash py-2 pr-5 pl-4 type-subhead font-medium">
-        <span aria-hidden className="size-2 rounded-full bg-lavender" />
-        Bobbin
-      </p>
-      <h2 className="mx-auto mt-6 max-w-4xl px-6 type-hero text-balance" style={TURN_SIZE}>
-        Keep your product team running 24/7.
-      </h2>
-    </section>
-  )
-}
-const TURN_SIZE = { "--text-hero": "clamp(2.75rem, 1.9rem + 2.6vw, 4.25rem)" } as React.CSSProperties
 
 // Your view across projects: the app's Projects overview, as a real screenshot. It's about you keeping up while
 // many agents work, not about managing projects.
@@ -93,18 +69,15 @@ export function FeaturesStory() {
 }
 
 // The close, as one card that pulls the eye (Keller, Dec 6): the valley the page opened on, seen from further
-// back, with the thread tied in a bow, the line and the download. No steps under it (Keller, Dec 7). Other pages
-// end on the same card, with their own line.
+// back, with the line and the download. No bow above it and no steps under it, and the line at the section titles'
+// size (Keller, Dec 7). Other pages end on the same card, with their own line.
 export function ClosingStory({ title = "Bring your team’s decisions into every chat." }: { title?: string }) {
   return (
     <section className="pb-section">
       <div className={PAGE}>
-        <div className="relative isolate overflow-hidden rounded-card px-6 pt-14 pb-36 text-center sm:pt-20 sm:pb-64">
+        <div className="relative isolate overflow-hidden rounded-card px-6 pt-20 pb-40 text-center sm:pt-28 sm:pb-48">
           <Watercolor low seed={7} className="-z-10" />
-          <Reveal>
-            <ThreadBow draw className="mx-auto h-24 w-full max-w-2xl" />
-          </Reveal>
-          <h2 className="mx-auto mt-4 max-w-5xl type-hero text-balance">{title}</h2>
+          <h2 className="mx-auto max-w-3xl type-display-xl text-balance">{title}</h2>
           <Cta onPaint className="mt-10" />
         </div>
       </div>

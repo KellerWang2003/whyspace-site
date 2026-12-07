@@ -5,6 +5,7 @@ import { HOME_LANDS, HomeShot, PanelShot } from "@/components/story/app-shot"
 import { Fit } from "@/components/story/fit"
 import { FLOW_H, FLOW_W, FLOW_WINDOW, HeroFlow, HeroFlowSteps } from "@/components/story/hero-flow"
 import { PAGE } from "@/components/story/layout"
+import { NavRoom } from "@/components/story/nav"
 import { Watercolor } from "@/components/story/watercolor"
 
 const HERO_SIZE = { "--text-hero": "clamp(2.75rem, 1.9rem + 2.6vw, 4.25rem)" } as React.CSSProperties
@@ -15,7 +16,8 @@ const HERO_SIZE = { "--text-hero": "clamp(2.75rem, 1.9rem + 2.6vw, 4.25rem)" } a
 export function StoryHero({ still }: { still?: boolean }) {
   return (
     <section className="relative isolate overflow-hidden">
-      <div className="mx-auto max-w-5xl px-page pt-24 text-center sm:pt-32">
+      <NavRoom />
+      <div className="mx-auto max-w-5xl px-page pt-14 text-center sm:pt-20">
         {/* A step down from the system's hero size (Keller, Dec 6: a little too big), kept to this headline. */}
         <h1 className="mx-auto max-w-4xl type-hero text-balance" style={HERO_SIZE}>
           Your team&apos;s decisions, available to every agent.
@@ -25,8 +27,8 @@ export function StoryHero({ still }: { still?: boolean }) {
         </p>
         <Cta className="mt-10" />
       </div>
-      <div className={cn(PAGE, "mt-16 sm:mt-20")}>
-        <div className="relative isolate overflow-hidden rounded-card px-3 pb-8 pt-10 sm:px-12 sm:pb-16 sm:pt-24">
+      <div className={cn(PAGE, "mt-12 sm:mt-14")}>
+        <div className="relative isolate overflow-hidden rounded-card px-3 pt-6 pb-6 sm:px-12 sm:pt-10 sm:pb-10">
           <Watercolor className="-z-10" />
           <div className="max-md:hidden">
             <Fit width={FLOW_W} height={FLOW_H}>

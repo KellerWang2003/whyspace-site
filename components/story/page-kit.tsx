@@ -10,6 +10,7 @@ import { Reveal } from "@/components/reveal"
 import { Cta } from "@/components/story/cta"
 import { Fit, type Near } from "@/components/story/fit"
 import { PAGE } from "@/components/story/layout"
+import { NavRoom } from "@/components/story/nav"
 import { ToolSnippet, type Snippet } from "@/components/story/tool-snippet"
 
 // A page's color, as the pill that names it.
@@ -39,6 +40,7 @@ export function PageHero({ color, name, title, line, buttons = true, children }:
   return (
     <section className="relative isolate overflow-hidden">
       <Wash color={color} corner="top-right" seed={name.length + 3} />
+      <NavRoom />
       <div className="mx-auto max-w-5xl px-page pt-20 text-center sm:pt-28">
         <PagePill color={color} className="mx-auto">
           {name}

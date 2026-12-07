@@ -1,7 +1,8 @@
 "use client"
-// The site's top nav (Keller, Dec 6, picked A): a bar that floats with a gap around it and opens downward into a
-// drawer of pictures instead of a list of words. The drawer opens OVER the page: it never pushes the page down.
-// Every page uses it; components/site-header.tsx is the bar it replaced, still shown on the design system page.
+// The site's top nav: a bar across the top of the window (Keller, Dec 7: back from the floating bar he picked on
+// Dec 6) that opens downward into a drawer of pictures instead of a list of words. It lies OVER the page: the page
+// starts at the very top under it, and the drawer never pushes anything down. Every page uses it, with NavRoom at
+// the top of its first section; components/site-header.tsx is the mid-fi bar, still shown on the design system page.
 import Image from "next/image"
 import Link from "next/link"
 import { useEffect, useId, useRef, useState, type ReactNode } from "react"
@@ -191,6 +192,12 @@ function Drawer({ id, open, shown, className }: { id: string; open: boolean; sho
   )
 }
 
+/** The bar's height, at the top of a page's first section: the section's ground runs up under the bar, and its
+    words start below it. */
+export function NavRoom() {
+  return <div aria-hidden className="h-16 shrink-0" />
+}
+
 export function StoryNav() {
   const [open, setOpen] = useState<string | null>(null)
   const [shown, setShown] = useState<string | null>(null)
@@ -305,20 +312,18 @@ export function StoryNav() {
   )
 
   return (
-    // The header keeps the closed bar's height in the page, and the bar hangs from it: a menu opens over the page
-    // and never moves what's under it.
-    <header ref={root} className="pointer-events-none sticky top-0 z-40 h-17.5">
-      <div className={cn(PAGE, "absolute inset-x-0 top-3")}>
-        <div {...box} className={cn("pointer-events-auto overflow-hidden rounded-card border transition-colors", open ? "bg-paper" : "bg-paper/85 backdrop-blur-xl")}>
-          <div className="flex h-14 items-center gap-6 pr-2.5 pl-5">
-            {logo}
-            <nav aria-label="Main" className="hidden items-center gap-0.5 lg:flex">
-              {links}
-            </nav>
-            {end}
-          </div>
-          <Drawer id={drawer} open={!!open} shown={shown} className="px-3 pb-3" />
+    // The bar lies over the page and takes no room in it (Keller, Dec 6): every page starts at the very top, under
+    // the bar, with NavRoom keeping its words clear of it, and a menu opens over the page.
+    <header ref={root} className="fixed inset-x-0 top-0 z-40">
+      <div {...box} className={cn("border-b transition-colors", open ? "bg-paper" : "bg-paper/85 backdrop-blur-xl")}>
+        <div className={cn(PAGE, "flex h-16 items-center gap-6")}>
+          {logo}
+          <nav aria-label="Main" className="hidden items-center gap-0.5 lg:flex">
+            {links}
+          </nav>
+          {end}
         </div>
+        <Drawer id={drawer} open={!!open} shown={shown} className={cn(PAGE, "pb-6")} />
       </div>
     </header>
   )

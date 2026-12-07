@@ -5,7 +5,7 @@ import { ArrowUp } from "lucide-react"
 import { cn } from "cn"
 import { DecisionSlip } from "@/components/ds/decision-slip"
 import { AppMark } from "@/components/story/app"
-import { ToolMark } from "@/components/tool-mark"
+import { ChatHead } from "@/components/story/tool-snippet"
 
 // The hero's flow, on a loop: a decision is said in one AI tool, Whyspace logs it, it lands in the app, and
 // another teammate's agent in another tool reads it. The app picture is passed in (a real screenshot, see
@@ -63,11 +63,7 @@ function ToolChat({
 }) {
   return (
     <div className={cn("w-80 overflow-hidden rounded-2xl border bg-paper text-left", className)}>
-      <div className="flex h-10 items-center gap-2 border-b px-4 type-body">
-        <ToolMark name={tool} className="size-4" />
-        <span className="font-medium">{tool}</span>
-        <span className="text-muted-foreground">{who}</span>
-      </div>
+      <ChatHead tool={tool} who={who} />
       <div className="flex min-h-44 flex-col gap-3 p-4 type-body">
         <div className={cn("max-w-5/6 self-end rounded-2xl bg-muted px-3.5 py-2", HIDDEN, SHOW[on[0]])}>{ask}</div>
         <Did on={on[1]}>{did}</Did>

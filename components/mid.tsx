@@ -4,12 +4,13 @@ import Link from "next/link"
 import { ChevronDown, Download, Image as ImageIcon, Quote as QuoteIcon } from "lucide-react"
 import { cn } from "cn"
 import { Button } from "@/components/ui/button"
-import { StoryNav } from "@/components/story/nav"
+import { NavRoom, StoryNav } from "@/components/story/nav"
 import type { Qa } from "@/lib/site"
 
 export function PageShell({ children }: { children: React.ReactNode }) {
   return (
     <>
+      <NavRoom />
       <div className="bg-foreground px-6 py-1.5 text-center type-body text-background">
         Mid-fidelity mock. The copy and visuals are placeholders.
       </div>

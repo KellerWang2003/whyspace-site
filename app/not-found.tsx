@@ -2,13 +2,14 @@ import Link from "next/link"
 import { ThreadLoop } from "@/components/brand/thread-art"
 import { Button } from "@/components/ui/button"
 import { PAGE } from "@/components/story/layout"
-import { StoryNav } from "@/components/story/nav"
+import { NavRoom, StoryNav } from "@/components/story/nav"
 
 export default function NotFound() {
   return (
     <>
       <StoryNav />
       <main className="flex flex-1 flex-col">
+        <NavRoom />
         <section className="overflow-hidden py-section text-center">
           <ThreadLoop draw className="w-full" />
           <div className={PAGE}>
