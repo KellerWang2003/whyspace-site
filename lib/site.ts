@@ -1,5 +1,4 @@
-// The site's map: every page, how the nav and footer group them. Mid-fidelity, so most pages are
-// mocks; `now` says which (Live, Mock, Needs real text, Later), matching the planning doc.
+// The site's map: every page, and how the nav and footer group them.
 export const APP_URL = "https://app.whyspace.app"
 
 export type NavLink = { href: string; label: string }
