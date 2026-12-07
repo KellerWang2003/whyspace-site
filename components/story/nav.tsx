@@ -1,7 +1,7 @@
 "use client"
 // The site's top nav (Keller, Dec 6, picked A): a bar that floats with a gap around it and opens downward into a
-// drawer of pictures instead of a list of words. Every page uses it; components/site-header.tsx is the bar it
-// replaced, still shown on the design system page.
+// drawer of pictures instead of a list of words. The drawer opens OVER the page: it never pushes the page down.
+// Every page uses it; components/site-header.tsx is the bar it replaced, still shown on the design system page.
 import Image from "next/image"
 import Link from "next/link"
 import { useEffect, useId, useRef, useState, type ReactNode } from "react"
@@ -305,8 +305,10 @@ export function StoryNav() {
   )
 
   return (
-    <header ref={root} className="pointer-events-none sticky top-0 z-40 pt-3">
-      <div className={PAGE}>
+    // The header keeps the closed bar's height in the page, and the bar hangs from it: a menu opens over the page
+    // and never moves what's under it.
+    <header ref={root} className="pointer-events-none sticky top-0 z-40 h-17.5">
+      <div className={cn(PAGE, "absolute inset-x-0 top-3")}>
         <div {...box} className={cn("pointer-events-auto overflow-hidden rounded-card border transition-colors", open ? "bg-paper" : "bg-paper/85 backdrop-blur-xl")}>
           <div className="flex h-14 items-center gap-6 pr-2.5 pl-5">
             {logo}
