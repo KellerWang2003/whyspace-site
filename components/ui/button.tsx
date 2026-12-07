@@ -1,6 +1,6 @@
 // The app's button, from whyspace-app src/renderer/src/components/ui/button.tsx, kept the same (its look comes from
-// app/app-look.css, keyed on data-variant and data-size). Change it there first. The site adds one size: xl, the call
-// to action (Download and Request a demo at the top and bottom of a page).
+// app/app-look.css, keyed on data-variant and data-size). Change it there first. The site adds two sizes: xl, the call
+// to action (Download and Request a demo at the top and bottom of a page), and 2xl, the download page's one button.
 import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from 'cn'
 import { Button as ButtonPrimitive } from '@base-ui/react/button'
@@ -25,6 +25,7 @@ const buttonVariants = cva(
         sm: 'h-8 gap-1.5 rounded-md px-3 has-[>svg]:px-2.5',
         lg: 'h-10 rounded-md px-6 has-[>svg]:px-4',
         xl: "h-12 gap-2 px-6 text-base has-[>svg]:px-5 [&_svg:not([class*='size-'])]:size-4.5",
+        '2xl': "h-15 gap-2.5 px-8 text-lg has-[>svg]:px-7 [&_svg:not([class*='size-'])]:size-5",
         icon: 'size-9',
         'icon-xs': "size-6 rounded-md [&_svg:not([class*='size-'])]:size-3",
         'icon-sm': 'size-8',

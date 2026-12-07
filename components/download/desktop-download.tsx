@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useSyncExternalStore } from "react"
-import { ChevronDown, Download } from "lucide-react"
+import { ChevronDown } from "lucide-react"
 import { cn } from "cn"
 import { Button } from "@/components/ui/button"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
@@ -10,26 +10,51 @@ import { detectPlatform, PLATFORMS, type Platform } from "@/lib/downloads"
 
 const nothing = () => () => {}
 
+/** The big download button's first half: square where it meets the arrow. */
+const HALF = "relative rounded-r-none! focus-visible:z-10"
+
 /** The visitor's computer, read once in the browser. The server draws the Mac until then. */
 export function usePlatform(): Platform {
   return useSyncExternalStore(nothing, detectPlatform, () => "mac")
 }
 
-/** The download for the visitor's computer, with a picker above it for the other one. */
+/** The download for the visitor's computer as one big button, with the other computer behind its arrow, so the
+ *  picker is part of the button (Keller, Dec 7). The theme rounds every button, so each half squares the corners where
+ *  they meet, and the half with the keyboard's focus sits on top so its ring shows whole. */
 export function DesktopDownload({ className }: { className?: string }) {
   const detected = usePlatform()
   const [chosen, setChosen] = useState<Platform | null>(null)
   const platform = chosen ?? detected
-  const { label, href } = PLATFORMS[platform]
+  const { href } = PLATFORMS[platform]
+  const name = platform === "windows" ? "Windows" : "Mac"
   return (
-    <div className={cn("flex flex-col items-start gap-4", className)}>
+    <div className={cn("inline-flex", className)}>
+      {href ? (
+        <Button size="2xl" data-press="none" className={HALF} nativeButton={false} render={<a href={href} />}>
+          <PlatformGlyph platform={platform} className="size-5" />
+          Download for {name}
+        </Button>
+      ) : (
+        <Button size="2xl" variant="secondary" data-press="none" className={cn(HALF, "text-muted-foreground disabled:opacity-100")} disabled>
+          <PlatformGlyph platform={platform} className="size-5" />
+          Coming soon to {name}
+        </Button>
+      )}
       <DropdownMenu>
-        <DropdownMenuTrigger className="-ml-2 inline-flex items-center gap-2 rounded-md px-2 py-1 type-prose outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring data-popup-open:bg-muted">
-          <PlatformGlyph platform={platform} />
-          {label}
-          <ChevronDown strokeWidth={1.5} className="size-4 text-muted-foreground" />
+        <DropdownMenuTrigger
+          render={
+            <Button
+              size="2xl"
+              variant={href ? "default" : "secondary"}
+              data-press="none"
+              aria-label="Choose your computer"
+              className="relative rounded-l-none! border-l border-current/15 px-4 focus-visible:z-10 has-[>svg]:px-4"
+            />
+          }
+        >
+          <ChevronDown strokeWidth={1.5} />
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="start">
+        <DropdownMenuContent align="end">
           {(Object.keys(PLATFORMS) as Platform[]).map((p) => (
             <DropdownMenuItem key={p} onClick={() => setChosen(p)}>
               <PlatformGlyph platform={p} />
@@ -38,16 +63,6 @@ export function DesktopDownload({ className }: { className?: string }) {
           ))}
         </DropdownMenuContent>
       </DropdownMenu>
-      {href ? (
-        <Button size="xl" nativeButton={false} render={<a href={href} />}>
-          Download
-          <Download strokeWidth={1.5} />
-        </Button>
-      ) : (
-        <Button size="xl" variant="secondary" disabled>
-          Coming soon
-        </Button>
-      )}
     </div>
   )
 }
