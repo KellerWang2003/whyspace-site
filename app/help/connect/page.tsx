@@ -50,7 +50,7 @@ function Go({ href, primary, children }: { href: string; primary?: boolean; chil
 
 export default function ConnectPage() {
   return (
-    <DocPage title="Connect Whyspace to your AI tools">
+    <DocPage name="Help" color="sky" title="Connect Whyspace to your AI tools">
       <CopyAddress value={CONNECTOR_URL} />
       <nav className="mt-4 flex flex-wrap gap-2">
         {TOOLS.map((t) => (

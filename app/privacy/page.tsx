@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Privacy policy · Whyspace" }
 // personal data this page doesn't name. Change both together.
 export default function PrivacyPage() {
   return (
-    <DocPage title="Privacy policy" updated>
+    <DocPage name="Privacy" title="Privacy policy" updated>
       <p>
         Whyspace keeps what your team decided and why. This policy explains what we collect to do that, how we
         use it, who else handles it, and the choices you have. <Fact name="entity" /> runs Whyspace, and

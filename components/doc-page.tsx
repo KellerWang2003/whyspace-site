@@ -1,5 +1,7 @@
 import type { ReactNode } from "react"
-import { SiteHeader } from "@/components/site-header"
+import { Wash, type WashColor } from "@/components/brand/paint"
+import { NavRoom, StoryNav } from "@/components/story/nav"
+import { PagePill } from "@/components/story/page-kit"
 import { UPDATED } from "@/lib/facts"
 
 // Long reading text: the privacy policy, the terms and the help pages. Headings, paragraphs, lists
@@ -16,23 +18,35 @@ const PROSE = [
   "[&_strong]:font-medium",
 ].join(" ")
 
+// In the other pages' look since Dec 7: the page's color as a wash in the corner, its name in a pill and the title
+// at the section titles' size. The text itself is untouched.
 export function DocPage({
   title,
+  name,
+  color = "leaf",
   updated = false,
   children,
 }: {
   title: string
+  /** The page's name, in the pill over the title. */
+  name?: string
+  color?: WashColor
   /** Show the day the page last changed, as legal pages do. */
   updated?: boolean
   children: ReactNode
 }) {
   return (
     <>
-      <SiteHeader />
-      <main className="mx-auto w-full max-w-2xl flex-1 px-6 pt-24 pb-32">
-        <h1 className="type-display text-balance">{title}</h1>
-        {updated && <p className="mt-3 type-body text-muted-foreground">Last updated {UPDATED}</p>}
-        <div className={PROSE}>{children}</div>
+      <StoryNav />
+      <main className="relative isolate flex-1 overflow-clip">
+        <Wash color={color} corner="top-right" seed={title.length} />
+        <NavRoom />
+        <div className="mx-auto w-full max-w-2xl px-page pt-16 pb-section sm:pt-24">
+          {name && <PagePill color={color}>{name}</PagePill>}
+          <h1 className="mt-6 type-display-xl text-balance">{title}</h1>
+          {updated && <p className="mt-4 type-body text-muted-foreground">Last updated {UPDATED}</p>}
+          <div className={PROSE}>{children}</div>
+        </div>
       </main>
     </>
   )

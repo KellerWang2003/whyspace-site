@@ -1,0 +1,239 @@
+/* The app's component look, copied from whyspace-app src/renderer/src/styles/globals.css (its "Pressed" and
+   "High-fi" rules), so the site's buttons, fields, choices, tabs, menus, dialogs and tables are the app's own
+   (Keller, Dec 6: reuse the app's components). Change it there first, then copy it here. Only the rules for
+   components the site has; the app's nav, rail, overlay, search and Settings rules stay in the app. Unlayered,
+   like there, so they win over the components' own utilities. */
+
+:root {
+  --hifi-layer: var(--color-layer);
+  --hifi-button-radius: 10px;
+  --tray-radius: 22px;
+  --tray-pad: 5px;
+  --tray-inner-radius: calc(var(--tray-radius) - var(--tray-pad));
+  --menu-radius: 16px;
+  --menu-pad: 6px;
+  --menu-item-radius: calc(var(--menu-radius) - var(--menu-pad));
+  --dialog-radius: 24px;
+}
+
+/* Pressed (Keller, Nov 24, option C "Both, by size"). While it's held, everything you can click goes one step deeper,
+   and the small things (buttons, icon buttons, chips, segments, tabs) also shrink to 97%, label and all, like Linear's
+   and Vercel's buttons. Rows, cards and full-width buttons only go deeper, so a long list doesn't wobble. A small thing
+   becomes its own layer (will-change) as soon as the pointer or focus is on it, so the browser shrinks the picture it
+   already drew instead of redrawing the text at an odd size, which bent its letters while held (Keller, Nov 24).
+   Deeper is a faint ink wash laid over whatever fill the thing already has (its hover fill, while the pointer is on
+   it), so each component keeps its own colors; filled ones (Forest, rose, checked controls) take a stronger wash. Components get it from their data-slot. Anything else
+   that can be clicked gets the wash when it has a hover fill or border (a hover:bg- or hover:border- class) or
+   data-press, and also shrinks when it's an icon button (size-5 to size-10) or has data-press="in". data-press="none"
+   turns it off. Text-only links and buttons (hover:underline, hover:text-) stay as they are. A clickable thing inside
+   another one presses alone. The Components page holds them pressed with data-press-demo.
+   Unlayered like the High-fi rules below, so it wins over components' own utilities. The wash is !important because
+   some of those rules set the background shorthand. The lists sit in :where() so every rule here weighs the same and
+   the filled one wins by coming later. */
+:root {
+  --press-tint: color-mix(in oklab, var(--foreground) 6%, transparent);
+  --press-tint-filled: oklch(0 0 0 / 0.18);
+  --press-scale: 0.97;
+  --press-in: 80ms;
+  --press-out: 160ms;
+  --press-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+:root :where(
+  [data-button]:not([data-variant="link"]),
+  [data-slot="toggle"],
+  [data-slot="toggle-group-item"]:not([data-pressed]),
+  [data-slot="tabs-trigger"],
+  [data-sidebar="menu-button"], [data-sidebar="menu-sub-button"], [data-sidebar="menu-action"],
+  [data-slot="dropdown-menu-item"], [data-slot="dropdown-menu-checkbox-item"], [data-slot="dropdown-menu-radio-item"], [data-slot="dropdown-menu-sub-trigger"],
+  [data-slot="select-trigger"], [data-slot="select-item"], [data-slot="command-item"],
+  [data-slot="checkbox"], [data-slot="radio-group-item"], [data-slot="switch"],
+  :is(a, button)[data-slot="item"], :is(a, button)[data-slot="badge"],
+  :is(button, a[href], [role="button"]):is([class*="hover:bg-"], [class*="hover:border-"], [data-press])
+):where(:not(:disabled, [aria-disabled="true"], [data-disabled], [data-press="none"], [data-slot="tabs-list"][data-variant="line"] [data-slot="tabs-trigger"], :has(:is(button, a[href], [role="button"]):active))):is(:active, [data-press-demo]) {
+  background-image: linear-gradient(var(--press-tint), var(--press-tint)) !important;
+}
+:root :where(
+  [data-button]:is([data-variant="default"], [data-variant="destructive"]),
+  :is([data-slot="checkbox"], [data-slot="radio-group-item"], [data-slot="switch"])[data-checked]
+):where(:not(:disabled, [aria-disabled="true"], [data-disabled], [data-press="none"], [data-slot="tabs-list"][data-variant="line"] [data-slot="tabs-trigger"], :has(:is(button, a[href], [role="button"]):active))):is(:active, [data-press-demo]) {
+  background-image: linear-gradient(var(--press-tint-filled), var(--press-tint-filled)) !important;
+}
+:root :where(
+  [data-button]:not([data-variant="link"], .w-full),
+  [data-slot="toggle"], [data-slot="toggle-group-item"], [data-slot="tabs-trigger"],
+  :is(a, button)[data-slot="badge"],
+  button:is(.size-5, .size-6, .size-7, .size-8, .size-9, .size-10),
+  [data-press="in"]
+):where(:not(:disabled, [aria-disabled="true"], [data-disabled], [data-press="none"])) {
+  transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, translate, scale, rotate;
+  transition-duration: var(--press-out);
+  transition-timing-function: var(--press-ease);
+}
+:root :where(
+  [data-button]:not([data-variant="link"], .w-full),
+  [data-slot="toggle"], [data-slot="toggle-group-item"], [data-slot="tabs-trigger"],
+  :is(a, button)[data-slot="badge"],
+  button:is(.size-5, .size-6, .size-7, .size-8, .size-9, .size-10),
+  [data-press="in"]
+):where(:not(:disabled, [aria-disabled="true"], [data-disabled], [data-press="none"])):is(:hover, :focus-visible, :active, [data-press-demo]) {
+  will-change: scale;
+}
+:root :where(
+  [data-button]:not([data-variant="link"], .w-full),
+  [data-slot="toggle"], [data-slot="toggle-group-item"], [data-slot="tabs-trigger"],
+  :is(a, button)[data-slot="badge"],
+  button:is(.size-5, .size-6, .size-7, .size-8, .size-9, .size-10),
+  [data-press="in"]
+):where(:not(:disabled, [aria-disabled="true"], [data-disabled], [data-press="none"], :has(:is(button, a[href], [role="button"]):active))):is(:active, [data-press-demo]) {
+  scale: var(--press-scale);
+  transition-duration: var(--press-in);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root :is(:active, [data-press-demo]) { scale: none !important; }
+}
+
+/* High-fi: the layers. Unlayered, so they win over the components' own utilities. Light by rule (Keller):
+   fills and layering carry the structure, with no drop shadows and as few strokes as possible. */
+:root [data-button] { border-radius: var(--hifi-button-radius); }
+:root :is([data-slot="toggle-group"], [data-slot="toggle"]) { border-radius: var(--hifi-button-radius); }
+/* Secondary buttons are a soft gray fill, not an outline. */
+:root [data-button][data-variant="outline"] {
+  border-color: transparent;
+  box-shadow: none;
+  background: color-mix(in oklab, var(--foreground) 5%, transparent);
+}
+:root [data-button][data-variant="outline"]:hover { background: color-mix(in oklab, var(--foreground) 9%, transparent); }
+
+/* Lucide draws at 2px; high-fi thins every icon to 1.5px. */
+:root svg.lucide { stroke-width: 1.5px; }
+/* Fields: focus is a leaf border with a faint halo, not the heavy 3px ring. */
+:root [data-slot="input"]:focus-visible,
+:root [data-slot="textarea"]:focus-visible,
+:root [data-slot="select-trigger"]:focus-visible {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--ring) 14%, transparent);
+}
+
+/* One primary button under High-fi: every filled button with a label has the same height, padding and type, whatever
+   size the page asked for. Row actions (xs), icon-only buttons and the floating pill's small buttons keep their own size. */
+:root [data-button]:is([data-variant="default"], [data-variant="destructive"]):is([data-size="default"], [data-size="sm"], [data-size="lg"]):not(.h-7) {
+  height: 2.25rem;
+  padding-inline: 1rem;
+  gap: 0.375rem;
+  font-size: 0.875rem;
+}
+:root [data-button]:is([data-variant="default"], [data-variant="destructive"]):is([data-size="default"], [data-size="sm"], [data-size="lg"]):not(.h-7):has(> svg) {
+  padding-inline: 0.875rem 1rem;
+}
+
+/* Buttons beside a primary button (Cancel, a second answer) match its size under High-fi. */
+:root :has(> [data-button][data-variant="default"]) > [data-button]:is([data-variant="outline"], [data-variant="secondary"], [data-variant="ghost"]):is([data-size="default"], [data-size="sm"], [data-size="lg"]):not(.h-7) {
+  height: 2.25rem;
+  padding-inline: 1rem;
+  font-size: 0.875rem;
+}
+
+/* ===== High-fi components (Keller's picks from #/playground/system, Nov 11) =====
+   Inputs: paper ring. Choices: soft fills, the chosen segment a painted gray pebble. Tabs, views and tables: one tray
+   (the Bars rule). Menus and dialogs: paper. Rows: tray. The decision card's pigment header lives in app/card.tsx. */
+:root {
+  --hifi-hairline: oklch(0 0 0 / 0.07);
+  --hifi-fill: color-mix(in oklab, var(--foreground) 5%, transparent);
+  --hifi-halo: color-mix(in oklab, var(--ring) 16%, transparent);
+  --hifi-segment: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 28' preserveAspectRatio='none'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='2' seed='9'/><feDisplacementMap in='SourceGraphic' scale='1.8'/></filter><path filter='url(%23f)' fill='%23e2e2da' d='M8 2.2c14-.8 30-.7 44 .1 4.4.6 6.2 3.4 6.2 11.4 0 8.2-1.6 11.4-6.4 11.9-14.4.8-30 .8-44 0C3.6 25 1.8 22.4 1.8 14 1.8 5.6 3.6 2.8 8 2.2z'/></svg>");
+}
+
+/* Inputs: paper with a faint ring; focus draws the ring in leaf with a soft halo. */
+:root :is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"]):not(.border-transparent, .border-0, .border-none, .shadow-none) {
+  border-color: transparent;
+  border-radius: 12px;
+  background: var(--background);
+  box-shadow: 0 0 0 1px oklch(0 0 0 / 0.1);
+}
+:root :is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"]):not(.border-transparent, .border-0, .border-none, .shadow-none):hover { box-shadow: 0 0 0 1px oklch(0 0 0 / 0.16); }
+:root :is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"]):not(.border-transparent, .border-0, .border-none, .shadow-none):focus-visible {
+  border-color: transparent;
+  box-shadow: 0 0 0 1px var(--ring), 0 0 0 4px var(--hifi-halo);
+}
+:root [data-slot="textarea"]:not(.border-transparent, .border-0, .border-none, .shadow-none) { padding: 0.625rem 0.75rem; }
+
+/* Choices: gray fills when off, Forest when on. */
+:root :is([data-slot="checkbox"], [data-slot="radio-group-item"]) {
+  width: 18px;
+  height: 18px;
+  border-color: transparent;
+  box-shadow: none;
+  background: color-mix(in oklab, var(--foreground) 9%, transparent);
+}
+:root [data-slot="checkbox"] { border-radius: 6px; }
+:root :is([data-slot="checkbox"], [data-slot="radio-group-item"])[data-checked] { background: var(--primary); }
+:root [data-slot="radio-group-item"][data-checked] svg { fill: var(--primary-foreground); stroke: var(--primary-foreground); width: 7px; height: 7px; }
+:root [data-slot="switch"][data-size="default"] { height: 22px; width: 38px; padding: 2px; border: 0; box-shadow: none; }
+:root [data-slot="switch"][data-size="default"] [data-slot="switch-thumb"] { width: 18px; height: 18px; }
+:root [data-slot="switch"][data-unchecked] { background: color-mix(in oklab, var(--foreground) 13%, transparent); }
+/* Segments (toggle groups): no box; the chosen one sits on a painted gray pebble. */
+:root [data-slot="toggle-group"] { gap: 2px; box-shadow: none; }
+:root [data-slot="toggle-group-item"] { border: 0; box-shadow: none; border-radius: 10px; background: transparent; color: var(--muted-foreground); }
+:root [data-slot="toggle-group-item"]:hover { background: var(--hifi-fill); color: var(--foreground); }
+:root [data-slot="toggle-group-item"][data-pressed] { background: var(--hifi-segment) center / 100% 100% no-repeat; color: var(--foreground); }
+
+/* Bars, tabs and views (Keller, Nov 11: "One tray", from #/playground/system/bars). Gray is a tray that holds things,
+   never a stripe: a table sits in the gray layer, and nothing stacked above it is gray. Views and segmented switches
+   are text with a soft ink tile on the open one; line tabs are text with a Forest marker under the open tab. Every
+   control in a toolbar row is 36px. */
+:root {
+  --hifi-tile: color-mix(in oklab, var(--foreground) 7%, transparent);
+  --hifi-marker: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'><filter id='f' x='-5%' y='-60%' width='110%' height='220%'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='4'/><feDisplacementMap in='SourceGraphic' scale='2.2'/></filter><path d='M4 6.2C24 4.4 50 5.6 74 4.5S106 5.4 116 4.1' fill='none' stroke='%2340542E' stroke-width='3.6' stroke-linecap='round' filter='url(%23f)'/></svg>");
+}
+:root [data-slot="tabs-trigger"] { box-shadow: none; }
+:root [data-slot="tabs-list"][data-variant="default"] [data-slot="tabs-trigger"] { height: 100%; border-radius: 10px; padding-inline: 0.625rem; }
+:root [data-slot="tabs-list"][data-variant="default"] [data-slot="tabs-trigger"][data-active] { background: var(--hifi-tile); }
+/* The older views row (ViewTabs) drops its rule and lines everything up on the middle. */
+/* 36px controls: icon buttons and fields in a views row or beside the primary button. */
+:root :has(> [data-button][data-variant="default"]) > [data-button][data-size="icon-sm"] { width: 2.25rem; height: 2.25rem; }
+/* A view being renamed is a shorter field with room around it. The row clips what it scrolls, so the field's focus
+   ring has to fit inside the row's 36px. */
+/* Line tabs: text; the open tab carries a hand-drawn Forest marker. No strip and no rule under the bar. */
+:root [data-slot="tabs-list"][data-variant="line"] { height: auto; gap: 2px; padding: 0; background: transparent; border-radius: 0; }
+:root [data-slot="tabs-list"][data-variant="line"] [data-slot="tabs-trigger"] { flex: none; height: 2.25rem; padding-inline: 0.5rem; margin-bottom: 0; border-radius: 10px; background: transparent; color: var(--muted-foreground); }
+:root [data-slot="tabs-list"][data-variant="line"] [data-slot="tabs-trigger"]:is(:hover, [data-active]) { color: var(--foreground); background: transparent; }
+:root [data-slot="tabs-list"][data-variant="line"] [data-slot="tabs-trigger"]::after { display: block; background: var(--hifi-marker) center / 100% 100% no-repeat; height: 7px; left: 8px; right: 8px; opacity: 0; translate: 0 -5px; }
+:root [data-slot="tabs-list"][data-variant="line"] [data-slot="tabs-trigger"][data-active]::after { opacity: 1; }
+:root .border-b:has(> [data-slot="tabs"] > [data-slot="tabs-list"][data-variant="line"]) { border-bottom-color: transparent; padding-bottom: 0; }
+
+/* Menus and dialogs: paper with a faint ring, like a project's hover card in the rail. No shadows. */
+:root :is([data-slot="dropdown-menu-content"], [data-slot="dropdown-menu-sub-content"], [data-slot="context-menu-content"], [data-slot="context-menu-sub-content"], [data-slot="select-content"], [data-slot="popover-content"], [data-slot="hover-card-content"]) {
+  border: 0;
+  border-radius: var(--menu-radius);
+  background: var(--background);
+  box-shadow: 0 0 0 1px var(--hifi-hairline);
+}
+:root :is([data-slot="dropdown-menu-content"], [data-slot="dropdown-menu-sub-content"], [data-slot="context-menu-content"], [data-slot="select-content"]) { padding: var(--menu-pad); }
+:root :is([data-slot="dropdown-menu-item"], [data-slot="dropdown-menu-sub-trigger"], [data-slot="dropdown-menu-checkbox-item"], [data-slot="dropdown-menu-radio-item"], [data-slot="context-menu-item"], [data-slot="select-item"]) {
+  min-height: 2.125rem;
+  gap: 0.625rem;
+  border-radius: var(--menu-item-radius);
+}
+:root :is([data-slot="dropdown-menu-item"], [data-slot="dropdown-menu-sub-trigger"], [data-slot="context-menu-item"]):not([data-inset]) { padding-inline: 0.625rem; }
+:root :is([data-slot="dropdown-menu-item"], [data-slot="dropdown-menu-sub-trigger"], [data-slot="dropdown-menu-checkbox-item"], [data-slot="dropdown-menu-radio-item"], [data-slot="context-menu-item"], [data-slot="select-item"]):is(:focus, [data-highlighted]) { background: var(--hifi-fill); }
+:root :is([data-slot="dropdown-menu-separator"], [data-slot="context-menu-separator"], [data-slot="select-separator"]) { margin: 4px 10px; background: var(--hifi-hairline); }
+:root [data-slot="tooltip-content"] { border-radius: 8px; padding: 6px 10px; }
+:root :is([data-slot="dialog-overlay"], [data-slot="alert-dialog-overlay"], [data-slot="sheet-overlay"][data-look="overlay"]) { background: oklch(0.2 0 0 / 0.18); }
+:root :is([data-slot="dialog-content"], [data-slot="alert-dialog-content"]) { border: 0; box-shadow: none; border-radius: var(--dialog-radius); padding: 28px; gap: 20px; }
+:root :is([data-slot="dialog-title"], [data-slot="alert-dialog-title"]) { font-family: var(--font-serif); font-size: var(--text-heading); line-height: var(--text-heading--line-height); font-weight: 400; }
+
+/* Table: one tray. The table sits in the gray layer like the rows do; its labels sit in the tray and the rows are
+   paper, split by faint hairlines, rounder at the ends. */
+:root [data-slot="table-container"] { background: var(--hifi-layer); border-radius: var(--tray-radius); padding: 0 var(--tray-pad) var(--tray-pad); }
+:root [data-slot="table"] { border-collapse: separate; border-spacing: 0; }
+:root [data-slot="table-header"] tr { background: transparent !important; border: 0; }
+:root [data-slot="table-head"] { height: 2.25rem; color: var(--muted-foreground); font-weight: 500; font-size: 0.75rem; border-radius: 0 !important; }
+:root [data-slot="table-body"] [data-slot="table-row"] { border: 0; }
+:root [data-slot="table-body"] [data-slot="table-cell"] { padding-block: 0.875rem; background: var(--background); border-bottom: 1px solid var(--hifi-hairline); }
+:root [data-slot="table-body"] [data-slot="table-row"]:is(:hover, [data-state="selected"]) [data-slot="table-cell"] { background: color-mix(in oklab, var(--foreground) 3%, var(--background)); }
+:root [data-slot="table-body"] [data-slot="table-row"]:last-child [data-slot="table-cell"] { border-bottom: 0; }
+:root [data-slot="table-body"] [data-slot="table-row"]:first-child [data-slot="table-cell"]:first-child { border-top-left-radius: var(--tray-inner-radius); }
+:root [data-slot="table-body"] [data-slot="table-row"]:first-child [data-slot="table-cell"]:last-child { border-top-right-radius: var(--tray-inner-radius); }
+:root [data-slot="table-body"] [data-slot="table-row"]:last-child [data-slot="table-cell"]:first-child { border-bottom-left-radius: var(--tray-inner-radius); }
+:root [data-slot="table-body"] [data-slot="table-row"]:last-child [data-slot="table-cell"]:last-child { border-bottom-right-radius: var(--tray-inner-radius); }
+

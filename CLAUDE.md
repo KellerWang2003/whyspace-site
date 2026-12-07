@@ -17,14 +17,14 @@ Whyspace remembers what your team decided and why, so everyone, including their 
   - **Alignment:** everyone and every AI works from the same decisions. An AI about to go against one stops and asks.
   - **Bobbin:** it learns how you decide from the decisions you confirmed, and answers teammates, so they can ask it instead of you.
 - Time zones or being away is one example, not the story.
-- Say "AI tools". Never name Claude, ChatGPT or other products in copy, and keep mock AI windows generic ("AI chat"). The help and legal pages are the exception: they name each tool where setup or the law needs it.
+- Say "AI tools" in copy. Pictures of AI chats lead with the person and their role, with the tool only as its small mark (Keller, Dec 6-7). The help, legal and changelog pages name each tool where setup, the law or the news needs it.
 - Each person's AI is their Bobbin, never their Duet (Claude has a Duet).
-- Hero line (picked): "Decide once. Everyone stays aligned." Picked subhead for when the page is designed: "Whyspace records the decisions your team makes in their AI tools, with the why. Every AI works from them, and your Bobbin learns how you decide, so teammates can ask it instead of you." The hero shows the one-liner for now.
+- Hero (the product promise, approved Dec 1): "Your team's decisions, available to every agent." with "Whyspace turns everyday chats with AI into one source of truth for your team." Keep the pair as it is.
 
 ## Copy
 
 - Short, plain and in full sentences. Concise never means cryptic: no noun-phrase fragments or shorthand.
-- Decisions, never "calls". A thread is a part of a project, never a chat. Knots, never tasks. Everyone is a member.
+- Decisions, never "calls". A thread is a part of a project, never a chat. Tasks, never knots. Everyone is a member.
 - No subtitles that restate a title, no helper text, no descriptions the layout can show instead. Let the layout do the talking.
 - Sentence case everywhere.
 
@@ -52,11 +52,13 @@ The same look as the app: a paper page, Geist Serif titles, Instrument Sans text
 
 ## Site structure
 
-- One landing page: hero, a look at the app, how it works, FAQ, close. Pricing stays a section until prices are real. The nav links (How it works, FAQ, Pricing) point at those sections.
-- A download page: macOS downloads `Whyspace.dmg` from the newest GitHub Release on this repo (whyspace-app builds it, signed and notarized, and the app's updates read the same releases, so each one carries the DMG, the zip and `latest-mac.yml`). Windows says "Coming soon" until its installer is published, and Web opens the app. No Linux version (Keller, Dec 6).
-- Nav: Open Whyspace (secondary) and Download (primary) on the right.
+- The homepage tells a story (`components/story/`, Keller, Dec 6): the promise over the app on a painted field, decisions said in AI tools gathering into Whyspace as you scroll, Bobbin answering while you're away, your projects at a glance, then a painted closing card. Pictures of the app are real screenshots of it with a generic team (`public/app-shots/`).
+- Every other page is built from the page kit (`components/story/page-kit.tsx`: PageHero, Ground, Cards, PaintedCards, Words, Questions, ClosingStory) or `DocPage` for long reading. Facts only Keller can give stay in `lib/facts.ts`; the changelog lists only what really shipped, by Pacific date.
+- Pricing (`lib/plans.ts`, Keller, Dec 7): Free ($0, 300 AI credits a month for the workspace), Pro ($25 a member, 600 credits each, clash detection, Slack) and Teams ($35 a member, 1,000 credits each, single sign-on, priority support, pay by invoice). Paying yearly takes 20% off. Bobbin is on every plan. The comparison opens inside the cards.
+- A download page for the desktop app (Keller, Dec 6, like Notion's): a big title, the download for the visitor's computer (`lib/downloads.ts` reads macOS or Windows from the browser, `?os=windows` shows the other, and a picker above the button switches it), a picture of the overlay over an AI chat beside them, and three cards on what only the desktop app does (`components/download/`). macOS downloads `Whyspace.dmg` from the newest GitHub Release on this repo (whyspace-app builds it, signed and notarized, and the app's updates read the same releases, so each one carries the DMG, the zip and `latest-mac.yml`). Windows says "Coming soon" until its installer is published: then its link goes in `lib/downloads.ts`. The pictures use a generic team, never our own projects or people. No Linux version (Keller, Dec 6).
+- Nav: a full-width bar over the page (Keller, Dec 7); its menus open over the page and never push it down. Sign in (Open Whyspace once signed in) and Download on the right.
 - Privacy (`/privacy`), terms (`/terms`), support (`/support`) and connecting AI tools (`/help/connect`): AI tool directories ask for all four before they list the connector, and link to them, so their addresses stay put. The privacy policy's "What AI tools receive" names every field the connector sends back (whyspace-app: `connector/src/server.ts` and the database's `*_for_tools` functions), because ChatGPT's review turns away a connector that returns personal data the policy doesn't name: change the two together. The help page's menu paths match the app's Connect dialog (`lib/tools.ts`, `PROVIDERS`).
-- No feature pages unless Keller asks.
+- Feature pages (Bobbin, projects, decisions, AI tools) and team pages (`/for/...`) since Keller asked (Dec 6).
 
 ## Deploys
 

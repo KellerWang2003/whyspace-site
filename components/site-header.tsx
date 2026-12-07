@@ -1,39 +1,82 @@
 import Link from "next/link"
+import { ChevronDown, Menu } from "lucide-react"
 import { WhyspaceLockup } from "@/components/brand/logo"
-import { Button } from "@/components/ui/button"
+import { AccountButtons, AccountMenuLink } from "@/components/account-buttons"
+import { APP_URL, NAV, type NavGroup, type NavLink } from "@/lib/site"
 
-export const APP_URL = "https://app.whyspace.app"
+export { APP_URL }
 
-const LINKS = [
-  { href: "/#how-it-works", label: "How it works" },
-  { href: "/#faq", label: "FAQ" },
-  { href: "/#pricing", label: "Pricing" },
-]
+const isGroup = (item: NavGroup | NavLink): item is NavGroup => "links" in item
 
 export function SiteHeader() {
   return (
-    <header className="mx-auto flex h-16 w-full max-w-6xl items-center gap-8 px-6">
-      <Link href="/" aria-label="Whyspace home">
-        <WhyspaceLockup flat className="w-32" />
-      </Link>
-      <nav className="hidden items-center gap-6 sm:flex">
-        {LINKS.map((l) => (
-          <a
-            key={l.href}
-            href={l.href}
-            className="type-body text-muted-foreground transition-colors hover:text-foreground"
-          >
-            {l.label}
-          </a>
-        ))}
-      </nav>
-      <div className="ml-auto flex items-center gap-2">
-        <Button variant="outline" className="hidden sm:inline-flex" nativeButton={false} render={<a href={APP_URL} />}>
-          Open Whyspace
-        </Button>
-        <Button nativeButton={false} render={<Link href="/download" />}>
-          Download
-        </Button>
+    <header className="sticky top-0 z-40 border-b bg-background">
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-8 px-6">
+        <Link href="/" aria-label="Whyspace home">
+          <WhyspaceLockup flat className="w-32" />
+        </Link>
+        <nav className="hidden items-center gap-1 lg:flex">
+          {NAV.map((item) =>
+            isGroup(item) ? (
+              <div key={item.label} className="group relative">
+                <button className="flex items-center gap-1 rounded-md px-3 py-2 type-body text-muted-foreground transition-colors group-focus-within:text-foreground hover:text-foreground">
+                  {item.label}
+                  <ChevronDown strokeWidth={1.5} className="size-3.5" />
+                </button>
+                <div className="invisible absolute top-full left-0 pt-2 opacity-0 transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                  <ul className="min-w-56 rounded-lg border bg-popover p-2">
+                    {item.links.map((l) => (
+                      <li key={l.href}>
+                        <Link href={l.href} className="block rounded-md px-3 py-2 type-body hover:bg-muted">
+                          {l.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            ) : (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="rounded-md px-3 py-2 type-body text-muted-foreground transition-colors hover:text-foreground"
+              >
+                {item.label}
+              </Link>
+            ),
+          )}
+        </nav>
+        <div className="ml-auto flex items-center gap-2">
+          <AccountButtons />
+          <details className="group relative lg:hidden">
+            <summary className="flex size-9 cursor-pointer list-none items-center justify-center rounded-md hover:bg-muted [&::-webkit-details-marker]:hidden">
+              <Menu strokeWidth={1.5} className="size-5" />
+              <span className="sr-only">Menu</span>
+            </summary>
+            <div className="absolute top-full right-0 mt-2 max-h-96 w-72 overflow-y-auto rounded-lg border bg-popover p-3">
+              {NAV.map((item) =>
+                isGroup(item) ? (
+                  <div key={item.label} className="py-2">
+                    <p className="px-3 pb-1 type-body text-muted-foreground">{item.label}</p>
+                    {item.links.map((l) => (
+                      <Link key={l.href} href={l.href} className="block rounded-md px-3 py-2 type-body hover:bg-muted">
+                        {l.label}
+                      </Link>
+                    ))}
+                  </div>
+                ) : (
+                  <Link key={item.href} href={item.href} className="block rounded-md px-3 py-2 type-body hover:bg-muted">
+                    {item.label}
+                  </Link>
+                ),
+              )}
+              <Link href="/demo" className="block rounded-md px-3 py-2 type-body hover:bg-muted">
+                Request a demo
+              </Link>
+              <AccountMenuLink />
+            </div>
+          </details>
+        </div>
       </div>
     </header>
   )

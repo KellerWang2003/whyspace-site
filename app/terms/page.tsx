@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Terms of service · Whyspace" }
 
 export default function TermsPage() {
   return (
-    <DocPage title="Terms of service" updated>
+    <DocPage name="Terms" title="Terms of service" updated>
       <p>
         These terms are the agreement between you and <Fact name="entity" /> (&ldquo;we&rdquo;) for using Whyspace:
         the app on the web and on your computer, and the connector AI tools use at mcp.whyspace.app. By creating

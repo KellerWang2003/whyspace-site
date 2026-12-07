@@ -1,46 +1,43 @@
 import type { Metadata } from "next"
-import { APP_URL, SiteHeader } from "@/components/site-header"
-import { Button } from "@/components/ui/button"
+import { cn } from "cn"
+import { Wash } from "@/components/brand/paint"
+import { DesktopDownload } from "@/components/download/desktop-download"
+import { DownloadCards, DOWNLOAD_QUESTIONS } from "@/components/download/download-cards"
+import { DesktopScene } from "@/components/download/desktop-scene"
+import { PAGE } from "@/components/story/layout"
+import { NavRoom, StoryNav } from "@/components/story/nav"
+import { HERO_SIZE, PagePill, Questions } from "@/components/story/page-kit"
 
 export const metadata: Metadata = { title: "Download · Whyspace" }
 
-// The Mac app is the newest GitHub Release on this repo (whyspace-app's electron-builder makes it).
-// Windows turns into a link when its build is up.
-const MAC_DMG = "https://github.com/KellerWang2003/whyspace-site/releases/latest/download/Whyspace.dmg"
-
-const PLATFORMS: { name: string; href?: string }[] = [
-  { name: "macOS", href: MAC_DMG },
-  { name: "Windows" },
-]
+// The desktop app's page (Keller, Dec 6, like Notion's): the title and the download for the visitor's computer on
+// the left, a picture of the overlay beside an AI chat on the right, then three cards on what only the desktop app
+// does. In the other pages' look since Dec 7: the pictures of Whyspace are real screenshots of the app.
 
 export default function DownloadPage() {
   return (
     <>
-      <SiteHeader />
-      <main className="mx-auto flex w-full max-w-xl flex-1 flex-col px-6 pt-24 pb-32">
-        <h1 className="type-display text-balance">Download Whyspace</h1>
-        <ul className="mt-10 divide-y rounded-lg border">
-          {PLATFORMS.map((p) => (
-            <li key={p.name} className="flex items-center justify-between gap-4 px-5 py-4">
-              <span className="type-prose">{p.name}</span>
-              {p.href ? (
-                <Button nativeButton={false} render={<a href={p.href} />}>
-                  Download
-                </Button>
-              ) : (
-                <Button variant="secondary" disabled>
-                  Coming soon
-                </Button>
-              )}
-            </li>
-          ))}
-          <li className="flex items-center justify-between gap-4 px-5 py-4">
-            <span className="type-prose">Web</span>
-            <Button variant="outline" nativeButton={false} render={<a href={APP_URL} />}>
-              Open Whyspace
-            </Button>
-          </li>
-        </ul>
+      <StoryNav />
+      <main className="flex flex-1 flex-col">
+        <section className="relative isolate overflow-clip">
+          <Wash color="sky" corner="top-left" seed={11} />
+          <NavRoom />
+          <div className={cn(PAGE, "grid items-center gap-x-16 gap-y-14 pt-16 sm:pt-24 lg:grid-cols-12")}>
+            <div className="lg:col-span-5">
+              <PagePill color="sky">Desktop app</PagePill>
+              <h1 className="mt-6 type-hero text-balance" style={HERO_SIZE}>
+                Keep Whyspace beside every app you use.
+              </h1>
+              <p className="mt-7 max-w-xl type-lead text-balance text-muted-foreground">The desktop app sits on the edge of your screen and opens beside whatever you’re working in.</p>
+              <DesktopDownload className="mt-10" />
+            </div>
+            <div className="lg:col-span-7">
+              <DesktopScene />
+            </div>
+          </div>
+        </section>
+        <DownloadCards />
+        <Questions items={DOWNLOAD_QUESTIONS} />
       </main>
     </>
   )

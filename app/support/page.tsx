@@ -1,7 +1,9 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import { Wash } from "@/components/brand/paint"
 import { Email, mailto } from "@/components/fact"
-import { SiteHeader } from "@/components/site-header"
+import { NavRoom, StoryNav } from "@/components/story/nav"
+import { PagePill } from "@/components/story/page-kit"
 import { Button } from "@/components/ui/button"
 
 export const metadata: Metadata = { title: "Support · Whyspace" }
@@ -18,36 +20,41 @@ const ROWS: { label: string; action: string; subject?: string; href?: string; pr
 export default function SupportPage() {
   return (
     <>
-      <SiteHeader />
-      <main className="mx-auto flex w-full max-w-xl flex-1 flex-col px-6 pt-24 pb-32">
-        <h1 className="type-display text-balance">Support</h1>
-        <ul className="mt-10 divide-y rounded-lg border">
-          {ROWS.map((row) => {
-            const variant = row.primary ? "default" : "outline"
-            const href = row.href ?? mailto(row.subject)
-            return (
-              <li key={row.label} className="flex items-center justify-between gap-4 px-5 py-4">
-                <span className="type-prose">{row.label}</span>
-                {row.href ? (
-                  <Button variant={variant} nativeButton={false} render={<Link href={row.href} />}>
-                    {row.action}
-                  </Button>
-                ) : href ? (
-                  <Button variant={variant} nativeButton={false} render={<a href={href} />}>
-                    {row.action}
-                  </Button>
-                ) : (
-                  <Button variant={variant} disabled>
-                    {row.action}
-                  </Button>
-                )}
-              </li>
-            )
-          })}
-        </ul>
-        <p className="mt-6 type-body text-muted-foreground">
-          Every email goes to <Email />.
-        </p>
+      <StoryNav />
+      <main className="relative isolate flex-1 overflow-clip">
+        <Wash color="leaf" corner="top-right" seed={9} />
+        <NavRoom />
+        <div className="mx-auto w-full max-w-2xl px-page pt-16 pb-section sm:pt-24">
+          <PagePill color="leaf">Support</PagePill>
+          <h1 className="mt-6 type-display-xl text-balance">Write to us, and we’ll help.</h1>
+          <ul className="mt-12 flex flex-col gap-1 rounded-card bg-layer p-2">
+            {ROWS.map((row) => {
+              const variant = row.primary ? "default" : "outline"
+              const href = row.href ?? mailto(row.subject)
+              return (
+                <li key={row.label} className="flex items-center justify-between gap-4 rounded-2xl bg-paper px-5 py-4">
+                  <span className="type-prose">{row.label}</span>
+                  {row.href ? (
+                    <Button variant={variant} nativeButton={false} render={<Link href={row.href} />}>
+                      {row.action}
+                    </Button>
+                  ) : href ? (
+                    <Button variant={variant} nativeButton={false} render={<a href={href} />}>
+                      {row.action}
+                    </Button>
+                  ) : (
+                    <Button variant={variant} disabled>
+                      {row.action}
+                    </Button>
+                  )}
+                </li>
+              )
+            })}
+          </ul>
+          <p className="mt-6 type-body text-muted-foreground">
+            Every email goes to <Email />.
+          </p>
+        </div>
       </main>
     </>
   )
