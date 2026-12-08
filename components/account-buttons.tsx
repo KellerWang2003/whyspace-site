@@ -2,15 +2,30 @@
 
 import { useState, useSyncExternalStore } from "react"
 import Link from "next/link"
+import { AppWindow, Download, LogOut } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 import { APP_URL } from "@/lib/site"
 
 // The web app leaves a cookie for every whyspace.app address once you sign in there, with only your
-// first name and a link to your picture (lib/site-note.ts in whyspace-app), and deletes it when you
-// sign out. It opens nothing: it only decides which buttons show here.
+// name and a link to your picture (lib/site-note.ts in whyspace-app), and deletes it when you sign
+// out. It opens nothing: it only decides which buttons show here.
 const COOKIE = "whyspace_signed_in"
 
-type Account = { name: string; photo?: string }
+// The site can't end the web app's sign-in itself, so Sign out opens this page of the web app, which
+// signs out of this browser, deletes the cookie and comes back here (Keller, Dec 8).
+const SIGN_OUT_URL = `${APP_URL}/sign-out`
+
+// name is the first name, for the picture's letter; fullName the whole name, for the menu (cookies
+// from before Dec 8 have only the first name).
+type Account = { name: string; fullName: string; photo?: string }
 
 let raw: string | undefined
 let account: Account | null = null
@@ -22,7 +37,13 @@ function read(): Account | null {
   raw = value
   try {
     const note = value ? JSON.parse(decodeURIComponent(value)) : null
-    account = note?.n ? { name: String(note.n), photo: typeof note.p === "string" ? note.p : undefined } : null
+    account = note?.n
+      ? {
+          name: String(note.n),
+          fullName: typeof note.f === "string" && note.f ? note.f : String(note.n),
+          photo: typeof note.p === "string" ? note.p : undefined,
+        }
+      : null
   } catch {
     account = null
   }
@@ -39,21 +60,40 @@ export function useAccount(): Account | null {
   return useSyncExternalStore(listen, read, () => null)
 }
 
-function Avatar({ name, photo }: Account) {
+// Your picture opens a menu with your name, Open Whyspace, Download and Sign out (Keller, Dec 8).
+function AccountMenu({ name, fullName, photo }: Account) {
   const [broken, setBroken] = useState(false)
   return (
-    <a
-      href={APP_URL}
-      aria-label={`Open Whyspace as ${name}`}
-      className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-full border bg-muted type-body font-medium"
-    >
-      {photo && !broken ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={photo} alt="" className="size-full object-cover" onError={() => setBroken(true)} />
-      ) : (
-        name.slice(0, 1).toUpperCase()
-      )}
-    </a>
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        aria-label={`Account menu for ${fullName}`}
+        className="flex size-9 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-full border bg-muted type-body font-medium"
+      >
+        {photo && !broken ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={photo} alt="" className="size-full object-cover" onError={() => setBroken(true)} />
+        ) : (
+          name.slice(0, 1).toUpperCase()
+        )}
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" sideOffset={8} className="w-56">
+        <DropdownMenuLabel className="truncate">{fullName}</DropdownMenuLabel>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem render={<a href={APP_URL} />}>
+          <AppWindow strokeWidth={1.5} />
+          Open Whyspace
+        </DropdownMenuItem>
+        <DropdownMenuItem render={<Link href="/download" />}>
+          <Download strokeWidth={1.5} />
+          Download
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem render={<a href={SIGN_OUT_URL} />}>
+          <LogOut strokeWidth={1.5} />
+          Sign out
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
   )
 }
 
@@ -65,7 +105,7 @@ export function AccountButtons() {
         <Button variant="outline" className="hidden sm:inline-flex" nativeButton={false} render={<a href={APP_URL} />}>
           Open Whyspace
         </Button>
-        <Avatar {...me} />
+        <AccountMenu {...me} />
       </>
     )
   return (
