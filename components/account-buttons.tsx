@@ -15,17 +15,17 @@ import {
 import { APP_URL } from "@/lib/site"
 
 // The web app leaves a cookie for every whyspace.app address once you sign in there, with only your
-// name and a link to your picture (lib/site-note.ts in whyspace-app), and deletes it when you sign
-// out. It opens nothing: it only decides which buttons show here.
+// name, your email and a link to your picture (lib/site-note.ts in whyspace-app), and deletes it
+// when you sign out. It opens nothing: it only decides which buttons show here.
 const COOKIE = "whyspace_signed_in"
 
 // The site can't end the web app's sign-in itself, so Sign out opens this page of the web app, which
 // signs out of this browser, deletes the cookie and comes back here (Keller, Dec 8).
 const SIGN_OUT_URL = `${APP_URL}/sign-out`
 
-// name is the first name, for the picture's letter; fullName the whole name, for the menu (cookies
-// from before Dec 8 have only the first name).
-type Account = { name: string; fullName: string; photo?: string }
+// name is the first name, for the picture's letter; fullName the whole name and email for the menu
+// (cookies from before Dec 8 have only the first name).
+type Account = { name: string; fullName: string; email?: string; photo?: string }
 
 let raw: string | undefined
 let account: Account | null = null
@@ -41,6 +41,7 @@ function read(): Account | null {
       ? {
           name: String(note.n),
           fullName: typeof note.f === "string" && note.f ? note.f : String(note.n),
+          email: typeof note.e === "string" && note.e ? note.e : undefined,
           photo: typeof note.p === "string" ? note.p : undefined,
         }
       : null
@@ -60,8 +61,9 @@ export function useAccount(): Account | null {
   return useSyncExternalStore(listen, read, () => null)
 }
 
-// Your picture opens a menu with your name, Open Whyspace, Download and Sign out (Keller, Dec 8).
-function AccountMenu({ name, fullName, photo }: Account) {
+// Your picture opens a menu with your name and email, Open Whyspace, Download and Sign out (Keller,
+// Dec 8).
+function AccountMenu({ name, fullName, email, photo }: Account) {
   const [broken, setBroken] = useState(false)
   return (
     <DropdownMenu>
@@ -77,7 +79,10 @@ function AccountMenu({ name, fullName, photo }: Account) {
         )}
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" sideOffset={8} className="w-56">
-        <DropdownMenuLabel className="truncate">{fullName}</DropdownMenuLabel>
+        <DropdownMenuLabel className="grid">
+          <span className="truncate">{fullName}</span>
+          {email && <span className="truncate font-normal text-muted-foreground">{email}</span>}
+        </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuItem render={<a href={APP_URL} />}>
           <AppWindow strokeWidth={1.5} />
