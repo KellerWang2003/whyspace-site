@@ -59,4 +59,25 @@ function DropdownMenuItem({ className, ...props }: DropdownMenuPrimitive.Item.Pr
   )
 }
 
-export { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem }
+function DropdownMenuLabel({ className, ...props }: React.ComponentProps<"div">) {
+  return <div data-slot="dropdown-menu-label" className={cn("px-2 py-1.5 type-body font-medium", className)} {...props} />
+}
+
+function DropdownMenuSeparator({ className, ...props }: DropdownMenuPrimitive.Separator.Props) {
+  return (
+    <DropdownMenuPrimitive.Separator
+      data-slot="dropdown-menu-separator"
+      className={cn("-mx-1 my-1 h-px bg-border", className)}
+      {...props}
+    />
+  )
+}
+
+export {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+}
