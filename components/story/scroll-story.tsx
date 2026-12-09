@@ -136,6 +136,49 @@ const LINES: [number, number, string][] = [
   [0.8, 2, "So every agent starts from what your team decided."],
 ]
 
+// How the scroll plays the story. At the normal pace one unit of the story takes PACE screens of scrolling, and
+// while a line of copy is fully up it plays SLOW times slower (HOLDS: the stretch between its fade in and fade
+// out), so there's time to read it without stopping what moves. The fades between lines keep the normal pace.
+const PACE = 4.2
+const SLOW = 2
+const HOLDS: [number, number][] = [
+  [0, 0.215],
+  [0.325, 0.495],
+  [0.605, 0.735],
+  [0.835, 1],
+]
+// Screens scrolled against story progress at each change of pace.
+const KNOTS = (() => {
+  const k: [number, number][] = [[0, 0]]
+  let d = 0,
+    p = 0
+  for (const [a, b] of HOLDS) {
+    if (a > p) {
+      d += (a - p) * PACE
+      k.push([d, a])
+    }
+    d += (b - a) * PACE * SLOW
+    k.push([d, b])
+    p = b
+  }
+  if (p < 1) k.push([d + (1 - p) * PACE, 1])
+  return k
+})()
+// How many screens the stage stays pinned for.
+const LENGTH = KNOTS[KNOTS.length - 1][0]
+// Story progress after scrolling this many screens into the section (below 0 while it's still coming up).
+function progress(d: number) {
+  if (d <= 0) return d / PACE
+  for (let i = 1; i < KNOTS.length; i++) {
+    const [d1, p1] = KNOTS[i]
+    if (d <= d1) {
+      const [d0, p0] = KNOTS[i - 1]
+      return p0 + ((d - d0) / (d1 - d0)) * (p1 - p0)
+    }
+  }
+  return 1
+}
+
 function StoryCard({ d, i }: { d: StoryDecision; i: number }) {
   return (
     <div
@@ -228,9 +271,8 @@ export function ScrollStory({ still }: { still?: number }) {
 
     const draw = () => {
       frame = 0
-      const span = sec.offsetHeight - st.offsetHeight
-      const raw = reduce.matches ? 1 : still !== undefined ? still : -sec.getBoundingClientRect().top / Math.max(span, 1)
-      const p = Math.min(raw, 1)
+      const screens = -sec.getBoundingClientRect().top / Math.max(st.offsetHeight, 1)
+      const p = reduce.matches ? 1 : still !== undefined ? Math.min(still, 1) : progress(screens)
       cards.forEach((el, i) => {
         const k = P.cards[i]
         const d = i * 0.012
@@ -291,7 +333,11 @@ export function ScrollStory({ still }: { still?: number }) {
   }, [still])
 
   return (
-    <section ref={section} className={cn("relative", calm || still !== undefined ? "h-svh" : "h-[520svh]")}>
+    <section
+      ref={section}
+      className={cn("relative", calm || still !== undefined ? "h-svh" : null)}
+      style={calm || still !== undefined ? undefined : { height: `${(LENGTH + 1) * 100}svh` }}
+    >
       <div ref={stage} className="sticky top-0 isolate h-svh overflow-hidden">
         <Wash color="apricot" corner="top-left" seed={5} className={WASH_SOFT_TOP} />
         <Wash color="sky" corner="bottom-right" seed={9} className={WASH_SOFT_BOTTOM} />
