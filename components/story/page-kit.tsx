@@ -14,6 +14,7 @@ import { Fit, type Near } from "@/components/story/fit"
 import { PAGE } from "@/components/story/layout"
 import { NavRoom } from "@/components/story/nav"
 import { PaintedIcon, type Art } from "@/components/story/painted-icon"
+import { DrawnScene, type SceneName } from "@/components/story/drawn"
 import { ToolSnippet, type Snippet } from "@/components/story/tool-snippet"
 
 // A page's color, as the pill that names it.
@@ -83,8 +84,10 @@ export function ScreenShot({ shot, w, h, alt, near, priority }: { shot: string; 
   )
 }
 
-// A card's picture: a piece of a real screen (its size in the app's own pixels), or Whyspace inside an AI tool.
-export type Picture = { shot: string; w: number; h: number; alt: string } | { snippet: Snippet }
+// A card's picture: a piece of a real screen (its size in the app's own pixels), Whyspace inside an AI tool, or a
+// drawn scene of how it works (components/story/drawn.tsx). Cards draw instead of showing screenshots, and the
+// page's first picture stays the real app (Keller, Dec 10).
+export type Picture = { shot: string; w: number; h: number; alt: string } | { snippet: Snippet } | { scene: SceneName; alt: string }
 export type CardData = { title: string; line: string; picture: Picture; color?: WashColor }
 
 // Every card's picture is drawn in a box this size and scaled to the card. A piece that's 6:5 fills it; a
@@ -93,6 +96,14 @@ export type CardData = { title: string; line: string; picture: Picture; color?: 
 const BOX = { w: 672, h: 560 }
 
 function CardPicture({ picture }: { picture: Picture }) {
+  if ("scene" in picture)
+    return (
+      <Fit width={BOX.w} height={BOX.h}>
+        <div role="img" aria-label={picture.alt} className="size-full">
+          <DrawnScene scene={picture.scene} />
+        </div>
+      </Fit>
+    )
   if ("snippet" in picture)
     return (
       <Fit width={BOX.w} height={BOX.h}>

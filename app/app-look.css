@@ -220,7 +220,7 @@
 :root [data-slot="tooltip-content"] { border-radius: 8px; padding: 6px 10px; }
 :root :is([data-slot="dialog-overlay"], [data-slot="alert-dialog-overlay"], [data-slot="sheet-overlay"][data-look="overlay"]) { background: oklch(0.2 0 0 / 0.18); }
 :root :is([data-slot="dialog-content"], [data-slot="alert-dialog-content"]) { border: 0; box-shadow: none; border-radius: var(--dialog-radius); padding: 28px; gap: 20px; }
-:root :is([data-slot="dialog-title"], [data-slot="alert-dialog-title"]) { font-family: var(--font-serif); font-size: var(--text-heading); line-height: var(--text-heading--line-height); font-weight: 400; }
+:root :is([data-slot="dialog-title"], [data-slot="alert-dialog-title"]) { font-family: var(--font-serif); font-size: var(--text-heading); line-height: var(--text-heading--line-height); font-weight: 380; }
 
 /* Table: one tray. The table sits in the gray layer like the rows do; its labels sit in the tray and the rows are
    paper, split by faint hairlines, rounder at the ends. */

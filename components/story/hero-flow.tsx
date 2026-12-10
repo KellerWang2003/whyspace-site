@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { ArrowUp } from "lucide-react"
 import { cn } from "cn"
 import { DecisionSlip } from "@/components/ds/decision-slip"
@@ -143,6 +143,7 @@ export function HeroFlow({
 }) {
   // How many marks are on. Before the page wakes up it shows the finished flow.
   const [n, setN] = useState<number>(STEPS.length)
+  const root = useRef<HTMLDivElement>(null)
   useEffect(() => {
     if (still || matchMedia("(prefers-reduced-motion: reduce)").matches) return
     // #step=3 holds the flow at one step, to take a picture of it.
@@ -153,9 +154,28 @@ export function HeroFlow({
       AT.forEach((ms, i) => timers.push(setTimeout(() => setN(i + 1), GAP + ms)))
       timers.push(setTimeout(run, GAP + REST))
     }
+    // It starts once the bottom of the picture is on screen (Keller, Dec 9): on a short window the chats sit
+    // below the fold, so it waits at its first frame until a little scroll brings them up.
+    const seen = () => (root.current?.getBoundingClientRect().bottom ?? 0) <= innerHeight
+    const look = () => {
+      if (!seen()) return
+      removeEventListener("scroll", look)
+      removeEventListener("resize", look)
+      run()
+    }
+    const wait = () => {
+      setN(0)
+      addEventListener("scroll", look, { passive: true })
+      addEventListener("resize", look)
+      look()
+    }
     if (hold) timers.push(setTimeout(() => setN(+hold[1])))
-    else run()
-    return () => timers.forEach(clearTimeout)
+    else wait()
+    return () => {
+      timers.forEach(clearTimeout)
+      removeEventListener("scroll", look)
+      removeEventListener("resize", look)
+    }
   }, [still])
 
   const on = (s: Step) => (n > STEPS.indexOf(s) ? "" : undefined)
@@ -164,6 +184,7 @@ export function HeroFlow({
 
   return (
     <div
+      ref={root}
       className={cn("group/flow relative", className)}
       style={{ width: FLOW_W, height: FLOW_H }}
       data-said={on("said")}

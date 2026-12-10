@@ -11,15 +11,16 @@ import { cn } from "cn"
 import { PaintedFill } from "@/components/brand/painted-fill"
 import { BobbinFace, MINE } from "@/components/story/bobbin-face"
 import { Fit } from "@/components/story/fit"
-import { valleyDay, valleyNightDetail } from "@/components/story/landscape-detail"
+import { lake } from "@/components/story/scenes"
 
 type Who = "dana" | "you"
 
+// A lake with a cabin, in the morning and under the moon (Keller, Dec 9): its own painting, so the valley stays the hero's.
 function Day({ seed = 4, className }: { seed?: number; className?: string }) {
-  return <PaintedFill color="field-valley-day-detail" seed={seed} paint={(w, h) => valleyDay(w, h, seed)} className={className} />
+  return <PaintedFill color="field-lake-day" seed={seed} paint={(w, h) => lake(w, h, seed, false)} className={className} />
 }
 function Night({ seed = 6, className }: { seed?: number; className?: string }) {
-  return <PaintedFill color="field-valley-night-detail" seed={seed} paint={(w, h) => valleyNightDetail(w, h, seed)} className={className} />
+  return <PaintedFill color="field-lake-night" seed={seed} paint={(w, h) => lake(w, h, seed, true)} className={className} />
 }
 
 function Photo({ who, className }: { who: Who; className?: string }) {

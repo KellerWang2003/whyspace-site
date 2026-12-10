@@ -1,7 +1,8 @@
 "use client"
 // The homepage's scroll story. The stage stays put while you scroll through it, and the scroll plays it:
-// decisions said in scattered AI chats tumble in, gather into a grid of decisions, land in Whyspace as rows of
-// its real Decisions table (a screenshot, see app-shot.tsx), and agents read from it. With Reduce motion on, it
+// decisions said in scattered AI chats tumble in, gather into a grid of decisions, land in Whyspace as the rows of
+// one drawn list of the team's decisions (Keller, Dec 10: a concept picture, not a screenshot), and agents point
+// at the rows they read from, one stopping on the decision it would go against. With Reduce motion on, it
 // shows the last frame and doesn't pin.
 import { useEffect, useRef, useState } from "react"
 import { ArrowUp } from "lucide-react"
@@ -10,32 +11,25 @@ import { CardWash, Wash } from "@/components/brand/paint"
 import { ToolMark } from "@/components/tool-mark"
 import { ChatHead } from "@/components/story/tool-snippet"
 import { AppMark } from "@/components/story/app"
-import { AppShot, SHOT_H as WIN_H, SHOT_W as WIN_W } from "@/components/story/app-shot"
+import { WhyspaceIcon } from "@/components/brand/logo"
 import { DECISIONS, type StoryDecision } from "@/components/story/data"
 import { WASH_SOFT_BOTTOM, WASH_SOFT_TOP } from "@/components/story/layout"
 
-// The table in decisions.webp: its rows' left edge and width, where a decision's words start, and each of the
-// story's decisions' row (top and height), in the order of DECISIONS.
-const TABLE = { x: 278, w: 936, text: 429 }
-const ROWS: [number, number][] = [
-  [319, 49],
-  [470, 51],
-  [368, 51],
-  [419, 51],
-  [152, 51],
-  [203, 51],
-  [572, 51],
-  [521, 51],
-]
+// The list of the team's decisions, drawn at RECORD_W x RECORD_H: the box its rows sit in (left edge and width), each
+// row's height, and where the first one starts under the list's title. Rows are in the order of DECISIONS.
+const WIN_W = 480
+const LIST = { x: 12, w: 456, top: 76 }
+const ROW_H = 52
+const ROWS: [number, number][] = DECISIONS.map((_, i) => [LIST.top + i * ROW_H, ROW_H])
+const WIN_H = LIST.top + DECISIONS.length * ROW_H + 16
+// Room on each side of the list for the two agents' chats on a wide screen.
+const SIDE = 372
 
-// A phone has no room for the whole window at a size you can read, so it shows this much of the table across its
-// screen (the thread, the decision and its mark) and lets the rest of the window run off both edges.
-const NEAR = { x: 262, w: 600 }
 // Below this width the stage is laid out for a phone (Tailwind's md).
 const PHONE = 768
 
 // Where the lowest of the story's rows ends, with a little room under it.
-const LAST_ROW = Math.max(...ROWS.map(([top, h]) => top + h)) + 12
+const LAST_ROW = WIN_H
 
 const CARD_W = 264
 const CARD_H = 172
@@ -84,10 +78,10 @@ function poses(vw: number, vh: number, under: number[]) {
   const gw = cols * CARD_W * gs + (cols - 1) * gap
   const gh = rows * CARD_H * gs + (rows - 1) * gap
   const gy = small ? below(1) + gh / 2 - vh / 2 : vh * 0.1
-  // The window: whole on a wide screen. On a phone it's near enough to read, shifted so NEAR is what shows, and as
-  // tall as fits the story's rows on the screen; the rest of it runs off the bottom.
-  const ws = small ? Math.min(vw / NEAR.w, (vh - 12 - below(2)) / LAST_ROW) : Math.min((vw - 48) / WIN_W, (vh * 0.64) / WIN_H, 1.1)
-  const wx = small ? (WIN_W / 2 - (NEAR.x + NEAR.w / 2)) * ws : 0
+  // The list: whole, with room for a chat on each side on a wide screen. On a phone it fills the width, as tall
+  // as fits under the line of copy.
+  const ws = small ? Math.min((vw - 24) / WIN_W, (vh - 12 - below(2)) / LAST_ROW) : Math.min((vw - 48) / (WIN_W + SIDE * 2), (vh * 0.64) / WIN_H, 1.1)
+  const wx = 0
   const wy = small ? below(2) + (WIN_H * ws) / 2 - vh / 2 : vh * 0.115
   // A phone's last line is longer than the one before it, so the window moves down to make room for it.
   const sink = small ? Math.max(0, (under[3] ?? 0) - (under[2] ?? 0)) : 0
@@ -114,14 +108,14 @@ function poses(vw: number, vh: number, under: number[]) {
         r: 0,
         s: gs,
       }
-      // In the window each card shrinks onto its own row of the table, where the row's words take over.
+      // In the window each card becomes its own row of the table: it settles over the row at the window's size
+      // while its shape stretches into the row's (see draw), and the row's words take over.
       const [top, h] = ROWS[i]
-      const fit = (h - 8) / CARD_H
       const win: Pose = {
-        x: wx + (-WIN_W / 2 + TABLE.text + (CARD_W * fit) / 2) * ws,
+        x: wx + (-WIN_W / 2 + LIST.x + LIST.w / 2) * ws,
         y: wy + (-WIN_H / 2 + top + h / 2) * ws,
         r: 0,
-        s: fit * ws,
+        s: ws,
       }
       return { start, scatter, grid, win }
     }),
@@ -130,11 +124,54 @@ function poses(vw: number, vh: number, under: number[]) {
 
 // What's said on screen, and the part of the story each line belongs to.
 const LINES: [number, number, string][] = [
-  [-0.2, 0.25, "Your team decides things all day, in their own chats no one else sees."],
+  [-0.2, 0.25, "Your team decides things all day in siloed AI tools."],
   [0.29, 0.53, "Whyspace catches each decision as it’s made."],
   [0.57, 0.77, "And keeps them in one place."],
   [0.8, 2, "So every agent starts from what your team decided."],
 ]
+
+// How the scroll plays the story. At the normal pace one unit of the story takes PACE screens of scrolling, and
+// while a line of copy is fully up it plays SLOW times slower (HOLDS: the stretch between its fade in and fade
+// out), so there's time to read it without stopping what moves. The fades between lines keep the normal pace.
+const PACE = 4.2
+const SLOW = 2
+const HOLDS: [number, number][] = [
+  [0, 0.215],
+  [0.325, 0.495],
+  [0.605, 0.735],
+  [0.835, 1],
+]
+// Screens scrolled against story progress at each change of pace.
+const KNOTS = (() => {
+  const k: [number, number][] = [[0, 0]]
+  let d = 0,
+    p = 0
+  for (const [a, b] of HOLDS) {
+    if (a > p) {
+      d += (a - p) * PACE
+      k.push([d, a])
+    }
+    d += (b - a) * PACE * SLOW
+    k.push([d, b])
+    p = b
+  }
+  if (p < 1) k.push([d + (1 - p) * PACE, 1])
+  return k
+})()
+// How many screens the stage stays pinned for.
+const LENGTH = KNOTS[KNOTS.length - 1][0]
+// Story progress after scrolling this many screens into the section (below 0 while it's still coming up).
+function progress(d: number) {
+  if (d <= 0) return d / PACE
+  for (let i = 1; i < KNOTS.length; i++) {
+    const [d1, p1] = KNOTS[i]
+    if (d <= d1) {
+      const [d0, p0] = KNOTS[i - 1]
+      return p0 + ((d - d0) / (d1 - d0)) * (p1 - p0)
+    }
+  }
+  return 1
+}
 
 function StoryCard({ d, i }: { d: StoryDecision; i: number }) {
   return (
@@ -143,8 +180,10 @@ function StoryCard({ d, i }: { d: StoryDecision; i: number }) {
       className="absolute top-1/2 left-1/2 will-change-transform"
       style={{ width: CARD_W, height: CARD_H, marginLeft: -CARD_W / 2, marginTop: -CARD_H / 2 }}
     >
-      <div className="relative isolate size-full overflow-hidden rounded-card border bg-paper text-left">
-        <CardWash color={d.color} seed={i + 2} />
+      <div data-shell className="relative isolate size-full overflow-hidden rounded-card border bg-paper text-left">
+        <div data-wash aria-hidden className="absolute inset-0">
+          <CardWash color={d.color} seed={i + 2} />
+        </div>
         <div data-said className="absolute inset-0 flex flex-col p-5">
           <span className="flex items-center gap-2 type-label font-normal text-muted-foreground">
             {d.role}&apos;s AI chat
@@ -167,9 +206,9 @@ function StoryCard({ d, i }: { d: StoryDecision; i: number }) {
 
 // Whyspace inside another AI tool, marked the same way as in the hero: whose chat it is, the tool's mark, and a
 // chip with the w for what Whyspace did there.
-function AgentChat({ tool, who, ask, answer, clash, short, className }: { tool: string; who: string; ask: string; answer: string; clash?: boolean; short?: boolean; className?: string }) {
-  return (
-    <div data-agent className={cn("absolute w-80 overflow-hidden rounded-2xl border bg-paper text-left opacity-0", className)}>
+function AgentChat({ tool, who, ask, answer, clash, short, className, style }: { tool: string; who: string; ask: string; answer: string; clash?: boolean; short?: boolean; className?: string; style?: React.CSSProperties }) {
+  const box = (
+    <div data-agent className={cn("absolute w-80 overflow-hidden rounded-2xl border bg-paper text-left opacity-0", style ? "relative" : className)}>
       <ChatHead tool={tool} who={who} />
       <div className="flex flex-col gap-3 p-4 type-body">
         <div className="max-w-5/6 self-end rounded-2xl bg-muted px-3.5 py-2">{ask}</div>
@@ -189,13 +228,74 @@ function AgentChat({ tool, who, ask, answer, clash, short, className }: { tool: 
       </div>
     </div>
   )
+  // Placed by `style` (beside its row), its own box stays free for the transform the scroll gives it.
+  return style ? (
+    <div className={cn("absolute w-80", className)} style={style}>
+      {box}
+    </div>
+  ) : (
+    box
+  )
 }
 
-// The two chats that read from the table: one plans from a decision, one stops before going against one.
+// The two chats that read from the list: one plans from a decision, one stops before going against one.
 const AGENTS = [
-  { tool: "ChatGPT", who: "Marketer", ask: "Write the pricing page intro.", answer: "The free plan keeps three projects, so I’ll lead with that." },
-  { tool: "Codex", who: "Engineer", ask: "Add a phone number field to sign-up.", answer: "Before I do: your team decided sign-up asks for email only. Change that, or keep it?", clash: true },
+  { tool: "ChatGPT", who: "Marketer", ask: "Write the pricing page intro.", answer: "The free plan keeps three projects, so I’ll lead with that.", row: 4 },
+  { tool: "Codex", who: "Engineer", ask: "Add a phone number field to sign-up.", answer: "Before I do: your team decided sign-up asks for email only. Change that, or keep it?", clash: true, row: 1 },
 ]
+// Where each chat's middle sits beside the list, and where its dotted line meets its row.
+const rowMid = (row: number) => LIST.top + row * ROW_H + ROW_H / 2
+
+// Each agent's line, from its row in the list out to the edge of its chat (the first chat is on the left).
+const flowEnds = (i: number): [number, number, number] => {
+  const y = rowMid(AGENTS[i].row)
+  return i === 0 ? [LIST.x, -SIDE + 320, y] : [LIST.x + LIST.w, WIN_W + SIDE - 320, y]
+}
+const flowPath = (i: number) => {
+  const [x0, x1, y] = flowEnds(i)
+  return `M${x0} ${y} L${x1} ${y}`
+}
+
+// A pale strip in each decision's own color, as on its card.
+const TAB: Record<string, string> = { sky: "bg-sky-wash", apricot: "bg-apricot-wash", leaf: "bg-leaf-wash", lavender: "bg-lavender-wash", rose: "bg-rose-wash" }
+
+// The team's decisions as one list: a drawing of the idea, not the app's screen. The cards land on its rows (the
+// covers lift as they do), and the rows the agents read light up when they arrive.
+function Record() {
+  return (
+    <div className="relative size-full rounded-card border bg-paper" role="img" aria-label="Every decision your team made, in one list">
+      <div className="absolute inset-x-6 top-6 flex items-center gap-2.5">
+        <WhyspaceIcon className="size-7" />
+        <p className="type-heading">Your team’s decisions</p>
+      </div>
+      {AGENTS.map((a, i) => (
+        <span
+          key={a.tool}
+          data-hit={i}
+          aria-hidden
+          className={cn("absolute rounded-lg", a.clash ? "bg-rose-wash" : "bg-leaf-wash")}
+          style={{ left: LIST.x, top: LIST.top + a.row * ROW_H + 2, width: LIST.w, height: ROW_H - 4, opacity: 0 }}
+        />
+      ))}
+      {DECISIONS.map((d, i) => (
+        <div
+          key={d.title}
+          aria-hidden
+          className={cn("absolute flex items-center gap-3 px-3", i > 0 && "border-t")}
+          style={{ left: LIST.x, top: LIST.top + i * ROW_H, width: LIST.w, height: ROW_H }}
+        >
+          <span className={cn("h-6 w-1.5 shrink-0 rounded-full", TAB[d.color])} />
+          <span className="type-label text-primary">●</span>
+          <span className="truncate type-body">{d.title}</span>
+          <ToolMark name={d.tool} className="ml-auto size-3.5 opacity-70" />
+        </div>
+      ))}
+      {ROWS.map(([top, h], i) => (
+        <span key={i} data-row aria-hidden className="absolute bg-paper" style={{ left: LIST.x, top: top + 1, width: LIST.w, height: h - 2 }} />
+      ))}
+    </div>
+  )
+}
 
 export function ScrollStory({ still }: { still?: number }) {
   const section = useRef<HTMLElement>(null)
@@ -211,6 +311,7 @@ export function ScrollStory({ still }: { still?: number }) {
     const lines = [...st.querySelectorAll<HTMLElement>("[data-line]")]
     const agents = [...st.querySelectorAll<HTMLElement>("[data-agent]")]
     const rows = [...st.querySelectorAll<HTMLElement>("[data-row]")]
+    const hits = [...st.querySelectorAll<HTMLElement>("[data-hit]")]
     const win = st.querySelector<HTMLElement>("[data-window]")!
     const over = st.querySelector<HTMLElement>("[data-agents]")!
     const near = st.querySelector<HTMLElement>("[data-near]")!
@@ -225,30 +326,65 @@ export function ScrollStory({ still }: { still?: number }) {
     }
     let P = lay()
     let frame = 0
+    // The lines into the chats flow from the list, and a dot runs along each, so the chats are seen drawing from it.
+    // They run on their own (not with the scroll), and not at all with Reduce motion on.
+    const flows = reduce.matches
+      ? []
+      : [
+          ...[...st.querySelectorAll<SVGPathElement>("[data-flow]")].map((el) =>
+            el.animate([{ strokeDashoffset: 0 }, { strokeDashoffset: -18 }], { duration: 700, iterations: Infinity }),
+          ),
+          ...[...st.querySelectorAll<HTMLElement>("[data-bead]")].map((el, i) => {
+            const [x0, x1, y] = flowEnds(i)
+            const at = (u: number, s: number) => `translate(${x0 + (x1 - x0) * u}px, ${y}px) scale(${s})`
+            return el.animate(
+              [
+                { transform: at(0, 0.3) },
+                { transform: at(0.2, 1), offset: 0.2 },
+                { transform: at(1, 0.5) },
+              ],
+              { duration: 1400, delay: i * 500, iterations: Infinity, easing: "ease-in" },
+            )
+          }),
+        ]
 
     const draw = () => {
       frame = 0
-      const span = sec.offsetHeight - st.offsetHeight
-      const raw = reduce.matches ? 1 : still !== undefined ? still : -sec.getBoundingClientRect().top / Math.max(span, 1)
-      const p = Math.min(raw, 1)
+      const screens = -sec.getBoundingClientRect().top / Math.max(st.offsetHeight, 1)
+      const p = reduce.matches ? 1 : still !== undefined ? Math.min(still, 1) : progress(screens)
       cards.forEach((el, i) => {
         const k = P.cards[i]
         const d = i * 0.012
         const a = out(clamp((p + 0.14 - d) / 0.3))
         const b = ease(clamp((p - 0.25 - d) / 0.2))
         const c = ease(clamp((p - 0.56 - d * 0.5) / 0.18))
-        const pose = mix(mix(mix(k.start, k.scatter, a), k.grid, b), k.win, c)
+        // Into the table it first flies over its row, then turns into it (below).
+        const pose = mix(mix(mix(k.start, k.scatter, a), k.grid, b), k.win, ease(clamp(c / 0.55)))
         // While scattered they keep drifting up and over, so the scroll always moves something.
         const drift = (1 - b) * (p - 0.1)
         el.style.transform = `translate(${pose.x - drift * 320}px, ${pose.y - drift * 160}px) rotate(${pose.r + drift * 14}deg) scale(${pose.s})`
         el.style.zIndex = String(c > 0 ? 3 : 2)
-        // Landing, the card gives way to its row: the row's cover lifts as the card fades.
-        const land = clamp((c - 0.6) / 0.4)
+        // Into the table the card morphs into its row (Keller, Dec 9): its words go first, then it stretches to
+        // the row's width and height, its corners square off and its color and edge fade to the row's paper.
+        // Then the row's cover lifts with the card, and the row's own words are there.
+        const m = ease(clamp((c - 0.45) / 0.4))
+        const cw = CARD_W + (LIST.w - CARD_W) * m
+        const ch = CARD_H + (ROWS[i][1] - 2 - CARD_H) * m
+        el.style.width = `${cw}px`
+        el.style.height = `${ch}px`
+        el.style.marginLeft = `${-cw / 2}px`
+        el.style.marginTop = `${-ch / 2}px`
+        const shell = el.querySelector<HTMLElement>("[data-shell]")!
+        shell.style.borderRadius = `calc(var(--radius-card) * ${1 - m})`
+        shell.style.borderColor = `color-mix(in srgb, var(--color-border) ${(1 - m) * 100}%, transparent)`
+        el.querySelector<HTMLElement>("[data-wash]")!.style.opacity = String(1 - m)
+        const land = clamp((c - 0.85) / 0.15)
         el.style.opacity = String(1 - land)
         rows[i].style.opacity = String(1 - land)
         const f = clamp((p - 0.37 - d) / 0.07)
+        const words = 1 - clamp(c / 0.3)
         el.querySelector<HTMLElement>("[data-said]")!.style.opacity = String(1 - clamp(f * 2))
-        el.querySelector<HTMLElement>("[data-decided]")!.style.opacity = String(clamp(f * 2 - 1))
+        el.querySelector<HTMLElement>("[data-decided]")!.style.opacity = String(clamp(f * 2 - 1) * words)
       })
       const w = out(clamp((p - 0.5) / 0.14))
       win.style.opacity = String(w)
@@ -260,6 +396,10 @@ export function ScrollStory({ still }: { still?: number }) {
         const t = out(clamp((p - 0.8 - i * 0.08) / 0.07))
         el.style.opacity = String(t)
         el.style.transform = `translateY(${(1 - t) * 28}px) scale(${0.94 + 0.06 * t})`
+      })
+      // The row each agent reads lights up as its chat arrives, and its dotted line draws in.
+      hits.forEach((el) => {
+        el.style.opacity = String(out(clamp((p - 0.8 - Number(el.dataset.hit) * 0.08) / 0.07)))
       })
       lines.forEach((el, i) => {
         const [from, to] = LINES[i]
@@ -287,11 +427,16 @@ export function ScrollStory({ still }: { still?: number }) {
       removeEventListener("resize", size)
       reduce.removeEventListener("change", size)
       cancelAnimationFrame(frame)
+      flows.forEach((a) => a.cancel())
     }
   }, [still])
 
   return (
-    <section ref={section} className={cn("relative", calm || still !== undefined ? "h-svh" : "h-[520svh]")}>
+    <section
+      ref={section}
+      className={cn("relative", calm || still !== undefined ? "h-svh" : null)}
+      style={calm || still !== undefined ? undefined : { height: `${(LENGTH + 1) * 100}svh` }}
+    >
       <div ref={stage} className="sticky top-0 isolate h-svh overflow-hidden">
         <Wash color="apricot" corner="top-left" seed={5} className={WASH_SOFT_TOP} />
         <Wash color="sky" corner="bottom-right" seed={9} className={WASH_SOFT_BOTTOM} />
@@ -303,15 +448,38 @@ export function ScrollStory({ still }: { still?: number }) {
           ))}
         </div>
         <div data-window className="absolute top-1/2 left-1/2 z-1 opacity-0" style={{ width: WIN_W, height: WIN_H }}>
-          <AppShot shot="decisions" alt="Whyspace: every decision of a project in one table">
-            {ROWS.map(([top, h], i) => (
-              <span key={i} data-row aria-hidden className="absolute bg-paper" style={{ left: TABLE.x, top: top + 1, width: TABLE.w, height: h - 2 }} />
-            ))}
-          </AppShot>
+          <Record />
         </div>
         <div data-agents className="pointer-events-none absolute top-1/2 left-1/2 z-5 max-md:hidden" style={{ width: WIN_W, height: WIN_H }}>
-          <AgentChat {...AGENTS[0]} className="-bottom-12 -left-24" />
-          <AgentChat {...AGENTS[1]} className="-right-24 -bottom-12" />
+          <svg aria-hidden className="absolute top-0 left-0 overflow-visible" width={WIN_W} height={WIN_H} fill="none">
+            {AGENTS.map((a, i) => (
+              <path
+                key={a.tool}
+                data-hit={i}
+                data-flow
+                d={flowPath(i)}
+                className={a.clash ? "stroke-destructive" : "stroke-primary"}
+                strokeOpacity={0.6}
+                strokeWidth={2}
+                strokeDasharray="2 7"
+                strokeLinecap="round"
+                style={{ opacity: 0 }}
+              />
+            ))}
+          </svg>
+          {/* A decision on its way from the list into the chat, again and again while the line is up. */}
+          {AGENTS.map((a, i) => (
+            <span
+              key={a.tool}
+              data-hit={i}
+              data-bead
+              aria-hidden
+              className={cn("absolute -top-1.25 -left-1.25 size-2.5 rounded-full motion-reduce:hidden", a.clash ? "bg-destructive" : "bg-primary")}
+              style={{ opacity: 0, transform: `translate(${flowEnds(i)[0]}px, ${flowEnds(i)[2]}px)` }}
+            />
+          ))}
+          <AgentChat short {...AGENTS[0]} className="-translate-y-1/2" style={{ left: -SIDE, top: rowMid(AGENTS[0].row) }} />
+          <AgentChat short {...AGENTS[1]} className="-translate-y-1/2" style={{ right: -SIDE, top: rowMid(AGENTS[1].row) }} />
         </div>
         {/* On a phone the two chats sit over the table at their own size, one under the other. */}
         <div data-near className="pointer-events-none absolute inset-x-4 top-[38svh] z-5 flex origin-top flex-col gap-3 md:hidden">

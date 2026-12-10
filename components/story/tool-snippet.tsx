@@ -2,22 +2,20 @@ import { ArrowUp } from "lucide-react"
 import { cn } from "cn"
 import { ToolMark } from "@/components/tool-mark"
 import { AppMark } from "@/components/story/app"
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import Image from "next/image"
 
 // Whyspace inside another AI tool, as a still picture for the pages. It's marked the same way as on the homepage:
 // whose chat it is, the tool's mark, and a chip with the w for what Whyspace did there.
 export type Snippet = { tool: string; who: string; ask: string; did: keyof typeof DID; answer: string }
 
-// The generic team's initials, by role (the same people as in the app's pictures: Priya, Dana, Leo and Maya).
-const INITIAL: Record<string, string> = { "Product manager": "P", Marketer: "D", Engineer: "L", Designer: "M" }
+// The generic team's photos, by role (public/people). A chat always shows a real face, never an initial (Keller, Dec 10).
+const PHOTO: Record<string, string> = { "Product manager": "priya", Marketer: "dana", Engineer: "sam", Designer: "maya" }
 
 /** The top of a chat in an AI tool: the person and their role lead, and the tool is only its small mark on the right (Keller, Dec 7: where the chat is doesn't need the weight). */
 export function ChatHead({ tool, who }: { tool: string; who: string }) {
   return (
     <div className="flex h-10 items-center gap-2 border-b px-4 type-body">
-      <Avatar size="sm" aria-hidden>
-        <AvatarFallback>{INITIAL[who] ?? who.charAt(0)}</AvatarFallback>
-      </Avatar>
+      <Image src={`/people/${PHOTO[who] ?? "you"}.webp`} alt="" width={48} height={48} unoptimized className="size-6 shrink-0 rounded-full object-cover" />
       <span className="font-medium">{who}</span>
       <span className="sr-only">, in {tool}</span>
       <ToolMark name={tool} className="ml-auto size-4" />

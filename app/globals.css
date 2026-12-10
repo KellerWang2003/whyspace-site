@@ -4,7 +4,7 @@
 @import "./app-look.css";
 
 /* The site's theme, taken from the app (whyspace-app, src/renderer/src/styles/globals.css): paper, grays,
-   Forest only on primary actions, Geist Serif titles and Instrument Sans text. Change a value there first.
+   Forest only on primary actions, Fraunces titles and Instrument Sans text. Change a value there first.
    Style with Tailwind classes built from these variables, never a raw hex, size or radius. */
 
 @theme {
@@ -46,7 +46,7 @@
 
 @theme inline {
   --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-geist-serif), "Times New Roman", Times, serif;
+  --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
   --font-heading: var(--font-serif);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -101,27 +101,27 @@
   font-size: var(--text-hero);
   line-height: var(--text-hero--line-height);
   letter-spacing: var(--text-hero--letter-spacing);
-  font-weight: 400;
+  font-weight: 380;
 }
 @utility type-heading {
   font-family: var(--font-serif);
   font-size: var(--text-heading);
   line-height: var(--text-heading--line-height);
-  font-weight: 400;
+  font-weight: 380;
 }
 @utility type-display {
   font-family: var(--font-serif);
   font-size: var(--text-display);
   line-height: var(--text-display--line-height);
   letter-spacing: var(--text-display--letter-spacing);
-  font-weight: 400;
+  font-weight: 420;
 }
 @utility type-title {
   font-family: var(--font-serif);
   font-size: var(--text-title);
   line-height: var(--text-title--line-height);
   letter-spacing: var(--text-title--letter-spacing);
-  font-weight: 400;
+  font-weight: 420;
 }
 @utility type-prose {
   font-family: var(--font-sans);
@@ -321,14 +321,14 @@
   font-size: var(--text-mega);
   line-height: var(--text-mega--line-height);
   letter-spacing: var(--text-mega--letter-spacing);
-  font-weight: 400;
+  font-weight: 380;
 }
 @utility type-display-xl {
   font-family: var(--font-serif);
   font-size: var(--text-display-xl);
   line-height: var(--text-display-xl--line-height);
   letter-spacing: var(--text-display-xl--letter-spacing);
-  font-weight: 400;
+  font-weight: 380;
 }
 @utility type-lead {
   font-family: var(--font-sans);
