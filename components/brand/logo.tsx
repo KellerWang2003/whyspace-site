@@ -90,8 +90,8 @@ export function WhyspaceIcon({ flat = false, className }: { flat?: boolean; clas
 // Beside: 0.24 icon gap, the name 2.81 icons wide, top of the h to baseline centered on the icon.
 const ICON_AT = 150 / 310
 const LOCKUPS = {
-  stacked: { vb: "0 0 472.9 278.5", icon: `translate(161.45 0) scale(${ICON_AT})`, word: "translate(1.7 257.3)" },
-  beside: { vb: "0 0 607.24 150", icon: `scale(${ICON_AT})`, word: "translate(187.514 109.410) scale(0.89076)" },
+  stacked: { vb: "0 0 420 272", icon: `translate(135 0) scale(${ICON_AT})`, word: "translate(1.96 249.23) scale(0.9375)" },
+  beside: { vb: "0 0 605 150", icon: `scale(${ICON_AT})`, word: "translate(181.14 111.5) scale(0.957)" },
 } as const
 
 /** The app icon and the name. `beside` is for the landing header and footer. On a dark ground use tone "paper".

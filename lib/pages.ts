@@ -1,14 +1,16 @@
 import type { Metadata } from "next"
 import type { WashColor } from "@/components/brand/paint"
 import type { Shot } from "@/components/story/app-shot"
+import type { SceneName } from "@/components/story/drawn"
 import type { Near } from "@/components/story/fit"
 import type { CardData } from "@/components/story/page-kit"
 import type { Snippet } from "@/components/story/tool-snippet"
 import type { Qa } from "@/lib/site"
 
-// What each product and solution page says and shows (components/feature-page.tsx lays them out). Pictures are
-// real screenshots of the app with a generic team (public/app-shots; sizes in the app's own pixels), and Whyspace
-// inside another AI tool is drawn as on the homepage. Never our own projects or people.
+// What each product and solution page says and shows (components/feature-page.tsx lays them out). A page's first
+// picture is a real screenshot of the app with a generic team (public/app-shots; sizes in the app's own pixels);
+// its cards are drawn, and Whyspace inside another AI tool is drawn as on the homepage. Never our own projects or
+// people.
 
 /** A page's first picture: a whole window of the app (with two AI tools working from it `beside` it), a dialog
     of it, or the night Bobbin answers in. */
@@ -30,17 +32,18 @@ export type FeaturePageData = {
 
 export const pageMeta = (p: FeaturePageData): Metadata => ({ title: `${p.name} · Whyspace`, description: p.line })
 
-// The pictures the cards share.
-const shot = (name: string, w: number, h: number, alt: string) => ({ shot: name, w, h, alt })
-const ASK = shot("bobbin-ask", 648, 540, "Whyspace: asking your Bobbin why sign-up only asks for an email. It answers from the decision, and shows it.")
-const LOGS = shot("bobbin-logs", 672, 560, "Whyspace: you say where pricing goes in a team chat, and your Bobbin logs it as a decision under your message.")
-const CATCH_UP = shot("bobbin-catchup", 636, 530, "Whyspace: a project's Home, where your Bobbin sums up what changed since you were last there.")
-const SETTINGS = shot("bobbin-settings", 672, 560, "Whyspace settings: your Bobbin can answer from your decisions, draft a reply for you, or stay off.")
-const DOC = shot("home-panel", 380, 560, "Whyspace: a project's short doc on where it stands, above its newest decisions.")
-const COLUMN = shot("board-column", 336, 440, "Whyspace: one project on the Projects overview, with what needs you, who's on what and what changed today.")
-const ALL = shot("all-projects", 648, 540, "Whyspace: all your projects, each with its own painted cover, and a pin on the ones you use most.")
-const HISTORY = shot("decision-window", 672, 560, "Whyspace: a decision with its why and its history: who changed it, and through which AI tool.")
-const FILES = shot("artifacts-shelf", 456, 560, "Whyspace: a project's research, brand and design files, each kept with the thread it belongs to.")
+// The pictures the cards share: drawn scenes of how it works (components/story/drawn.tsx, Keller, Dec 10), with
+// what each one shows for people who can't see it.
+const scene = (name: SceneName, alt: string) => ({ scene: name, alt })
+const ASK = scene("ask", "You ask your Bobbin why sign-up only asks for an email. It answers from Priya’s decision, and shows it.")
+const LOGS = scene("logs", "In a team chat, Maya says pricing goes in the main nav, and your Bobbin logs it as a decision under her message.")
+const CATCH_UP = scene("catchUp", "Your Bobbin sums up what changed since you looked, above the decisions that are new.")
+const SETTINGS = scene("settings", "Your Bobbin can answer from your decisions, draft a reply for you, or stay off.")
+const DOC = scene("doc", "A project’s short doc on where it stands, with the question that’s still open.")
+const COLUMN = scene("who", "Sam, Dana and Maya, each at work in their AI tool, with what they’re doing right now.")
+const ALL = scene("all", "Your projects as cards, with the two you use every day pinned first.")
+const HISTORY = scene("history", "Three versions of a decision, each with who changed it and in which AI tool, and a way to bring an older one back.")
+const FILES = scene("files", "A thread’s files: a Figma file, a prototype and interview notes, each with who added it.")
 
 // Whyspace inside an AI tool. The decisions are the generic team's, the same ones the screenshots show.
 const snippet = (tool: string, who: string, did: Snippet["did"], ask: string, answer: string): Snippet => ({ tool, who, did, ask, answer })

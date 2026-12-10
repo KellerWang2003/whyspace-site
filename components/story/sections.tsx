@@ -3,24 +3,22 @@ import { ArrowRight } from "lucide-react"
 import { cn } from "cn"
 import { Wash } from "@/components/brand/paint"
 import { Reveal } from "@/components/reveal"
-import { AppShot, NEAR, SHOT_H, SHOT_W } from "@/components/story/app-shot"
-import { Fit } from "@/components/story/fit"
+import { ProjectLanes } from "@/components/story/drawn"
 import { PAGE, WASH_SOFT_TOP } from "@/components/story/layout"
 import { Cta } from "@/components/story/cta"
 import { PaintedIcon, type Art } from "@/components/story/painted-icon"
-import { Watercolor } from "@/components/story/watercolor"
+import { Meadow } from "@/components/story/watercolor"
 
-// Your view across projects: the app's Projects overview, as a real screenshot. It's about you keeping up while
-// many agents work, not about managing projects.
+// Your view across projects, drawn (Keller, Dec 10, in place of the Projects overview's screenshot): a card per
+// project with who's at work in it now and what's new since you looked. It's about you keeping up while many
+// agents work, not about managing projects.
 export function ProjectsStory() {
   return (
     <section className="relative isolate overflow-hidden py-section">
       <Wash color="apricot" corner="top-right" seed={6} className={WASH_SOFT_TOP} />
       <h2 className="mx-auto max-w-3xl px-6 text-center type-display-xl text-balance">Keep up with every project, and every agent.</h2>
       <Reveal className={cn(PAGE, "mt-16")}>
-        <Fit width={SHOT_W} height={SHOT_H} near={NEAR.board}>
-          <AppShot shot="board" alt="Whyspace: the Projects overview, with what changed today in each project" />
-        </Fit>
+        <ProjectLanes />
       </Reveal>
     </section>
   )
@@ -68,16 +66,17 @@ export function FeaturesStory() {
   )
 }
 
-// The close, as one card that pulls the eye (Keller, Dec 6): the valley the page opened on, seen from further
-// back, with the line and the download. No bow above it and no steps under it, and the line at the section titles'
+// The close, as one card that pulls the eye (Keller, Dec 6): a meadow with a path through it (Keller, Dec 9, so the
+// valley stays the hero's), with the line and the download set high, clear of the skyline. No bow above it and no
+// steps under it, and the line at the section titles'
 // size (Keller, Dec 7). Other pages end on the same card, with their own line, and their own button when the
 // download isn't what comes next (`children`).
 export function ClosingStory({ title = "Bring your team’s decisions into every chat.", children }: { title?: string; children?: React.ReactNode }) {
   return (
     <section className="pb-section">
       <div className={PAGE}>
-        <div className="relative isolate overflow-hidden rounded-card px-6 pt-20 pb-40 text-center sm:pt-28 sm:pb-48">
-          <Watercolor low seed={7} className="-z-10" />
+        <div className="relative isolate overflow-hidden rounded-card px-6 pt-22 pb-54 text-center sm:pt-31 sm:pb-81">
+          <Meadow className="-z-10" />
           <h2 className="mx-auto max-w-3xl type-display-xl text-balance">{title}</h2>
           {children ?? <Cta onPaint className="mt-10" />}
         </div>
