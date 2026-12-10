@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import Link from "next/link"
+import { mailto } from "@/components/fact"
 import { Button } from "@/components/ui/button"
 import { StoryNav } from "@/components/story/nav"
 import { PageHero } from "@/components/story/page-kit"
@@ -16,7 +16,7 @@ export default function CareersPage() {
         <PageHero color="sky" name="Careers" title="We aren’t hiring yet." buttons={false} />
         <div className="mt-16 sm:mt-20">
           <ClosingStory title="Want to hear when we are? Write to us.">
-            <Button size="xl" variant="outline" nativeButton={false} render={<Link href="/contact" />} className="mt-10" style={{ background: "var(--color-paper)" }}>
+            <Button size="xl" variant="outline" nativeButton={false} render={<a href={mailto("Careers") ?? "/support"} />} className="mt-10" style={{ background: "var(--color-paper)" }}>
               Contact us
             </Button>
           </ClosingStory>

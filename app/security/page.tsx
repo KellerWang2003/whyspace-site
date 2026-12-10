@@ -30,7 +30,7 @@ export default function SecurityPage() {
         <div className="mt-section">
           <Questions
             items={[
-              { q: "Where is my data kept?", a: "With Supabase, in the United States. The companies that run Whyspace for us are listed on the subprocessors page." },
+              { q: "Where is my data kept?", a: "With Supabase, in the United States. The privacy policy lists the companies that run Whyspace for us." },
               { q: "Can I turn Whyspace’s AI off?", a: "Yes. A workspace’s owner turns AI off for everyone in Settings › General." },
               { q: "How do I report a security problem?", a: `Email ${email}.` },
               { q: "How do I delete my data?", a: `Email ${email} from the address you sign in with, and we delete your account within ${FACTS.deleteWithin ?? "a set time"}.` },

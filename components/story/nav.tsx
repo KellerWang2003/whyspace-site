@@ -87,11 +87,10 @@ const ART: Record<string, { color: WashColor; picture: ReactNode }> = {
   "/for/product-teams": { color: "sky", picture: <Paint art="docs" /> },
   "/for/design-teams": { color: "rose", picture: <Paint art="overlay" /> },
   "/for/remote-teams": { color: "apricot", picture: <Paint art="who" /> },
-  "/help/connect": { color: "sky", picture: <Marks row /> },
 }
 
-function Tile({ link, className }: { link: NavLink; className?: string }) {
-  const art = ART[link.href]
+function Tile({ link, picture, className }: { link: NavLink; picture?: { color: WashColor; picture: ReactNode }; className?: string }) {
+  const art = picture ?? ART[link.href]
   return (
     <Link href={link.href} className={cn("group/tile flex flex-col gap-3 rounded-card p-2 transition-colors hover:bg-muted focus-ring", className)}>
       <span className="relative isolate block h-36 overflow-hidden rounded-window">
@@ -120,7 +119,7 @@ function Panel({ group }: { group: NavGroup }) {
             </li>
           ))}
         </ul>
-        <Tile link={{ href: "/help/connect", label: "Connect your AI tools" }} className="col-span-3" />
+        <Tile link={{ href: "/ai-tools", label: "Works with your AI tools" }} picture={{ color: "sky", picture: <Marks row /> }} className="col-span-3" />
       </div>
     )
   return (

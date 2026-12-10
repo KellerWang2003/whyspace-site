@@ -499,7 +499,7 @@ export default function DesignSystem() {
         </Section>
 
         <Section id="table" title="Table">
-          <Group title="Reading" note="Subprocessors, plans">
+          <Group title="Reading" note="Plans, reading tables">
             <Table className="max-w-2xl">
               <TableHeader>
                 <TableRow>
