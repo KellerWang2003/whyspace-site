@@ -39,10 +39,7 @@ export const FOOTER: NavGroup[] = [
     label: "Resources",
     links: [
       ...RESOURCES,
-      { href: "/help/connect", label: "Connect AI tools" },
       { href: "/support", label: "Support" },
-      { href: "/brand", label: "Brand and press" },
-      { href: "/status", label: "Status" },
     ],
   },
   {
@@ -50,7 +47,6 @@ export const FOOTER: NavGroup[] = [
     links: [
       { href: "/about", label: "About" },
       { href: "/careers", label: "Careers" },
-      { href: "/contact", label: "Contact" },
       { href: "/demo", label: "Request a demo" },
     ],
   },
@@ -60,7 +56,6 @@ export const FOOTER: NavGroup[] = [
       { href: "/security", label: "Security" },
       { href: "/privacy", label: "Privacy" },
       { href: "/terms", label: "Terms" },
-      { href: "/subprocessors", label: "Subprocessors" },
     ],
   },
 ]

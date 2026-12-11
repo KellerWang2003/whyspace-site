@@ -149,32 +149,37 @@ export function HeroFlow({
     // #step=3 holds the flow at one step, to take a picture of it.
     const hold = location.hash.match(/step=(\d)/)
     const timers: ReturnType<typeof setTimeout>[] = []
-    const run = () => {
+    // `soon` brings the first loop's marks forward so its first one shows almost at once.
+    const run = (soon = 0) => {
       setN(0)
-      AT.forEach((ms, i) => timers.push(setTimeout(() => setN(i + 1), GAP + ms)))
-      timers.push(setTimeout(run, GAP + REST))
+      AT.forEach((ms, i) => timers.push(setTimeout(() => setN(i + 1), GAP + ms - soon)))
+      timers.push(setTimeout(() => run(), GAP + REST - soon))
     }
     // It starts once the bottom of the picture is on screen (Keller, Dec 9): on a short window the chats sit
-    // below the fold, so it waits at its first frame until a little scroll brings them up.
+    // below the fold, so it waits at its first frame until a little scroll brings them up. Brought up by a
+    // scroll, it starts the moment it's fully shown, even while the scroll is still gliding (Keller, Dec 10),
+    // instead of after the pause the first load keeps for the picture to fade in.
     const seen = () => (root.current?.getBoundingClientRect().bottom ?? 0) <= innerHeight
-    const look = () => {
-      if (!seen()) return
-      removeEventListener("scroll", look)
-      removeEventListener("resize", look)
-      run()
+    const look = (scrolled: boolean) => {
+      if (!seen()) return false
+      removeEventListener("scroll", onScroll)
+      removeEventListener("resize", onScroll)
+      run(scrolled ? GAP + AT[0] - 150 : 0)
+      return true
     }
+    const onScroll = () => look(true)
     const wait = () => {
       setN(0)
-      addEventListener("scroll", look, { passive: true })
-      addEventListener("resize", look)
-      look()
+      if (look(false)) return
+      addEventListener("scroll", onScroll, { passive: true })
+      addEventListener("resize", onScroll)
     }
     if (hold) timers.push(setTimeout(() => setN(+hold[1])))
     else wait()
     return () => {
       timers.forEach(clearTimeout)
-      removeEventListener("scroll", look)
-      removeEventListener("resize", look)
+      removeEventListener("scroll", onScroll)
+      removeEventListener("resize", onScroll)
     }
   }, [still])
 
