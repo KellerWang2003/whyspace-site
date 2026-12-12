@@ -10,29 +10,29 @@ import { PAGE } from "@/components/story/layout"
 const CARDS: { title: string; line: string; color: WashColor; picture: React.ReactNode }[] = [
   {
     title: "It floats over your AI tools.",
-    line: "Rest the pointer on the pill at your screen’s edge, and your project opens beside it.",
+    line: "Point at the pill on your screen’s edge, and your project opens beside it.",
     color: "sky",
     picture: <PillPicture />,
   },
   {
     title: "It stops you before a clash.",
-    line: "When a decision goes against your team’s, its card opens on its own, or a notification comes.",
+    line: "When a decision goes against your team’s, it tells you right away.",
     color: "lavender",
     picture: <NoticePicture />,
   },
   {
     title: "It’s one shortcut away.",
-    line: "Open it or put it away from any app, without leaving what you’re doing.",
+    line: "Open it from any app with ⌘⇧Y.",
     color: "apricot",
     picture: <ShortcutPicture />,
   },
 ]
 
 export const DOWNLOAD_QUESTIONS = [
-  { q: "Do I need the desktop app?", a: "No. Whyspace also works in your browser at app.whyspace.app. The desktop app adds the pill and the card over your other apps." },
+  { q: "Do I need the desktop app?", a: "No. Whyspace also works in your browser at app.whyspace.app. The desktop app adds the pill over your other apps." },
   { q: "Which Macs does it run on?", a: "Macs with Apple silicon or Intel. It’s one download for both." },
   { q: "Is there a Windows version?", a: "Not yet. It’s coming soon." },
-  { q: "How does it stay up to date?", a: "It downloads each new version in the background. Your account menu says when one is ready, and a restart puts it in place." },
+  { q: "How does it stay up to date?", a: "It updates in the background. Restart when your account menu says a new version is ready." },
 ]
 
 export function DownloadCards() {

@@ -47,7 +47,7 @@ const MORE: { title: string; line: string; color: WashColor; art: React.ReactNod
   },
   {
     title: "It logs decisions as you chat",
-    line: "Say it once, and it’s saved for the team.",
+    line: "Say it once, and your team has it.",
     color: "leaf",
     art: (
       <Window>
@@ -75,7 +75,7 @@ const MORE: { title: string; line: string; color: WashColor; art: React.ReactNod
   },
   {
     title: "It catches you up",
-    line: "What changed in a project since you last looked.",
+    line: "It tells you what changed since you last looked.",
     color: "apricot",
     art: (
       <Window>
@@ -103,7 +103,7 @@ export function BobbinStory() {
         </div>
         <h2 className="mx-auto mt-7 max-w-3xl type-display-xl text-balance">Keep your product team running 24/7.</h2>
         <p className="mx-auto mt-4 max-w-2xl type-lead text-pretty text-muted-foreground">
-          Everyone on your team gets a Bobbin, their own AI teammate. It learns from your decisions, and answers for you while you’re away.
+          Bobbin learns from your decisions and answers for you while you’re away.
         </p>
       </div>
       <Reveal className="mt-14">

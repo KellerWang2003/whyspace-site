@@ -19,8 +19,8 @@ export default function SecurityPage() {
           <PaintedCards
             cards={[
               { art: "who", title: "People see only what they’re in.", line: "The database’s own rules decide who sees what. Someone invited to one project sees only that project." },
-              { art: "lock", title: "AI tools reach only what you can.", line: "A connected AI tool signs in as you, and can only use Whyspace’s own tools for decisions, docs and projects." },
-              { art: "versions", title: "Every change is kept.", line: "Each version of a decision records who changed it and with which AI tool, and any version can come back." },
+              { art: "lock", title: "AI tools reach only what you can.", line: "A connected AI tool signs in as you, and sees only what you can see." },
+              { art: "versions", title: "Every change is kept.", line: "Each version records who changed it and in which AI tool, and any version can come back." },
               { art: "chat", title: "Your Bobbin shares only what everyone can see.", line: "It answers from your decisions, only in projects that you, the person asking and everyone in the chat are in." },
               { art: "repo", title: "GitHub stays read-only.", line: "Whyspace reads the public repos you link. It never writes to GitHub, stores no code and keeps no GitHub sign-in." },
               { art: "docs", title: "Your data doesn’t train AI.", line: "Whyspace’s AI runs on Anthropic’s Claude, whose terms don’t let it train models on what we send." },

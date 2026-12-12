@@ -65,11 +65,11 @@ export type Qa = { q: string; a: string }
 export const HOME_FAQ: Qa[] = [
   {
     q: "How is Whyspace different from Notion?",
-    a: "Notion keeps your team’s documents. Whyspace keeps what your team decided, saves it as you chat with AI, and makes sure every agent works from it.",
+    a: "Notion keeps your documents. Whyspace keeps your decisions, saves them as you chat with AI, and every agent works from them.",
   },
   {
     q: "What does my AI see?",
-    a: "Only the decisions and docs in projects you’re part of. Whyspace’s access rules decide what any agent can read.",
+    a: "Only the decisions and docs in projects you’re part of.",
   },
   {
     q: "Which AI tools work with Whyspace?",
@@ -77,14 +77,14 @@ export const HOME_FAQ: Qa[] = [
   },
   {
     q: "What if my Bobbin gets something wrong?",
-    a: "Your Bobbin only answers from decisions you made, and says which one. Anything else goes to you.",
+    a: "It only answers from your decisions, and names the one it used. Anything else goes to you.",
   },
   {
     q: "Is my data used to train AI models?",
-    a: "No. We don’t use your data to train AI models.",
+    a: "No.",
   },
   {
     q: "What does it cost?",
-    a: "Whyspace is free to start. Every plan has every feature, and Pro adds more AI credits.",
+    a: "Whyspace is free to start. Pro adds clash detection, Slack and more AI credits.",
   },
 ]

@@ -54,7 +54,7 @@ export function StoryHero({ still }: { still?: boolean }) {
         </div>
       </div>
       <div className="py-section">
-        <p className="mb-10 text-center type-body text-muted-foreground">Works with the AI tools your team already uses.</p>
+        <p className="mb-10 text-center type-body text-muted-foreground">Works with your team’s AI tools.</p>
         <LogoStrip className="mx-auto max-w-7xl" />
       </div>
     </section>

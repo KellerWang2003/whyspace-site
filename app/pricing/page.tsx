@@ -5,14 +5,14 @@ import { PageHero, Questions } from "@/components/story/page-kit"
 import { ClosingStory } from "@/components/story/sections"
 
 const TITLE = "Start free. Upgrade when your team needs more."
-const LINE = "Every plan keeps your team’s decisions in one place. Paid plans add clash detection, Slack and more AI credits."
+const LINE = "Paid plans add clash detection, Slack and more AI credits."
 
 export const metadata: Metadata = { title: "Pricing · Whyspace", description: `${TITLE} ${LINE}` }
 
 const QUESTIONS = [
-  { q: "What uses AI credits?", a: "Whyspace’s own AI: your Bobbin’s answers, catch-ups, clash checks and logging decisions from chats. Chatting in your own AI tools doesn’t." },
-  { q: "What happens when we run out?", a: "Your Bobbin’s answers pause until the next month starts. Your decisions and docs stay as they are." },
-  { q: "How does paying yearly work?", a: "You pay for twelve months at once, and each month costs 20% less." },
+  { q: "What uses AI credits?", a: "Your Bobbin’s answers, catch-ups, clash checks and the decisions it logs. Chats in your own AI tools don’t." },
+  { q: "What happens when we run out?", a: "Your Bobbin pauses until next month. Your decisions and docs stay as they are." },
+  { q: "How does paying yearly work?", a: "You pay for the year up front and save 20%." },
 ]
 
 export default function PricingPage() {

@@ -54,19 +54,19 @@ const CLASH = said("Codex", "Engineer", "clash", "Add a phone number field to si
 export const BOBBIN: FeaturePageData = {
   name: "Bobbin",
   color: "lavender",
-  title: "Meet Bobbin, your own AI teammate.",
-  line: "Everyone on your team gets one. Yours learns from every decision you make, and answers teammates while you’re offline.",
+  title: "Meet Bobbin, your AI teammate.",
+  line: "It learns from your decisions and answers teammates while you’re offline.",
   first: { window: "chats", alt: "Whyspace: a teammate asks you a question late at night, and your Bobbin answers it from a decision you made." },
   cards: [
     { title: "Ask it about any project.", line: "It answers from the decisions and docs you can see.", picture: ASK },
-    { title: "It logs decisions as you chat.", line: "Say it once, and it’s saved for the team.", picture: LOGS },
-    { title: "It catches you up.", line: "It tells you what changed in a project since you last looked.", picture: CATCH_UP },
-    { title: "You choose how much it does.", line: "It can answer for you, draft a reply for you to send, or stay off.", picture: SETTINGS },
+    { title: "It logs decisions as you chat.", line: "Say it once, and your team has it.", picture: LOGS },
+    { title: "It catches you up.", line: "It tells you what changed since you last looked.", picture: CATCH_UP },
+    { title: "You choose how much it does.", line: "It answers for you, drafts a reply, or stays off.", picture: SETTINGS },
   ],
   faq: [
     { q: "Does my Bobbin pretend to be me?", a: "No. It always answers as your Bobbin, and it shows the decision its answer comes from." },
     { q: "What if it doesn’t know the answer?", a: "It passes the question to you, and you answer when you’re back." },
-    { q: "What can it answer from?", a: "Only decisions you made, in projects that you and the person asking share." },
+    { q: "What can it answer from?", a: "Only your decisions, in projects you share with the person asking." },
   ],
   closing: "Give everyone on your team a Bobbin.",
 }
@@ -75,16 +75,16 @@ export const PROJECTS: FeaturePageData = {
   name: "Projects",
   color: "apricot",
   title: "Keep up with every project, and every agent.",
-  line: "See what changed, what needs you and who’s on what, across all your projects.",
+  line: "See what changed, what needs you and who’s on what in every project.",
   first: { window: "board", alt: "Whyspace: the Projects overview, with what changed today in each project." },
   cards: [
     { title: "Catch up in two sentences.", line: "Each project tells you what changed since you last looked.", picture: CATCH_UP },
-    { title: "Every project knows where it stands.", line: "A short doc on what the work is for and what’s still open, kept current for you.", picture: DOC },
-    { title: "See who’s on what.", line: "What each teammate and their agents are working on right now.", picture: COLUMN },
+    { title: "Every project knows where it stands.", line: "Whyspace keeps a short doc on what it’s for and what’s still open.", picture: DOC },
+    { title: "See who’s on what.", line: "See what every teammate and agent is doing right now.", picture: COLUMN },
     { title: "All your projects, one click away.", line: "Pin the ones you’re in every day.", picture: ALL },
   ],
   faq: [
-    { q: "Is Whyspace a project management tool?", a: "It keeps your projects, threads and tasks in one place, with your team’s decisions at the center." },
+    { q: "Is Whyspace a project management tool?", a: "Yes. Projects, threads and tasks sit in one place, built around your team’s decisions." },
     { q: "Who can see a project?", a: "Members see every project. Someone invited to one project sees only that one." },
     { q: "Who writes a project’s doc?", a: "Whyspace writes it, and anyone in the project can edit it." },
   ],
@@ -95,17 +95,17 @@ export const DECISIONS: FeaturePageData = {
   name: "Decisions",
   color: "sky",
   title: "One source of truth for every teammate and agent.",
-  line: "Whyspace saves what your team decides, wherever you decide it, and every agent works from it.",
+  line: "Whyspace saves what your team decides, and every agent works from it.",
   first: { window: "decisions", alt: "Whyspace: every decision of a project in one table." },
   cards: [
-    { title: "Saved as you chat.", line: "Decide something in any AI tool, and it’s logged for your team.", picture: LOGGED },
+    { title: "Saved as you chat.", line: "Decide in any AI tool, and it’s logged for your team.", picture: LOGGED },
     { title: "From team chats too.", line: "Settle it with a teammate, and your Bobbin logs it under your message.", picture: LOGS },
-    { title: "Your AI stops before a clash.", line: "When new work goes against a decision, it stops and asks first.", picture: CLASH },
-    { title: "Every version is kept.", line: "See who changed a decision and with which AI tool, and bring any version back.", picture: HISTORY },
+    { title: "Your AI stops before a clash.", line: "It asks before it goes against a decision.", picture: CLASH },
+    { title: "Every version is kept.", line: "See who changed it and in which AI tool, and bring any version back.", picture: HISTORY },
   ],
   faq: [
     { q: "Do I have to write down why?", a: "No. The why is optional, and Whyspace fills it in only from what was said." },
-    { q: "Who decides what counts as a clash?", a: "Whyspace does. It reads each new decision against the ones your team already made." },
+    { q: "Who decides what counts as a clash?", a: "Whyspace does. It reads each new decision against your team’s." },
     { q: "Can I undo a change?", a: "Yes. Every version is kept, and you can bring any of them back." },
   ],
   closing: "Keep every decision in one place.",
@@ -121,8 +121,8 @@ export const AI_TOOLS: FeaturePageData = {
   tools: true,
   cards: [
     {
-      title: "Your AI reads what your team decided.",
-      line: "Before it advises you, it checks your team’s decisions.",
+      title: "It reads your team’s decisions.",
+      line: "So its advice matches what you decided.",
       picture: said("Gemini", "Marketer", "read", "Draft the launch email.", "The beta launches March 3, so I’ll schedule it for that morning."),
     },
     {
@@ -132,7 +132,7 @@ export const AI_TOOLS: FeaturePageData = {
     },
     {
       title: "It saves your docs too.",
-      line: "Finish a doc in the chat, and your team gets the newest version.",
+      line: "Finish a doc, and your team gets the newest version.",
       picture: said("ChatGPT", "Designer", "saved", "Save this as the onboarding spec.", "Saved to Mobile app. Your team has the newest version."),
     },
   ],
@@ -147,29 +147,29 @@ export const PRODUCT_TEAMS: FeaturePageData = {
   name: "Product teams",
   color: "sky",
   title: "For product teams who build with AI every day.",
-  line: "Every decision and every doc in one place your whole team and every agent can read.",
+  line: "Your whole team and every agent read the same decisions and docs.",
   first: { window: "home", alt: "Whyspace: a project's Home, with its newest decisions on the right." },
   cards: [
     {
       title: "Agents build what you decided.",
-      line: "Coding and writing agents read your team’s decisions before they start.",
+      line: "They read your team’s decisions before they start.",
       picture: said("Codex", "Engineer", "read", "Build the sign-up form.", "Your team decided sign-up asks for email only, so I’ll leave out the phone field."),
     },
     { title: "Handoffs carry the why.", line: "Whoever picks up the work sees what was decided and what’s still open.", picture: DOC },
     { title: "Nothing gets lost in a change.", line: "See who changed a decision, and bring any version back.", picture: HISTORY },
   ],
   faq: [
-    { q: "What kind of team is Whyspace for?", a: "Small product teams, where everyone works with AI tools every day." },
+    { q: "What kind of team is Whyspace for?", a: "It’s for small product teams who work with AI tools every day." },
     { q: "Does it replace our project tool?", a: "It can, or it can work beside the tools you already use." },
   ],
-  closing: "Keep your whole team building from the same decisions.",
+  closing: "Build from the same decisions.",
 }
 
 export const DESIGN_TEAMS: FeaturePageData = {
   name: "Design teams",
   color: "rose",
   title: "For design teams who decide in many tools.",
-  line: "Decisions made in chats, files and reviews end up in one place, and every agent works from them.",
+  line: "Decisions from chats, files and reviews land in one place, and every agent works from them.",
   first: {
     window: "decisions",
     alt: "Whyspace: every decision of a project in one table.",
@@ -179,8 +179,8 @@ export const DESIGN_TEAMS: FeaturePageData = {
     ],
   },
   cards: [
-    { title: "Reviews end with decisions, not notes.", line: "What a review settles is logged right under the message.", picture: LOGS },
-    { title: "Files stay with the work.", line: "Figma files, prototypes and research sit with the thread they belong to.", picture: FILES },
+    { title: "Reviews end with decisions, not notes.", line: "What a review settles is logged under the message.", picture: LOGS },
+    { title: "Files stay with the work.", line: "Figma files, prototypes and research sit in their thread.", picture: FILES },
     { title: "Every change is kept.", line: "See who changed a decision, and bring any version back.", picture: HISTORY },
   ],
   faq: [
@@ -198,8 +198,8 @@ export const REMOTE_TEAMS: FeaturePageData = {
   first: { night: true },
   cards: [
     { title: "Wake up to two sentences.", line: "Each project tells you what changed while you were away.", picture: CATCH_UP },
-    { title: "See what moved overnight.", line: "What needs you and who’s on what, in every project.", picture: COLUMN },
-    { title: "You choose how much it does.", line: "Your Bobbin can answer for you, draft a reply for you to send, or stay off.", picture: SETTINGS },
+    { title: "See what moved overnight.", line: "See what needs you and who’s on what in every project.", picture: COLUMN },
+    { title: "You choose how much it does.", line: "Your Bobbin answers for you, drafts a reply, or stays off.", picture: SETTINGS },
   ],
   faq: [
     { q: "What if my Bobbin can’t answer?", a: "It passes the question to you, and you answer when you’re back." },
