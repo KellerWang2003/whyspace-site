@@ -13,8 +13,8 @@ const GROUPS = [
   {
     title: "Bobbin",
     items: [
-      { q: "Does my Bobbin pretend to be me?", a: "No. It always speaks as your Bobbin, and it names you." },
-      { q: "Can I turn it off?", a: "Yes. In Settings, choose Answer from my decisions, Draft for me or Off." },
+      { q: "Does my Bobbin pretend to be me?", a: "No. It always answers as your Bobbin and shows the decision it used." },
+      { q: "Can I turn it off?", a: "Yes. Set it to Off in Settings › Bobbin." },
     ],
   },
   {

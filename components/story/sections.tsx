@@ -25,12 +25,12 @@ export function ProjectsStory() {
 }
 
 const FEATURES: { art: Art; title: string; line: string; href: string }[] = [
-  { art: "clash", title: "Clashes", line: "Your AI stops before it goes against what your team decided.", href: "/decisions" },
-  { art: "docs", title: "Context docs", line: "Every project and thread keeps a short doc on where it stands.", href: "/projects" },
-  { art: "who", title: "Who's on what", line: "See what each teammate and their agents are working on.", href: "/projects" },
+  { art: "clash", title: "Clashes", line: "Your AI asks before it goes against a decision.", href: "/decisions" },
+  { art: "docs", title: "Context docs", line: "Every project and thread has a short doc on where it stands.", href: "/projects" },
+  { art: "who", title: "Who's on what", line: "See what every teammate and agent is working on.", href: "/projects" },
   { art: "versions", title: "Every version kept", line: "See who changed what, and bring any version back.", href: "/decisions" },
-  { art: "chat", title: "Team chat", line: "Talk it through right beside the decisions.", href: "/decisions" },
-  { art: "repo", title: "GitHub", line: "Pull requests and branches sit beside the decisions behind them.", href: "/projects" },
+  { art: "chat", title: "Team chat", line: "Talk it through beside the decisions.", href: "/decisions" },
+  { art: "repo", title: "GitHub", line: "Pull requests sit beside the decisions behind them.", href: "/projects" },
 ]
 
 // The rest of what a team gets, as quiet cards that each carry one small painting. It closes the team's part of

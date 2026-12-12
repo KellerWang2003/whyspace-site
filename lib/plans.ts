@@ -27,7 +27,7 @@ export const PLANS: Plan[] = [
   {
     id: "free",
     name: "Free",
-    line: "For a team trying Whyspace on its first projects.",
+    line: "For teams trying Whyspace.",
     monthly: 0,
     cta: "Download",
     href: "/download",
@@ -36,7 +36,7 @@ export const PLANS: Plan[] = [
   {
     id: "pro",
     name: "Pro",
-    line: "For a team that decides things in AI tools every day.",
+    line: "For teams who decide in AI tools every day.",
     monthly: 25,
     cta: "Get Pro",
     href: "app",
@@ -46,7 +46,7 @@ export const PLANS: Plan[] = [
   {
     id: "teams",
     name: "Teams",
-    line: "For a bigger team that needs more control.",
+    line: "For bigger teams who need more control.",
     monthly: 35,
     cta: "Get Teams",
     href: "app",

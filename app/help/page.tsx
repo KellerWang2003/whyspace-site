@@ -16,9 +16,9 @@ export default function HelpPage() {
         <div className="mt-20 sm:mt-28">
           <PaintedCards
             cards={[
-              { art: "chat", title: "Connect your AI tools", line: "Add Whyspace to Claude, ChatGPT, Gemini and the other AI tools your team uses.", href: "/ai-tools", go: "See the tools" },
+              { art: "chat", title: "Connect your AI tools", line: "Add Whyspace to Claude, ChatGPT, Gemini and more.", href: "/ai-tools", go: "See the tools" },
               { art: "docs", title: "Common questions", line: "What Whyspace saves, who sees it, and how your Bobbin answers.", href: "/faq", go: "Read the answers" },
-              { art: "overlay", title: "The desktop app", line: "Keep Whyspace on the edge of your screen, beside every app you use.", href: "/download", go: "Get the app" },
+              { art: "overlay", title: "The desktop app", line: "Keep Whyspace beside every app you use.", href: "/download", go: "Get the app" },
               { art: "credits", title: "Plans and AI credits", line: "What each plan includes, and how AI credits work.", href: "/pricing", go: "See pricing" },
               { art: "versions", title: "What’s new", line: "Everything we’ve shipped, newest first.", href: "/changelog", go: "See the changelog" },
               { art: "mail", title: "Write to us", line: `Still stuck? Email ${FACTS.email ?? "us"}.`, href: "/support", go: "Get support" },

@@ -18,7 +18,7 @@ export default function AboutPage() {
           color="apricot"
           name="About"
           title="We help teams keep decisions in context."
-          line="Work moves between people and AI tools all day, and the reasons behind it get left behind."
+          line="Work moves between people and AI tools, and the reasons get lost."
           buttons={false}
         >
           <Ground color="apricot">
@@ -28,15 +28,15 @@ export default function AboutPage() {
           </Ground>
         </PageHero>
         <Words title="Why we built it">
-          <p>Teams spend hours explaining the same decisions again, now to their AI tools as well as to each other. Each chat starts from zero, and the why gets lost on the way.</p>
-          <p>Whyspace keeps those decisions in one place, with the reasons behind them, so teams spend less time re-explaining and more time creating together.</p>
+          <p>Teams explain the same decisions again and again, to each other and now to their AI tools. Every chat starts from zero.</p>
+          <p>Whyspace keeps those decisions and their reasons in one place, so teams spend less time re-explaining and more time creating together.</p>
         </Words>
         <PaintedCards
           title="What Whyspace does"
           cards={[
-            { art: "chat", title: "It records decisions as you work.", line: "What your team decides in its AI tools is saved with the why, in the project it belongs to." },
-            { art: "clash", title: "It keeps everyone aligned.", line: "Every teammate and every AI works from the same decisions, and an AI stops before it goes against one." },
-            { art: "who", title: "It answers for you.", line: "Your Bobbin learns how you decide, so teammates can ask it instead of waiting for you." },
+            { art: "chat", title: "It records decisions as you work.", line: "What your team decides in AI tools is saved with the why, in its project." },
+            { art: "clash", title: "It keeps everyone aligned.", line: "Every teammate and AI works from the same decisions, and asks before going against one." },
+            { art: "who", title: "It answers for you.", line: "Your Bobbin learns how you decide, so teammates ask it instead of waiting." },
           ]}
         />
         <div className="mt-section">
