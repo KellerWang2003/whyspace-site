@@ -72,7 +72,8 @@ export default function PrivacyPage() {
         <li>
           To power Whyspace&rsquo;s AI: your Bobbin&rsquo;s answers, context docs, project updates, logging decisions
           from chats and checking new decisions for clashes. For each of these, we send the decisions, docs and
-          messages it needs, only from what the people involved can see, to Anthropic&rsquo;s Claude. A
+          messages it needs, only from what the people involved can see, to Anthropic&rsquo;s Claude. When your
+          Bobbin logs decisions from what you write, TypeSafe&rsquo;s Jev takes a quick first read of it. A
           workspace&rsquo;s owner can turn AI off for everyone in it.
         </li>
         <li>To fix problems and improve Whyspace. For AI, we record how many requests were made and what they cost, never what they said.</li>
@@ -136,6 +137,7 @@ export default function PrivacyPage() {
           ["Supabase", "Database, sign-in, file storage and server functions, in the United States"],
           ["Vercel", "Hosting for this website, the web app and the AI tool connector, and web analytics"],
           ["Anthropic", "Claude, which powers your Bobbin and Whyspace's other AI features. Its terms don't let it train models on what we send"],
+          ["TypeSafe", "Jev, which takes a quick first read when your Bobbin logs decisions"],
           ["Resend", "Sends Whyspace's emails, such as invites"],
           ["GitHub", "Only if you connect it: signs you in to GitHub and sends activity from the public repos you link"],
           ["Granola", "Only if you connect it: signs you in to Granola and sends the meetings your Bobbin reads"],
