@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { SiteFooter } from "@/components/site-footer";
+import { Analytics } from "@vercel/analytics/next";
 
 // The app's brand fonts, self-hosted. Fraunces is cut as drawn (SOFT 0, WONK 0) with weights 300 to 700 and
 // its optical sizes (Keller, Dec 9); Instrument Sans is variable.
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col">
         {children}
         <SiteFooter />
+        <Analytics />
       </body>
     </html>
   );
