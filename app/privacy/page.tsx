@@ -62,8 +62,8 @@ export default function PrivacyPage() {
       <h3>Technical data</h3>
       <p>
         Our hosting providers keep standard request logs, such as IP addresses, browser type and times, for a
-        short time. The web app counts page visits with Vercel Web Analytics, which uses no cookies and receives
-        page addresses with every ID taken out.
+        short time. This website and the web app count page visits with Vercel Web Analytics, which uses no
+        cookies and never receives an ID from a page&rsquo;s address.
       </p>
 
       <h2>How we use it</h2>
