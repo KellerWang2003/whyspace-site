@@ -438,3 +438,56 @@
 @utility decision-fold {
   mask-image: linear-gradient(225deg, transparent calc(var(--decision-fold) * 0.7071), black calc(var(--decision-fold) * 0.7071 + 0.5px));
 }
+
+/* The homepage hero's painting (Keller, Dec 13): the painting fills the whole hero, so the app and the chats on it
+   take a soft shadow, the one place on the site with shadows, to stand out from the picture; a paper veil, thickest
+   behind the app, lets the picture step back; the balloon drifts and the windmill's sails turn. */
+@theme {
+  --color-paint-shadow: #24301c;
+  /* The two AI chats in the hero, drawn the way those tools look (Keller, Dec 13). */
+  --color-claude-paper: #faf9f5;
+  --color-claude-bubble: #f0eee6;
+  --color-claude-line: #e8e6dc;
+  --color-claude-send: #c6613f;
+  --color-chatgpt-bubble: #f4f4f4;
+  --animate-sails: sails 14s linear infinite;
+  --animate-drift: drift 16s ease-in-out infinite;
+  @keyframes sails {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes drift {
+    0%,
+    100% {
+      transform: translate(0, 0);
+    }
+    50% {
+      transform: translate(14px, -18px);
+    }
+  }
+}
+/* The chats' shadow (a box), and the app window's (it follows the picture's own shape). */
+@utility shadow-on-paint {
+  box-shadow:
+    0 36px 64px -10px color-mix(in srgb, var(--color-paint-shadow) 50%, transparent),
+    0 8px 18px color-mix(in srgb, var(--color-paint-shadow) 20%, transparent);
+}
+@utility drop-shadow-on-paint {
+  filter: drop-shadow(0 40px 60px color-mix(in srgb, var(--color-paint-shadow) 44%, transparent))
+    drop-shadow(0 8px 18px color-mix(in srgb, var(--color-paint-shadow) 20%, transparent));
+}
+@utility paint-veil {
+  background: radial-gradient(
+    ellipse 50% 44% at 50% 66%,
+    color-mix(in srgb, var(--color-paper) 45%, transparent),
+    color-mix(in srgb, var(--color-paper) 14%, transparent) 75%,
+    transparent 100%
+  );
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-sails,
+  .animate-drift {
+    animation: none;
+  }
+}

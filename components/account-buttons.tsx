@@ -102,12 +102,17 @@ function AccountMenu({ name, fullName, email, photo }: Account) {
   )
 }
 
-export function AccountButtons() {
+// Over the homepage's painted sky (`onPaint`) the outline button is paper, like Request a demo under the headline,
+// since its usual see-through gray would take the paint's color (Keller, Dec 13).
+const ON_PAINT = { background: "var(--color-paper)" }
+
+export function AccountButtons({ onPaint }: { onPaint?: boolean }) {
   const me = useAccount()
+  const paper = onPaint ? ON_PAINT : undefined
   if (me)
     return (
       <>
-        <Button variant="outline" className="hidden sm:inline-flex" nativeButton={false} render={<a href={APP_URL} />}>
+        <Button variant="outline" className="hidden sm:inline-flex" nativeButton={false} render={<a href={APP_URL} />} style={paper}>
           Open Whyspace
         </Button>
         <AccountMenu {...me} />
@@ -115,7 +120,7 @@ export function AccountButtons() {
     )
   return (
     <>
-      <Button variant="outline" className="hidden sm:inline-flex" nativeButton={false} render={<a href={APP_URL} />}>
+      <Button variant="outline" className="hidden sm:inline-flex" nativeButton={false} render={<a href={APP_URL} />} style={paper}>
         Sign in
       </Button>
       <Button nativeButton={false} render={<Link href="/download" />}>

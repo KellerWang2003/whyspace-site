@@ -7,7 +7,7 @@ import { ProjectLanes } from "@/components/story/drawn"
 import { PAGE, WASH_SOFT_TOP } from "@/components/story/layout"
 import { Cta } from "@/components/story/cta"
 import { PaintedIcon, type Art } from "@/components/story/painted-icon"
-import { Meadow } from "@/components/story/watercolor"
+import { ClosingPond } from "@/components/story/closing-pond"
 
 // Your view across projects, drawn (Keller, Dec 10, in place of the Projects overview's screenshot): a card per
 // project with who's at work in it now and what's new since you looked. It's about you keeping up while many
@@ -66,21 +66,10 @@ export function FeaturesStory() {
   )
 }
 
-// The close, as one card that pulls the eye (Keller, Dec 6): a meadow with a path through it (Keller, Dec 9, so the
-// valley stays the hero's), with the line and the download set high, clear of the skyline. No bow above it and no
-// steps under it, and the line at the section titles'
-// size (Keller, Dec 7). Other pages end on the same card, with their own line, and their own button when the
-// download isn't what comes next (`children`).
+// The close: one line and the download, set on a painting that runs the whole width and down under the footer
+// (Keller, Dec 13, in place of the meadow card). The line is at the section titles' size (Keller, Dec 7). Other pages
+// end on the same painting, with their own line, and their own button when the download isn't what comes next
+// (`children`).
 export function ClosingStory({ title = "Bring your team’s decisions into every chat.", children }: { title?: string; children?: React.ReactNode }) {
-  return (
-    <section className="pb-section">
-      <div className={PAGE}>
-        <div className="relative isolate overflow-hidden rounded-card px-6 pt-22 pb-54 text-center sm:pt-31 sm:pb-81">
-          <Meadow className="-z-10" />
-          <h2 className="mx-auto max-w-3xl type-display-xl text-balance">{title}</h2>
-          {children ?? <Cta onPaint className="mt-10" />}
-        </div>
-      </div>
-    </section>
-  )
+  return <ClosingPond title={title}>{children ?? <Cta onPaint className="mt-10" />}</ClosingPond>
 }
