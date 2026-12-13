@@ -14,8 +14,8 @@ export type Shot = "home" | "decisions" | "board" | "chats"
 
 /** The part of each window a phone shows (see Fit's `near`): the part the picture is there for. */
 export const NEAR: Record<Shot, Near> = {
-  // The Decisions panel.
-  home: { x: 856, w: 408 },
+  // Latest updates, with its list of decisions.
+  home: { x: 270, w: 620 },
   // The table: the thread, the decision and its mark.
   decisions: { x: 262, w: 600 },
   // The first project, and the start of the next.
@@ -46,19 +46,32 @@ export function AppShot({
   )
 }
 
-// The Decisions list in the panel of home.webp, and one decision's row in it.
-const LIST = { x: 881, y: 320, w: 379, h: 436 }
-const ROW = { x: 893, y: 322, w: 355, h: 80, step: 82 }
+// In home.webp, Latest updates' sentence with its count, and its list of decisions under it. Taken with the
+// Mac app's title bar (its three lights drawn in, since macOS draws them), and with the list open.
+const TOP = { x: 280, y: 150, w: 600, h: 222 }
+const LIST = { x: 280, y: 372, w: 600, h: 212 }
+const ROW = { x: 292, y: 378, w: 576, h: 32 }
 /** Where a new decision lands in the project Home picture. */
 export const HOME_LANDS = { x: ROW.x, y: ROW.y }
 
 /**
- * A project's Home with its Decisions panel. Inside a `group/flow`, `data-landed` makes room for the newest
- * decision: the list slides down one row and the new row, from a second screenshot, shows above it.
+ * A project's Home with Latest updates open. Inside a `group/flow`, `data-landed` brings in the newest decision:
+ * the sentence and its count turn into the ones from a second screenshot, and the list slides down one row to
+ * show the new decision at its top.
  */
 export function HomeShot({ priority, className }: { priority?: boolean; className?: string }) {
   return (
-    <AppShot shot="home" alt="Whyspace: a project's Home, with its newest decisions on the right" priority={priority} className={className}>
+    <AppShot shot="home" alt="Whyspace: a project's Home, with its latest decisions" priority={priority} className={className}>
+      <Image
+        aria-hidden
+        src="/app-shots/home-top-new.webp"
+        alt=""
+        width={TOP.w}
+        height={TOP.h}
+        unoptimized
+        className="absolute opacity-0 transition-opacity duration-700 ease-settle group-data-landed/flow:opacity-100"
+        style={{ left: TOP.x, top: TOP.y, width: TOP.w, height: TOP.h }}
+      />
       <div aria-hidden className="absolute overflow-hidden" style={{ left: LIST.x, top: LIST.y, width: LIST.w, height: LIST.h }}>
         <Image src="/app-shots/home-list-new.webp" alt="" width={LIST.w} height={LIST.h} unoptimized className="absolute inset-0 size-full" />
         <Image
@@ -68,7 +81,7 @@ export function HomeShot({ priority, className }: { priority?: boolean; classNam
           height={LIST.h}
           unoptimized
           className="absolute inset-0 size-full transition-transform duration-700 ease-settle group-data-landed/flow:translate-y-(--row)"
-          style={{ "--row": `${ROW.step}px` } as React.CSSProperties}
+          style={{ "--row": `${ROW.h}px` } as React.CSSProperties}
         />
         <span
           className="absolute rounded-card-inner bg-leaf-wash opacity-0 mix-blend-multiply transition-opacity duration-700 group-data-landed/flow:opacity-100"
@@ -79,14 +92,14 @@ export function HomeShot({ priority, className }: { priority?: boolean; classNam
   )
 }
 
-/** The Decisions panel alone, with the newest decision in it: the phone's picture of the app. */
+/** Latest updates alone, with the newest decision in it: the phone's picture of the app. */
 export function PanelShot({ className }: { className?: string }) {
   return (
     <Image
       src="/app-shots/home-panel.webp"
-      alt="Whyspace: a project's newest decisions"
-      width={380}
-      height={560}
+      alt="Whyspace: a project's latest updates and newest decisions"
+      width={604}
+      height={500}
       unoptimized
       className={cn("h-auto w-full rounded-window border", className)}
     />

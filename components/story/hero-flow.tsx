@@ -194,7 +194,8 @@ export function HeroFlow({
   children: React.ReactNode
   /** On the painting (the homepage hero): the window and the chats take a soft shadow to stand out from it. */
   onPaint?: boolean
-  /** Where the decision lands in the app picture, in stage units. */
+  /** Where the decision lands in the app picture, in the picture's own units. (Worked out here, not by the page:
+   *  this file's constants are only references on the server, so FLOW_WINDOW there is undefined.) */
   land: { x: number; y: number }
   /** Hold the last frame (for a picture of it, and for people who asked for less motion). */
   still?: boolean
@@ -285,7 +286,7 @@ export function HeroFlow({
         aria-hidden
         className="pointer-events-none absolute top-0 left-0 z-10 origin-top-left ease-settle"
         style={{
-          transform: landed ? `translate(${land.x}px, ${land.y}px) scale(0.7)` : `translate(28px, ${FLOW_H - 462}px) scale(${flying ? 0.85 : 0.6})`,
+          transform: landed ? `translate(${FLOW_WINDOW.left + land.x}px, ${FLOW_WINDOW.top + land.y}px) scale(0.7)` : `translate(28px, ${FLOW_H - 462}px) scale(${flying ? 0.85 : 0.6})`,
           opacity: flying ? 1 : 0,
           transitionProperty: "transform, opacity",
           transitionDuration: landed ? "900ms, 300ms" : flying ? "500ms, 300ms" : "0ms, 0ms",

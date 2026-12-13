@@ -3,19 +3,18 @@ import { LogoStrip } from "@/components/ds/logo-strip"
 import { Cta } from "@/components/story/cta"
 import { HOME_LANDS, HomeShot, PanelShot } from "@/components/story/app-shot"
 import { Fit } from "@/components/story/fit"
-import { FLOW_H, FLOW_W, FLOW_WINDOW, HeroFlow, HeroFlowSteps } from "@/components/story/hero-flow"
+import { FLOW_H, FLOW_W, HeroFlow, HeroFlowSteps } from "@/components/story/hero-flow"
 import { PAGE } from "@/components/story/layout"
 import { NavRoom } from "@/components/story/nav"
 import { HeroPainting } from "@/components/story/hero-painting"
 
 // The app and the chats come in once the painting under them is there (Keller, Dec 9), not on bare paper first.
-// The painting is a picture made after the page loads (PaintedFill), or a live drawing where that fails; it's the
-// first child of the painting's box. On first load they rise a little as they fade in (Keller, Dec 10).
+// The painting is a baked picture (hero-painting.tsx), which says data-ready once it's in. On first load they rise a
+// little as they fade in (Keller, Dec 10).
 const AFTER_FIELD =
-  "translate-y-6 opacity-0 transition-[opacity,translate] delay-500 duration-900 ease-settle motion-reduce:translate-y-0 peer-has-[>div:first-child>img]/field:translate-y-0 peer-has-[>div:first-child>img]/field:opacity-100 peer-has-[>div:first-child>svg]/field:translate-y-0 peer-has-[>div:first-child>svg]/field:opacity-100"
+  "translate-y-6 opacity-0 transition-[opacity,translate] delay-500 duration-900 ease-settle motion-reduce:translate-y-0 peer-data-ready/field:translate-y-0 peer-data-ready/field:opacity-100"
 // The painting fades in as it arrives.
-const FIELD_SHOWS =
-  "opacity-0 transition-opacity duration-1000 ease-settle has-[>div:first-child>img]:opacity-100 has-[>div:first-child>svg]:opacity-100"
+const FIELD_SHOWS = "opacity-0 transition-opacity duration-1000 ease-settle data-ready:opacity-100"
 
 const HERO_SIZE = { "--text-hero": "clamp(2.75rem, 1.9rem + 2.6vw, 4.25rem)" } as React.CSSProperties
 
@@ -46,7 +45,7 @@ export function StoryHero({ still }: { still?: boolean }) {
             {/* A soft shadow on the ground under the app, as if it stood in the field. */}
             <div aria-hidden className="absolute inset-x-1/6 top-5/6 h-1/6 rounded-full bg-paint-shadow/40 blur-2xl" />
             <Fit width={FLOW_W} height={FLOW_H}>
-              <HeroFlow land={{ x: FLOW_WINDOW.left + HOME_LANDS.x, y: FLOW_WINDOW.top + HOME_LANDS.y }} still={still} onPaint>
+              <HeroFlow land={HOME_LANDS} still={still} onPaint>
                 <HomeShot priority />
               </HeroFlow>
             </Fit>
