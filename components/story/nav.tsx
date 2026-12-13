@@ -197,8 +197,11 @@ export function NavRoom() {
   return <div aria-hidden className="h-16 shrink-0" />
 }
 
-export function StoryNav() {
+export function StoryNav({ clear }: { clear?: boolean }) {
   const [open, setOpen] = useState<string | null>(null)
+  // `clear`: the bar is see-through while the page is at its top, over the homepage's painted sky (Keller, Dec 13),
+  // and turns back to paper as soon as the page scrolls or a menu opens.
+  const [atTop, setAtTop] = useState(true)
   const [shown, setShown] = useState<string | null>(null)
   const timer = useRef(0)
   const tap = useRef(false)
@@ -231,6 +234,32 @@ export function StoryNav() {
     }
   }, [open])
   useEffect(() => () => clearTimeout(timer.current), [])
+  // The bar slides away while you scroll down the page and comes back the moment you scroll up (Keller, Dec 13),
+  // like most sites, but only once you're past the hero (`data-hero`, or the first screen on a page without one).
+  // It always shows over the hero, while a menu is open, and while something in it has focus.
+  const [away, setAway] = useState(false)
+  useEffect(() => {
+    let last = scrollY
+    const look = () => {
+      const y = scrollY
+      const dy = y - last
+      if (Math.abs(dy) < 6) return
+      last = y
+      const hero = document.querySelector("[data-hero]")
+      const past = hero ? hero.getBoundingClientRect().bottom <= 0 : y > innerHeight
+      setAway(dy > 0 && past)
+    }
+    addEventListener("scroll", look, { passive: true })
+    return () => removeEventListener("scroll", look)
+  }, [])
+  const hidden = away && !open
+  useEffect(() => {
+    if (!clear) return
+    const look = () => setAtTop(scrollY < 8)
+    look()
+    addEventListener("scroll", look, { passive: true })
+    return () => removeEventListener("scroll", look)
+  }, [clear])
 
   // A mouse opens a menu by resting on its button (data-opens) and closes it by resting on anything else in the
   // bar or leaving; touch and keys open it with a tap or Enter.
@@ -305,7 +334,7 @@ export function StoryNav() {
   )
   const end = (
     <div className="ml-auto flex items-center gap-2" onPointerEnter={hover}>
-      <AccountButtons />
+      <AccountButtons onPaint={!!clear && atTop && !open} />
       {menuButton}
     </div>
   )
@@ -313,8 +342,17 @@ export function StoryNav() {
   return (
     // The bar lies over the page and takes no room in it (Keller, Dec 6): every page starts at the very top, under
     // the bar, with NavRoom keeping its words clear of it, and a menu opens over the page.
-    <header ref={root} className="fixed inset-x-0 top-0 z-40">
-      <div {...box} className={cn("border-b transition-colors", open ? "bg-paper" : "bg-paper/85 backdrop-blur-xl")}>
+    <header
+      ref={root}
+      className={cn("fixed inset-x-0 top-0 z-40 transition-transform duration-300 ease-settle motion-reduce:transition-none", hidden && "-translate-y-full focus-within:translate-y-0")}
+    >
+      <div
+        {...box}
+        className={cn(
+          "border-b transition-colors",
+          open ? "bg-paper" : clear && atTop ? "border-transparent bg-transparent" : "bg-paper/85 backdrop-blur-xl",
+        )}
+      >
         <div className={cn(PAGE, "flex h-16 items-center gap-6")}>
           {logo}
           <nav aria-label="Main" className="hidden items-center gap-0.5 lg:flex">

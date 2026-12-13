@@ -10,12 +10,14 @@ export type Snippet = { tool: string; who: string; ask: string; did: keyof typeo
 
 // The generic team's photos, by role (public/people). A chat always shows a real face, never an initial (Keller, Dec 10).
 const PHOTO: Record<string, string> = { "Product manager": "priya", Marketer: "dana", Engineer: "sam", Designer: "maya" }
+/** The photo of the person in a role, from public/people. */
+export const photoOf = (who: string) => `/people/${PHOTO[who] ?? "you"}.webp`
 
 /** The top of a chat in an AI tool: the person and their role lead, and the tool is only its small mark on the right (Keller, Dec 7: where the chat is doesn't need the weight). */
 export function ChatHead({ tool, who }: { tool: string; who: string }) {
   return (
     <div className="flex h-10 items-center gap-2 border-b px-4 type-body">
-      <Image src={`/people/${PHOTO[who] ?? "you"}.webp`} alt="" width={48} height={48} unoptimized className="size-6 shrink-0 rounded-full object-cover" />
+      <Image src={photoOf(who)} alt="" width={48} height={48} unoptimized className="size-6 shrink-0 rounded-full object-cover" />
       <span className="font-medium">{who}</span>
       <span className="sr-only">, in {tool}</span>
       <ToolMark name={tool} className="ml-auto size-4" />

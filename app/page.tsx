@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
-      <StoryNav />
+      <StoryNav clear />
       <StoryBody />
     </>
   )

@@ -1,11 +1,13 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { ArrowUp } from "lucide-react"
+import Image from "next/image"
+import { ArrowUp, ChevronDown, Plus } from "lucide-react"
 import { cn } from "cn"
 import { DecisionSlip } from "@/components/ds/decision-slip"
 import { AppMark } from "@/components/story/app"
-import { ChatHead } from "@/components/story/tool-snippet"
+import { photoOf } from "@/components/story/tool-snippet"
+import { ToolMark } from "@/components/tool-mark"
 
 // The hero's flow, on a loop: a decision is said in one AI tool, Whyspace logs it, it lands in the app, and
 // another teammate's agent in another tool reads it. The app picture is passed in (a real screenshot, see
@@ -33,6 +35,8 @@ const SHOW: Record<Exclude<Step, "flying" | "landed">, string> = {
   answered: "group-data-answered/flow:translate-y-0 group-data-answered/flow:opacity-100",
 }
 const HIDDEN = "translate-y-2 opacity-0 transition-all duration-500 ease-settle"
+// A chat window rising into place once it can be seen.
+const COMES_UP = "translate-y-8 opacity-0 transition-[opacity,translate] duration-700 ease-settle group-data-up/flow:translate-y-0 group-data-up/flow:opacity-100 motion-reduce:translate-y-0 motion-reduce:opacity-100"
 
 /** Whyspace's mark inside another tool: what it just did there. */
 function Did({ children, on }: { children: React.ReactNode; on: keyof typeof SHOW }) {
@@ -44,8 +48,22 @@ function Did({ children, on }: { children: React.ReactNode; on: keyof typeof SHO
   )
 }
 
+type Look = "claude" | "chatgpt"
+
+/** The person whose chat it is, at the top right, where these tools show who's signed in. */
+function Person({ who }: { who: string }) {
+  return (
+    <span className="ml-auto flex items-center gap-2 type-label text-muted-foreground">
+      {who}
+      <Image src={photoOf(who)} alt="" width={48} height={48} unoptimized className="size-6 shrink-0 rounded-full object-cover" />
+    </span>
+  )
+}
+
+/** A chat in an AI tool, drawn the way that tool looks (Keller, Dec 13): Claude's warm paper, its serif replies and
+ *  its rust send button; ChatGPT's white page, gray bubble and round black send button. */
 function ToolChat({
-  tool,
+  look,
   who,
   ask,
   did,
@@ -53,7 +71,7 @@ function ToolChat({
   on,
   className,
 }: {
-  tool: string
+  look: Look
   who: string
   ask: string
   did: string
@@ -61,20 +79,58 @@ function ToolChat({
   on: [keyof typeof SHOW, keyof typeof SHOW, keyof typeof SHOW]
   className?: string
 }) {
+  const claude = look === "claude"
   return (
-    <div className={cn("w-80 overflow-hidden rounded-2xl border bg-paper text-left", className)}>
-      <ChatHead tool={tool} who={who} />
-      <div className="flex min-h-44 flex-col gap-3 p-4 type-body">
-        <div className={cn("max-w-5/6 self-end rounded-2xl bg-muted px-3.5 py-2", HIDDEN, SHOW[on[0]])}>{ask}</div>
+    <div
+      data-chat=""
+      className={cn(
+        "w-80 overflow-hidden rounded-2xl border text-left",
+        claude ? "border-claude-line bg-claude-paper" : "bg-paper",
+        className,
+      )}
+    >
+      <div className="flex h-11 items-center gap-1.5 px-4 type-body">
+        {claude ? (
+          <>
+            <ToolMark name="Claude" className="size-4" />
+            <span className="font-serif font-medium">Claude</span>
+          </>
+        ) : (
+          <>
+            <span className="font-medium">ChatGPT</span>
+            <ChevronDown strokeWidth={1.5} className="size-3.5 text-muted-foreground" />
+          </>
+        )}
+        <span className="sr-only">, </span>
+        <Person who={who} />
+      </div>
+      <div className="flex min-h-40 flex-col gap-3 px-4 pt-1 pb-4 type-body">
+        <div className={cn("max-w-5/6 self-end rounded-2xl px-3.5 py-2", claude ? "bg-claude-bubble" : "rounded-3xl bg-chatgpt-bubble", HIDDEN, SHOW[on[0]])}>
+          {ask}
+        </div>
         <Did on={on[1]}>{did}</Did>
-        <p className={cn(HIDDEN, SHOW[on[2]])}>{answer}</p>
+        <p className={cn(claude && "font-serif", HIDDEN, SHOW[on[2]])}>{answer}</p>
+        {claude && <ToolMark name="Claude" className={cn("size-4", HIDDEN, SHOW[on[2]])} />}
       </div>
-      <div className="mx-4 mb-4 flex items-center justify-between rounded-xl border px-3 py-2 type-body text-muted-foreground">
-        Reply
-        <span className="grid size-6 place-items-center rounded-full bg-foreground text-paper">
-          <ArrowUp strokeWidth={1.5} className="size-3.5" />
-        </span>
-      </div>
+      {claude ? (
+        <div className="mx-3 mb-3 flex flex-col gap-2 rounded-xl border border-claude-line bg-paper px-3 pt-2.5 pb-2 type-body">
+          <span className="text-muted-foreground">Reply to Claude…</span>
+          <span className="flex items-center justify-between">
+            <Plus strokeWidth={1.5} className="size-4 text-muted-foreground" />
+            <span className="grid size-6 place-items-center rounded-md bg-claude-send text-paper">
+              <ArrowUp strokeWidth={1.5} className="size-3.5" />
+            </span>
+          </span>
+        </div>
+      ) : (
+        <div className="mx-3 mb-3 flex items-center gap-2 rounded-full border px-3 py-1.5 type-body text-muted-foreground">
+          <Plus strokeWidth={1.5} className="size-4" />
+          Ask anything
+          <span className="ml-auto grid size-7 place-items-center rounded-full bg-foreground text-paper">
+            <ArrowUp strokeWidth={1.5} className="size-4" />
+          </span>
+        </div>
+      )}
     </div>
   )
 }
@@ -83,7 +139,7 @@ function ToolChat({
 function Said({ className }: { className?: string }) {
   return (
     <ToolChat
-      tool="Claude"
+      look="claude"
       who="Product manager"
       ask="Okay, let's lock March 3 for the beta."
       did="Logged to Whyspace"
@@ -96,7 +152,7 @@ function Said({ className }: { className?: string }) {
 function Read({ className }: { className?: string }) {
   return (
     <ToolChat
-      tool="Gemini"
+      look="chatgpt"
       who="Marketer"
       ask="Draft the launch email."
       did="Read from Whyspace"
@@ -108,7 +164,7 @@ function Read({ className }: { className?: string }) {
 }
 
 /** The same flow for a phone, top to bottom and finished: said in one tool, in Whyspace, read in another. */
-export function HeroFlowSteps({ children, className }: { children: React.ReactNode; className?: string }) {
+export function HeroFlowSteps({ children, onPaint, className }: { children: React.ReactNode; onPaint?: boolean; className?: string }) {
   return (
     <div
       className={cn("group/flow mx-auto flex max-w-sm flex-col items-center gap-3", className)}
@@ -119,11 +175,11 @@ export function HeroFlowSteps({ children, className }: { children: React.ReactNo
       data-read=""
       data-answered=""
     >
-      <Said className="w-full" />
+      <Said className={cn("w-full", onPaint && "shadow-on-paint")} />
       <span aria-hidden className="h-5 w-px bg-foreground/25" />
-      {children}
+      <div className={cn("w-full", onPaint && "drop-shadow-on-paint")}>{children}</div>
       <span aria-hidden className="h-5 w-px bg-foreground/25" />
-      <Read className="w-full" />
+      <Read className={cn("w-full", onPaint && "shadow-on-paint")} />
     </div>
   )
 }
@@ -132,9 +188,12 @@ export function HeroFlow({
   children,
   land,
   still,
+  onPaint,
   className,
 }: {
   children: React.ReactNode
+  /** On the painting (the homepage hero): the window and the chats take a soft shadow to stand out from it. */
+  onPaint?: boolean
   /** Where the decision lands in the app picture, in stage units. */
   land: { x: number; y: number }
   /** Hold the last frame (for a picture of it, and for people who asked for less motion). */
@@ -143,6 +202,8 @@ export function HeroFlow({
 }) {
   // How many marks are on. Before the page wakes up it shows the finished flow.
   const [n, setN] = useState<number>(STEPS.length)
+  // Whether the two chats are up. They wait out of sight until they can be seen.
+  const [up, setUp] = useState(false)
   const root = useRef<HTMLDivElement>(null)
   useEffect(() => {
     if (still || matchMedia("(prefers-reduced-motion: reduce)").matches) return
@@ -159,12 +220,18 @@ export function HeroFlow({
     // below the fold, so it waits at its first frame until a little scroll brings them up. Brought up by a
     // scroll, it starts the moment it's fully shown, even while the scroll is still gliding (Keller, Dec 10),
     // instead of after the pause the first load keeps for the picture to fade in.
-    const seen = () => (root.current?.getBoundingClientRect().bottom ?? 0) <= innerHeight
+    // The two chats come up as soon as they can be seen, most of the way into the window (Keller, Dec 13), and the
+    // flow plays once they're up.
+    const seen = () => {
+      const chat = root.current?.querySelector("[data-chat]")?.getBoundingClientRect()
+      return !!chat && chat.top + chat.height * 0.6 <= innerHeight
+    }
     const look = (scrolled: boolean) => {
       if (!seen()) return false
       removeEventListener("scroll", onScroll)
       removeEventListener("resize", onScroll)
-      run(scrolled ? GAP + AT[0] - 150 : 0)
+      setUp(true)
+      run(scrolled ? GAP + AT[0] - 900 : 0)
       return true
     }
     const onScroll = () => look(true)
@@ -174,7 +241,13 @@ export function HeroFlow({
       addEventListener("scroll", onScroll, { passive: true })
       addEventListener("resize", onScroll)
     }
-    if (hold) timers.push(setTimeout(() => setN(+hold[1])))
+    if (hold)
+      timers.push(
+        setTimeout(() => {
+          setUp(true)
+          setN(+hold[1])
+        }),
+      )
     else wait()
     return () => {
       timers.forEach(clearTimeout)
@@ -198,18 +271,21 @@ export function HeroFlow({
       data-asked={on("asked")}
       data-read={on("read")}
       data-answered={on("answered")}
+      data-up={up || still ? "" : undefined}
     >
-      <div className="absolute" style={FLOW_WINDOW}>
+      <div className={cn("absolute", onPaint && "drop-shadow-on-paint")} style={FLOW_WINDOW}>
         {children}
+        {onPaint && <div aria-hidden className="pointer-events-none absolute inset-0 rounded-window shine-on-paint" />}
       </div>
-      <Said className="absolute bottom-5 left-0" />
-      <Read className="absolute right-0 bottom-5" />
-      {/* The decision on its way from the chat into Whyspace. */}
+      <Said className={cn("absolute bottom-5 left-0", COMES_UP, onPaint && "shadow-on-paint")} />
+      <Read className={cn("absolute right-0 bottom-5 delay-150", COMES_UP, onPaint && "shadow-on-paint")} />
+      {/* The decision on its way from the chat into Whyspace. It comes up just clear of the chat's top, so it never
+          covers Claude's header (Keller, Dec 13), then flies into the app. */}
       <div
         aria-hidden
         className="pointer-events-none absolute top-0 left-0 z-10 origin-top-left ease-settle"
         style={{
-          transform: landed ? `translate(${land.x}px, ${land.y}px) scale(0.7)` : `translate(28px, ${FLOW_H - 425}px) scale(${flying ? 0.85 : 0.6})`,
+          transform: landed ? `translate(${land.x}px, ${land.y}px) scale(0.7)` : `translate(28px, ${FLOW_H - 462}px) scale(${flying ? 0.85 : 0.6})`,
           opacity: flying ? 1 : 0,
           transitionProperty: "transform, opacity",
           transitionDuration: landed ? "900ms, 300ms" : flying ? "500ms, 300ms" : "0ms, 0ms",
