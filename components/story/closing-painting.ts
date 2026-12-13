@@ -11,12 +11,12 @@ import { balloon, brushes, cloud, fence, finish, f, haystack, hill, house, mixHe
 export function pondVista(w: number, h: number, seed: number, hz: number, foot: number) {
   const u = Math.min(w * 0.6, foot) * 0.05
   const t = hz / h
-  const sky0 = mixHex(PIGMENT.skyWash, PIGMENT.paper, 0.1),
+  const sky0 = PIGMENT.paper,
     sky1 = mixHex(PIGMENT.skyWash, PIGMENT.paper, 0.5),
     sky2 = mixHex(PIGMENT.apricotWash, PIGMENT.paper, 0.1),
     sky3 = mixHex(PIGMENT.apricot, PIGMENT.apricotWash, 0.6)
   const extra =
-    `<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky0}"/><stop offset="${f(t * 0.45)}" stop-color="${sky1}"/><stop offset="${(t * 0.82).toFixed(3)}" stop-color="${sky2}"/><stop offset="${t.toFixed(3)}" stop-color="${sky3}"/></linearGradient>` +
+    `<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky0}"/><stop offset="${f(t * 0.12)}" stop-color="${mixHex(PIGMENT.skyWash, PIGMENT.paper, 0.75)}"/><stop offset="${f(t * 0.45)}" stop-color="${sky1}"/><stop offset="${(t * 0.82).toFixed(3)}" stop-color="${sky2}"/><stop offset="${t.toFixed(3)}" stop-color="${sky3}"/></linearGradient>` +
     `<filter id="cloud" x="-30%" y="-60%" width="160%" height="220%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="3" seed="${seed + 13}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="${f(u * 0.5)}" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="${f(u * 0.08)}"/></filter>`
   let out = brushes(w, h, seed, u, extra)
   out += `<rect width="${w}" height="${h}" fill="url(#sky)"/>`
@@ -27,8 +27,30 @@ export function pondVista(w: number, h: number, seed: number, hz: number, foot: 
   out += `<circle cx="${f(sx)}" cy="${f(sy)}" r="${f(sr * 3.4)}" fill="${mixHex(PIGMENT.apricot, PIGMENT.apricotWash, 0.4)}" opacity="0.55" filter="url(#soft)"/>`
   out += `<circle cx="${f(sx)}" cy="${f(sy)}" r="${f(sr)}" fill="${mixHex(PIGMENT.apricot, PIGMENT.paper, 0.15)}" filter="url(#wet)"/>`
   const r = rng(seed * 17 + 3)
-  ;[[0.1, 0.22, 1.0], [0.9, 0.3, 0.7], [0.27, 0.62, 0.5], [0.66, 0.1, 0.45]].forEach(([x, y, s]) => (out += cloud(w * x, hz * y, u * 1.4 * s, r)))
-  ;[[0.78, 0.62, 0.12], [0.16, 0.45, 0.1], [0.55, 0.08, 0.12], [0.42, 0.8, 0.14]].forEach(([x, y, l]) => (out += wisp(w * x, hz * y, w * l, r)))
+  ;[[0.1, 0.22, 1.0], [0.9, 0.3, 0.7], [0.27, 0.62, 0.5], [0.66, 0.1, 0.45]].forEach(([x, y, s]) => {
+    // the ones that would sit under the cloud bank are still drawn, so the land keeps its random draws, but left out
+    const c = cloud(w * x, hz * (y + 0.12), u * 1.4 * s, r)
+    if (y > 0.15) out += c
+  })
+  ;[[0.78, 0.62, 0.12], [0.16, 0.45, 0.1], [0.55, 0.08, 0.12], [0.42, 0.8, 0.14]].forEach(([x, y, l]) => {
+    const c = wisp(w * x, hz * y, w * l, r)
+    if (y > 0.15) out += c
+  })
+  // The top (Keller, Dec 13): the page's paper hangs over the sky as a bank of cloud, billowing at its lower edge,
+  // high above the title, with a few small clouds broken off and drifting below it.
+  const rb = rng(seed + 91)
+  const by = hz * 0.06
+  let billows = `<rect x="-40" y="-40" width="${w + 80}" height="${f(by + 40)}"/>`
+  let shade = ""
+  for (let x = -u * 2; x < w + u * 2; ) {
+    const rr = u * (1.1 + rb() * 1.5)
+    const cy = by + (rb() - 0.35) * u * 1.2
+    billows += `<circle cx="${f(x)}" cy="${f(cy)}" r="${f(rr)}"/>`
+    shade += `<ellipse cx="${f(x)}" cy="${f(cy + rr * 0.72)}" rx="${f(rr * 1.05)}" ry="${f(rr * 0.28)}"/>`
+    x += rr * (1.1 + rb() * 0.5)
+  }
+  out += `<g filter="url(#cloud)"><g fill="${PIGMENT.lavenderWash}" opacity="0.35" filter="url(#soft)">${shade}</g><g fill="${PIGMENT.paper}">${billows}</g></g>`
+  ;[[0.18, 0.17, 0.3], [0.64, 0.15, 0.26], [0.86, 0.22, 0.22]].forEach(([x, y, s]) => (out += cloud(w * x, hz * y, u * 1.4 * s, rb)))
   out += balloon(w * 0.9, hz * 0.45, u * 0.42)
   out += birds([[0.2, 0.36], [0.22, 0.33], [0.235, 0.38], [0.72, 0.5], [0.735, 0.53]].map(([x, y]) => [w * x, hz * y] as Pt), Math.max(u * 0.13, 4), mixHex(PIGMENT.forest, PIGMENT.sky, 0.3))
 

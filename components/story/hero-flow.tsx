@@ -275,6 +275,7 @@ export function HeroFlow({
     >
       <div className={cn("absolute", onPaint && "drop-shadow-on-paint")} style={FLOW_WINDOW}>
         {children}
+        {onPaint && <div aria-hidden className="pointer-events-none absolute inset-0 rounded-window shine-on-paint" />}
       </div>
       <Said className={cn("absolute bottom-5 left-0", COMES_UP, onPaint && "shadow-on-paint")} />
       <Read className={cn("absolute right-0 bottom-5 delay-150", COMES_UP, onPaint && "shadow-on-paint")} />

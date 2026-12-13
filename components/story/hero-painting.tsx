@@ -11,7 +11,7 @@ import { balloonMarkup, sailsMarkup, vistaLow, vistaMarks } from "@/components/s
 const SEED = 4
 // The horizon, in px from the top (Keller's sketch: about three quarters down a 900 px tall first screen), and on
 // a phone a little higher so the land shows behind the first steps.
-const HORIZON = 680
+const HORIZON = 770
 const HORIZON_PHONE = 520
 // How far in from each edge the land shows beside the app, as a fraction of the width.
 const SIDE = 0.15

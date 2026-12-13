@@ -29,12 +29,12 @@ export function ClosingPond({ title, children }: { title: string; children: Reac
       {/* This footer stands in for the layout's plain one, which steps aside while it's on the page. */}
       <style>{"body > footer[data-site-footer] { display: none }"}</style>
       {at !== null && (
-        // The top fades in from the page above, so the sky has no edge.
-        <div aria-hidden className="absolute inset-0 -z-10 mask-t-from-92%">
+        // The painting's top is the page's own paper (the cloud bank); its grain comes in softly over the first few px.
+        <div aria-hidden className="absolute inset-0 -z-10" style={{ maskImage: `linear-gradient(to bottom, transparent 0, black ${Math.round(at * 0.04)}px)` }}>
           <PaintedFill key={at} color={`closing-pond-${at}`} seed={SEED} paint={(w, h) => pondVista(w, h, SEED, Math.round(at * HORIZON), at)} />
         </div>
       )}
-      <section className="px-6 pt-36 pb-104 text-center sm:pt-44">
+      <section className="px-6 pt-44 pb-104 text-center sm:pt-64">
         <h2 className="mx-auto max-w-3xl type-display-xl text-balance">{title}</h2>
         {children}
       </section>

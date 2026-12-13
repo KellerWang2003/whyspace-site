@@ -41,7 +41,7 @@ export function StoryHero({ still }: { still?: boolean }) {
         </div>
         {/* The whole width between the page's margins (Keller, Dec 13): the two chats reach out to the margins and
             the app grows with them, with room under it for the near hill to run out into the page. */}
-        <div className={cn(PAGE, "mt-12 pb-48 sm:mt-14 sm:pb-60", AFTER_FIELD)}>
+        <div className={cn(PAGE, "mt-16 pb-48 sm:mt-20 sm:pb-60", AFTER_FIELD)}>
           <div className="relative max-md:hidden">
             {/* A soft shadow on the ground under the app, as if it stood in the field. */}
             <div aria-hidden className="absolute inset-x-1/6 top-5/6 h-1/6 rounded-full bg-paint-shadow/40 blur-2xl" />

@@ -189,8 +189,16 @@ export function vistaLow(w: number, h: number, seed: number, hz: number, side = 
   out += `<circle cx="${f(sx)}" cy="${f(sy)}" r="${f(sr)}" fill="${mixHex(PIGMENT.apricot, PIGMENT.paper, 0.2)}" filter="url(#wet)"/>`
   const r = rng(seed * 31 + 7)
   // Clouds and wisps in the big sky, off the words.
-  ;[[0.09, 0.17, 1.0], [0.93, 0.66, 0.8], [0.25, 0.6, 0.55], [0.74, 0.12, 0.5]].forEach(([x, y, s]) => (out += cloud(w * x, hz * y, u * 1.4 * s, r)))
-  ;[[0.85, 0.37, 0.1], [0.92, 0.3, 0.06], [0.14, 0.42, 0.1], [0.6, 0.05, 0.12], [0.4, 0.78, 0.14], [0.78, 0.82, 0.1]].forEach(([x, y, l]) => (out += wisp(w * x, hz * y, w * l, r)))
+  // A quiet sky (Keller, Dec 13): two clouds out by the edges and two thin wisps, so the words stay clear. The rest
+  // are still drawn and left out (`keep` 0), so the random draws after them, and the land, come out as before.
+  ;[[0.09, 0.17, 1.0, 1], [0.93, 0.66, 0.8, 1], [0.25, 0.6, 0.55, 0], [0.74, 0.12, 0.5, 0]].forEach(([x, y, s, keep]) => {
+    const c = cloud(w * x, hz * y, u * 1.4 * s, r)
+    if (keep) out += c
+  })
+  ;[[0.85, 0.37, 0.1, 0], [0.92, 0.3, 0.06, 1], [0.14, 0.42, 0.1, 1], [0.6, 0.05, 0.12, 0], [0.4, 0.78, 0.14, 0], [0.78, 0.82, 0.1, 0]].forEach(([x, y, l, keep]) => {
+    const c = wisp(w * x, hz * y, w * l, r)
+    if (keep) out += c
+  })
   if (!live) out += balloon(w * 0.075, hz * 0.6, u * 0.45)
   out += birds([[0.16, 0.3], [0.18, 0.33], [0.195, 0.28], [0.9, 0.72], [0.915, 0.75]].map(([x, y]) => [w * x, hz * y] as Pt), Math.max(u * 0.13, 4), mixHex(PIGMENT.forest, PIGMENT.sky, 0.3))
 
