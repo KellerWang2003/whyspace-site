@@ -494,7 +494,7 @@ export function Wash({
   const paint = (w: number, h: number) => washMarkup(w, h, corner, seed, pigment, wash, strength)
   return (
     <div aria-hidden className={cn("pointer-events-none absolute -z-10 h-100 w-150", CORNER[corner], className)}>
-      {bloom ? <WashBloom corner={corner} seed={seed} wet={mixHex(pigment, wash, strength * 2.5)} paint={paint} /> : <PaintedFill color={`${color}-${corner}-${strength}`} seed={seed} paint={paint} />}
+      {bloom ? <WashBloom corner={corner} seed={seed} wet={mixHex(pigment, wash, strength * 2.5)} paint={paint} /> : <PaintedFill color={`${color}-${corner}-${strength}`} seed={seed} paint={paint} maxDpr={1} />}
     </div>
   )
 }
@@ -507,7 +507,7 @@ export function CardWash({ color = "leaf", seed = 3, className }: { color?: Wash
     <>
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10" style={{ backgroundColor: cardTint(color) }} />
       <div aria-hidden className={cn("pointer-events-none absolute inset-x-0 top-0 -z-10 h-3/5 mask-b-from-20%", className)}>
-        <PaintedFill color={mixHex(pigment, wash, 0.06)} seed={seed} radius={20} wobble={4} bleed={30} />
+        <PaintedFill color={mixHex(pigment, wash, 0.06)} seed={seed} radius={20} wobble={4} bleed={30} maxDpr={1} />
       </div>
     </>
   )

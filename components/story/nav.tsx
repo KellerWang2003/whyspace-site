@@ -160,7 +160,8 @@ function MenuPanel() {
 }
 
 /** Opens downward from nothing, and keeps showing the last menu while it closes. Every menu draws at the same
-    height, so moving between them only swaps the pictures. */
+    height, so moving between them only swaps the pictures. Panels mount on first open so closed nav tiles don't
+    paint washes, decode screenshots or prefetch links during initial page load. */
 function Drawer({ id, open, shown, className }: { id: string; open: boolean; shown: string | null; className?: string }) {
   return (
     <div
@@ -169,23 +170,25 @@ function Drawer({ id, open, shown, className }: { id: string; open: boolean; sho
       className={cn("grid transition-[grid-template-rows] duration-500 ease-settle motion-reduce:transition-none", open ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}
     >
       <div className="min-h-0 overflow-hidden">
-        <div className={cn("grid", className)}>
-          {GROUPS.map((g) => (
-            <div
-              key={g.label}
-              inert={shown !== g.label}
-              className={cn(
-                "col-start-1 row-start-1 transition-[opacity,translate] duration-300 ease-settle max-lg:hidden motion-reduce:transition-none",
-                shown === g.label ? "opacity-100" : "pointer-events-none translate-y-1 opacity-0",
-              )}
-            >
-              <Panel group={g} />
+        {shown !== null && (
+          <div className={cn("grid", className)}>
+            {GROUPS.map((g) => (
+              <div
+                key={g.label}
+                inert={shown !== g.label}
+                className={cn(
+                  "col-start-1 row-start-1 transition-[opacity,translate] duration-300 ease-settle max-lg:hidden motion-reduce:transition-none",
+                  shown === g.label ? "opacity-100" : "pointer-events-none translate-y-1 opacity-0",
+                )}
+              >
+                <Panel group={g} />
+              </div>
+            ))}
+            <div inert={shown !== MENU} className={cn("col-start-1 row-start-1 lg:hidden", shown !== MENU && "hidden")}>
+              <MenuPanel />
             </div>
-          ))}
-          <div inert={shown !== MENU} className={cn("col-start-1 row-start-1 lg:hidden", shown !== MENU && "hidden")}>
-            <MenuPanel />
           </div>
-        </div>
+        )}
       </div>
     </div>
   )
@@ -240,12 +243,12 @@ export function StoryNav({ clear }: { clear?: boolean }) {
   const [away, setAway] = useState(false)
   useEffect(() => {
     let last = scrollY
+    const hero = document.querySelector("[data-hero]")
     const look = () => {
       const y = scrollY
       const dy = y - last
       if (Math.abs(dy) < 6) return
       last = y
-      const hero = document.querySelector("[data-hero]")
       const past = hero ? hero.getBoundingClientRect().bottom <= 0 : y > innerHeight
       setAway(dy > 0 && past)
     }

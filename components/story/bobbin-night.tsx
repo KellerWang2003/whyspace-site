@@ -8,20 +8,27 @@ import Image from "next/image"
 import { useEffect, useRef } from "react"
 import { Moon, Sun } from "lucide-react"
 import { cn } from "cn"
-import { PaintedFill } from "@/components/brand/painted-fill"
 import { BobbinFace, MINE } from "@/components/story/bobbin-face"
 import { Fit } from "@/components/story/fit"
-import { lake } from "@/components/story/scenes"
 
 type Who = "dana" | "you"
 
-// A lake with a cabin, in the morning and under the moon (Keller, Dec 9): its own painting, so the valley stays the hero's.
-function Day({ seed = 4, className }: { seed?: number; className?: string }) {
-  return <PaintedFill color="field-lake-day" seed={seed} paint={(w, h) => lake(w, h, seed, false)} className={className} />
+// A lake with a cabin, in the morning and under the moon (Keller, Dec 9): baked from scenes.ts into
+// public/paintings/lake-*.webp (scripts/bake-paintings.mjs) so both scenes show without live SVG filter work.
+function Lake({ name, className }: { name: "lake-day" | "lake-night" | "lake-day-phone" | "lake-night-phone"; className?: string }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={`/paintings/${name}.webp`}
+      alt=""
+      loading="lazy"
+      decoding="async"
+      draggable={false}
+      className={cn("pointer-events-none absolute inset-0 size-full object-cover", className)}
+    />
+  )
 }
-function Night({ seed = 6, className }: { seed?: number; className?: string }) {
-  return <PaintedFill color="field-lake-night" seed={seed} paint={(w, h) => lake(w, h, seed, true)} className={className} />
-}
+const Grain = () => <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-size-[256px] bg-[url(/paintings/grain.webp)] opacity-50 mix-blend-multiply" />
 
 function Photo({ who, className }: { who: Who; className?: string }) {
   return <Image src={`/people/${who}.webp`} alt="" width={96} height={96} unoptimized className={cn("size-8 shrink-0 rounded-full object-cover", className)} />
@@ -54,7 +61,7 @@ function Place({ who, name, city, time, online, className }: { who: Who; name: s
 const Dots = () => (
   <span className="flex gap-1 py-1">
     {[0, 1, 2].map((i) => (
-      <span key={i} className="size-1.5 animate-pulse rounded-full bg-muted-foreground/60" style={{ animationDelay: `${i * 150}ms` }} />
+      <span key={i} className="size-1.5 rounded-full bg-muted-foreground/60 group-data-typing/night:animate-pulse" style={{ animationDelay: `${i * 150}ms` }} />
     ))}
   </span>
 )
@@ -154,6 +161,7 @@ function usePlay() {
       })
     }
     const play = () => {
+      el.dataset.typing = ""
       const parts = all("[data-msg='2'] [data-part]")
       parts.forEach((e) => (e.style.opacity = "0"))
       say(1, "left", 200)
@@ -162,8 +170,10 @@ function usePlay() {
       say(2, "right", 2500, 1000)
       parts.forEach((e, i) => at(4100 + i * 450, () => show(e)))
       say(3, "left", 5300, 800)
+      at(6300, () => delete el.dataset.typing)
     }
     const reset = () => {
+      delete el.dataset.typing
       timers.forEach(clearTimeout)
       timers = []
       all("[data-msg], [data-typing], [data-part], [data-avatar], [data-place]").forEach((e) => {
@@ -199,9 +209,10 @@ const BOX = { w: 1360, h: 660 }
 function Wide() {
   const root = usePlay()
   return (
-    <div ref={root} className="relative isolate overflow-hidden rounded-card max-md:hidden">
-      <Night className="-z-10" />
-      <Day className="-z-10 mask-r-from-40% mask-r-to-60%" />
+    <div ref={root} className="group/night relative isolate overflow-hidden rounded-card max-md:hidden">
+      <Lake name="lake-night" className="-z-10" />
+      <Lake name="lake-day" className="-z-10 mask-r-from-40% mask-r-to-60%" />
+      <Grain />
       <Fit width={BOX.w} height={BOX.h}>
         <Place who="dana" name="Dana" city="Berlin" time="09:42" online className="absolute top-1/2 left-12 -translate-y-1/2" />
         <Chat className="absolute top-1/2 left-1/2 w-120 -translate-x-1/2 -translate-y-1/2" />
@@ -214,9 +225,10 @@ function Wide() {
 function Narrow() {
   const root = usePlay()
   return (
-    <div ref={root} className="relative isolate flex flex-col gap-4 overflow-hidden rounded-card p-4 md:hidden">
-      <Night className="-z-10" />
-      <Day className="-z-10 mask-b-from-35% mask-b-to-60%" />
+    <div ref={root} className="group/night relative isolate flex flex-col gap-4 overflow-hidden rounded-card p-4 md:hidden">
+      <Lake name="lake-night-phone" className="-z-10" />
+      <Lake name="lake-day-phone" className="-z-10 mask-b-from-35% mask-b-to-60%" />
+      <Grain />
       <Place who="dana" name="Dana" city="Berlin" time="09:42" online />
       <Chat className="gap-5 p-4" />
       <Place who="you" name="You" city="San Francisco" time="00:42" className="self-end" />

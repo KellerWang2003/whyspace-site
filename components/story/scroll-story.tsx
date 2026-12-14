@@ -265,7 +265,7 @@ function Record() {
   return (
     <div className="relative size-full rounded-card border bg-paper" role="img" aria-label="Every decision your team made, in one list">
       <div className="absolute inset-x-6 top-6 flex items-center gap-2.5">
-        <WhyspaceIcon className="size-7" />
+        <WhyspaceIcon flat className="size-7" />
         <p className="type-heading">Your team’s decisions</p>
       </div>
       {AGENTS.map((a, i) => (
@@ -307,7 +307,15 @@ export function ScrollStory({ still }: { still?: number }) {
       st = stage.current
     if (!sec || !st) return
     const reduce = matchMedia("(prefers-reduced-motion: reduce)")
-    const cards = [...st.querySelectorAll<HTMLElement>("[data-card]")]
+    const cards = [...st.querySelectorAll<HTMLElement>("[data-card]")].map((el) => ({
+      el,
+      shell: el.querySelector<HTMLElement>("[data-shell]")!,
+      wash: el.querySelector<HTMLElement>("[data-wash]")!,
+      said: el.querySelector<HTMLElement>("[data-said]")!,
+      decided: el.querySelector<HTMLElement>("[data-decided]")!,
+      z: "",
+      m: -1,
+    }))
     const lines = [...st.querySelectorAll<HTMLElement>("[data-line]")]
     const agents = [...st.querySelectorAll<HTMLElement>("[data-agent]")]
     const rows = [...st.querySelectorAll<HTMLElement>("[data-row]")]
@@ -326,18 +334,23 @@ export function ScrollStory({ still }: { still?: number }) {
     }
     let P = lay()
     let frame = 0
+    let lastP = NaN
+    let inView = false
+    let flowsRunning = false
     // The lines into the chats flow from the list, and a dot runs along each, so the chats are seen drawing from it.
-    // They run on their own (not with the scroll), and not at all with Reduce motion on.
+    // They stay paused until the section is in view and the agents have appeared, so SVG dash repaints never run offscreen.
     const flows = reduce.matches
       ? []
       : [
-          ...[...st.querySelectorAll<SVGPathElement>("[data-flow]")].map((el) =>
-            el.animate([{ strokeDashoffset: 0 }, { strokeDashoffset: -18 }], { duration: 700, iterations: Infinity }),
-          ),
+          ...[...st.querySelectorAll<SVGPathElement>("[data-flow]")].map((el) => {
+            const a = el.animate([{ strokeDashoffset: 0 }, { strokeDashoffset: -18 }], { duration: 700, iterations: Infinity })
+            a.pause()
+            return a
+          }),
           ...[...st.querySelectorAll<HTMLElement>("[data-bead]")].map((el, i) => {
             const [x0, x1, y] = flowEnds(i)
             const at = (u: number, s: number) => `translate(${x0 + (x1 - x0) * u}px, ${y}px) scale(${s})`
-            return el.animate(
+            const a = el.animate(
               [
                 { transform: at(0, 0.3) },
                 { transform: at(0.2, 1), offset: 0.2 },
@@ -345,46 +358,69 @@ export function ScrollStory({ still }: { still?: number }) {
               ],
               { duration: 1400, delay: i * 500, iterations: Infinity, easing: "ease-in" },
             )
+            a.pause()
+            return a
           }),
         ]
+    const syncFlows = (p: number) => {
+      const want = inView && p > 0.78
+      if (want === flowsRunning) return
+      flowsRunning = want
+      flows.forEach((a) => (want ? a.play() : a.pause()))
+    }
+    const seen = new IntersectionObserver(([e]) => {
+      inView = e.isIntersecting
+      syncFlows(Number.isNaN(lastP) ? 0 : lastP)
+    })
+    seen.observe(sec)
 
     const draw = () => {
       frame = 0
-      const screens = -sec.getBoundingClientRect().top / Math.max(st.offsetHeight, 1)
+      const rect = sec.getBoundingClientRect()
+      const sh = Math.max(st.offsetHeight, 1)
+      // Skip work while scrolled well above or below the section once its boundary state is painted.
+      if (!Number.isNaN(lastP) && (rect.top > sh * 1.2 || rect.bottom < -sh * 0.2)) {
+        syncFlows(lastP)
+        return
+      }
+      const screens = -rect.top / sh
       const p = reduce.matches ? 1 : still !== undefined ? Math.min(still, 1) : progress(screens)
-      cards.forEach((el, i) => {
+      syncFlows(p)
+      if (p === lastP) return
+      lastP = p
+      cards.forEach((card, i) => {
+        const { el, shell, wash, said, decided } = card
         const k = P.cards[i]
         const d = i * 0.012
         const a = out(clamp((p + 0.14 - d) / 0.3))
         const b = ease(clamp((p - 0.25 - d) / 0.2))
         const c = ease(clamp((p - 0.56 - d * 0.5) / 0.18))
-        // Into the table it first flies over its row, then turns into it (below).
+        // Into the table it first flies over its row, then stretches into it using scaleX/scaleY (GPU-only,
+        // avoiding per-frame layout reflows and ResizeObserver repaints on the inner CardWash).
         const pose = mix(mix(mix(k.start, k.scatter, a), k.grid, b), k.win, ease(clamp(c / 0.55)))
-        // While scattered they keep drifting up and over, so the scroll always moves something.
         const drift = (1 - b) * (p - 0.1)
-        el.style.transform = `translate(${pose.x - drift * 320}px, ${pose.y - drift * 160}px) rotate(${pose.r + drift * 14}deg) scale(${pose.s})`
-        el.style.zIndex = String(c > 0 ? 3 : 2)
-        // Into the table the card morphs into its row (Keller, Dec 9): its words go first, then it stretches to
-        // the row's width and height, its corners square off and its color and edge fade to the row's paper.
-        // Then the row's cover lifts with the card, and the row's own words are there.
         const m = ease(clamp((c - 0.45) / 0.4))
-        const cw = CARD_W + (LIST.w - CARD_W) * m
-        const ch = CARD_H + (ROWS[i][1] - 2 - CARD_H) * m
-        el.style.width = `${cw}px`
-        el.style.height = `${ch}px`
-        el.style.marginLeft = `${-cw / 2}px`
-        el.style.marginTop = `${-ch / 2}px`
-        const shell = el.querySelector<HTMLElement>("[data-shell]")!
-        shell.style.borderRadius = `calc(var(--radius-card) * ${1 - m})`
-        shell.style.borderColor = `color-mix(in srgb, var(--color-border) ${(1 - m) * 100}%, transparent)`
-        el.querySelector<HTMLElement>("[data-wash]")!.style.opacity = String(1 - m)
+        const sx = pose.s * (1 + ((LIST.w - CARD_W) / CARD_W) * m)
+        const sy = pose.s * (1 + ((ROWS[i][1] - 2 - CARD_H) / CARD_H) * m)
+        el.style.transform = `translate(${pose.x - drift * 320}px, ${pose.y - drift * 160}px) rotate(${pose.r + drift * 14}deg) scale(${sx}, ${sy})`
+        const z = c > 0 ? "3" : "2"
+        if (card.z !== z) {
+          card.z = z
+          el.style.zIndex = z
+        }
+        if (card.m !== m) {
+          card.m = m
+          shell.style.borderRadius = m === 0 ? "" : `calc(var(--radius-card) * ${1 - m})`
+          shell.style.borderColor = m === 0 ? "" : `color-mix(in srgb, var(--color-border) ${(1 - m) * 100}%, transparent)`
+          wash.style.opacity = String(1 - m)
+        }
         const land = clamp((c - 0.85) / 0.15)
         el.style.opacity = String(1 - land)
         rows[i].style.opacity = String(1 - land)
         const f = clamp((p - 0.37 - d) / 0.07)
         const words = 1 - clamp(c / 0.3)
-        el.querySelector<HTMLElement>("[data-said]")!.style.opacity = String(1 - clamp(f * 2))
-        el.querySelector<HTMLElement>("[data-decided]")!.style.opacity = String(clamp(f * 2 - 1) * words)
+        said.style.opacity = String(1 - clamp(f * 2))
+        decided.style.opacity = String(clamp(f * 2 - 1) * words)
       })
       const w = out(clamp((p - 0.5) / 0.14))
       win.style.opacity = String(w)
@@ -413,6 +449,7 @@ export function ScrollStory({ still }: { still?: number }) {
     }
     const size = () => {
       P = lay()
+      lastP = NaN
       setCalm(reduce.matches)
       ask()
     }
@@ -423,6 +460,7 @@ export function ScrollStory({ still }: { still?: number }) {
     addEventListener("resize", size)
     reduce.addEventListener("change", size)
     return () => {
+      seen.disconnect()
       removeEventListener("scroll", ask)
       removeEventListener("resize", size)
       reduce.removeEventListener("change", size)

@@ -1,4 +1,3 @@
-"use client"
 // The homepage's Bobbin part, in one section (Keller, Dec 7: shorter, and nothing that moves while you read).
 // Everyone's Bobbins, yours in the middle, and what it's for; the picture that shows it (bobbin-night.tsx): your
 // teammate online, you offline, your Bobbin answering; then the three other things it does, each as a small piece

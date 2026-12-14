@@ -177,7 +177,7 @@ export function HeroFlowSteps({ children, onPaint, className }: { children: Reac
     >
       <Said className={cn("w-full", onPaint && "shadow-on-paint")} />
       <span aria-hidden className="h-5 w-px bg-foreground/25" />
-      <div className={cn("w-full", onPaint && "drop-shadow-on-paint")}>{children}</div>
+      <div className={cn("w-full rounded-window", onPaint && "shadow-on-paint")}>{children}</div>
       <span aria-hidden className="h-5 w-px bg-foreground/25" />
       <Read className={cn("w-full", onPaint && "shadow-on-paint")} />
     </div>
@@ -211,18 +211,22 @@ export function HeroFlow({
     // #step=3 holds the flow at one step, to take a picture of it.
     const hold = location.hash.match(/step=(\d)/)
     const timers: ReturnType<typeof setTimeout>[] = []
+    let started = false
+    let visible = true
+    const clearTimers = () => {
+      timers.forEach(clearTimeout)
+      timers.length = 0
+    }
     // `soon` brings the first loop's marks forward so its first one shows almost at once.
     const run = (soon = 0) => {
+      clearTimers()
+      if (!visible) return
       setN(0)
       AT.forEach((ms, i) => timers.push(setTimeout(() => setN(i + 1), GAP + ms - soon)))
       timers.push(setTimeout(() => run(), GAP + REST - soon))
     }
-    // It starts once the bottom of the picture is on screen (Keller, Dec 9): on a short window the chats sit
-    // below the fold, so it waits at its first frame until a little scroll brings them up. Brought up by a
-    // scroll, it starts the moment it's fully shown, even while the scroll is still gliding (Keller, Dec 10),
-    // instead of after the pause the first load keeps for the picture to fade in.
     // The two chats come up as soon as they can be seen, most of the way into the window (Keller, Dec 13), and the
-    // flow plays once they're up.
+    // flow plays once they're up. Pause timers when scrolled out of view and resume on return.
     const seen = () => {
       const chat = root.current?.querySelector("[data-chat]")?.getBoundingClientRect()
       return !!chat && chat.top + chat.height * 0.6 <= innerHeight
@@ -231,6 +235,7 @@ export function HeroFlow({
       if (!seen()) return false
       removeEventListener("scroll", onScroll)
       removeEventListener("resize", onScroll)
+      started = true
       setUp(true)
       run(scrolled ? GAP + AT[0] - 900 : 0)
       return true
@@ -242,6 +247,16 @@ export function HeroFlow({
       addEventListener("scroll", onScroll, { passive: true })
       addEventListener("resize", onScroll)
     }
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting
+      if (!started) return
+      if (visible) {
+        if (timers.length === 0) run()
+      } else {
+        clearTimers()
+      }
+    })
+    if (root.current) io.observe(root.current)
     if (hold)
       timers.push(
         setTimeout(() => {
@@ -251,7 +266,8 @@ export function HeroFlow({
       )
     else wait()
     return () => {
-      timers.forEach(clearTimeout)
+      io.disconnect()
+      clearTimers()
       removeEventListener("scroll", onScroll)
       removeEventListener("resize", onScroll)
     }
@@ -274,7 +290,7 @@ export function HeroFlow({
       data-answered={on("answered")}
       data-up={up || still ? "" : undefined}
     >
-      <div className={cn("absolute", onPaint && "drop-shadow-on-paint")} style={FLOW_WINDOW}>
+      <div className={cn("absolute rounded-window", onPaint && "shadow-on-paint")} style={FLOW_WINDOW}>
         {children}
         {onPaint && <div aria-hidden className="pointer-events-none absolute inset-0 rounded-window shine-on-paint" />}
       </div>

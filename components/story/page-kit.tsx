@@ -77,7 +77,7 @@ export function ScreenShot({ shot, w, h, alt, near, priority }: { shot: string; 
   return (
     <Fit width={w} height={h} near={near}>
       <div className="relative overflow-hidden rounded-card bg-paper" style={{ width: w, height: h }}>
-        <Image src={`/app-shots/${shot}.webp`} alt={alt} width={w} height={h} unoptimized priority={priority} className="absolute inset-0 size-full" />
+        <Image src={`/app-shots/${shot}.webp`} alt={alt} width={w} height={h} unoptimized preload={priority} className="absolute inset-0 size-full" />
         <div aria-hidden className="pointer-events-none absolute inset-0 rounded-card border" />
       </div>
     </Fit>

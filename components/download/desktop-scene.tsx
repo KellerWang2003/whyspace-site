@@ -9,7 +9,6 @@ import { usePlatform } from "@/components/download/desktop-download"
 import { AppMark } from "@/components/story/app"
 import { Fit } from "@/components/story/fit"
 import { ChatHead } from "@/components/story/tool-snippet"
-import { Watercolor } from "@/components/story/watercolor"
 
 // Pictures of the desktop app for the download page. The overlay's card and its pill are real screenshots of the
 // app's own overlay window (public/app-shots/overlay-card.webp and overlay-pill.webp, drawn at 2x and 4x), with the
@@ -114,7 +113,18 @@ export function DesktopScene({ className }: { className?: string }) {
   return (
     <Fit width={SCENE.w} height={SCENE.h} near={{ x: 448, w: 432 }} className={className}>
       <div className="relative isolate size-full overflow-hidden rounded-card">
-        <Watercolor seed={6} className="-z-10 brightness-104 contrast-90 saturate-60" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/paintings/download-valley.webp"
+          alt=""
+          width={SCENE.w}
+          height={SCENE.h}
+          fetchPriority="high"
+          decoding="async"
+          draggable={false}
+          className="pointer-events-none absolute inset-0 -z-10 size-full object-cover brightness-104 contrast-90 saturate-60"
+        />
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-size-[256px] bg-[url(/paintings/grain.webp)] opacity-50 mix-blend-multiply" />
         <SystemBar />
         <div className="absolute" style={{ left: 40, top: top + 36, width: 400, height: CARD.h - 92 }}>
           <ClashChat className="size-full" />

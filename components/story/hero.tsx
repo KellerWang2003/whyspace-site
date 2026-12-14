@@ -12,9 +12,9 @@ import { HeroPainting } from "@/components/story/hero-painting"
 // The painting is a baked picture (hero-painting.tsx), which says data-ready once it's in. On first load they rise a
 // little as they fade in (Keller, Dec 10).
 const AFTER_FIELD =
-  "translate-y-6 opacity-0 transition-[opacity,translate] delay-500 duration-900 ease-settle motion-reduce:translate-y-0 peer-data-ready/field:translate-y-0 peer-data-ready/field:opacity-100"
+  "translate-y-6 opacity-0 transition-[opacity,translate] delay-150 duration-700 ease-settle motion-reduce:translate-y-0 peer-data-ready/field:translate-y-0 peer-data-ready/field:opacity-100"
 // The painting fades in as it arrives.
-const FIELD_SHOWS = "opacity-0 transition-opacity duration-1000 ease-settle data-ready:opacity-100"
+const FIELD_SHOWS = "opacity-0 transition-opacity duration-700 ease-settle data-ready:opacity-100"
 
 const HERO_SIZE = { "--text-hero": "clamp(2.75rem, 1.9rem + 2.6vw, 4.25rem)" } as React.CSSProperties
 
@@ -46,12 +46,12 @@ export function StoryHero({ still }: { still?: boolean }) {
             <div aria-hidden className="absolute inset-x-1/6 top-5/6 h-1/6 rounded-full bg-paint-shadow/40 blur-2xl" />
             <Fit width={FLOW_W} height={FLOW_H}>
               <HeroFlow land={HOME_LANDS} still={still} onPaint>
-                <HomeShot priority />
+                <HomeShot fetchPriority="high" />
               </HeroFlow>
             </Fit>
           </div>
           <HeroFlowSteps onPaint className="md:hidden">
-            <PanelShot />
+            <PanelShot fetchPriority="high" />
           </HeroFlowSteps>
         </div>
       </div>

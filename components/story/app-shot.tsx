@@ -28,18 +28,29 @@ export function AppShot({
   shot,
   alt,
   priority,
+  fetchPriority,
   className,
   children,
 }: {
   shot: Shot
   alt: string
   priority?: boolean
+  fetchPriority?: "high" | "low" | "auto"
   className?: string
   children?: React.ReactNode
 }) {
   return (
     <div className={cn("relative overflow-hidden rounded-window bg-layer", className)} style={{ width: SHOT_W, height: SHOT_H }}>
-      <Image src={`/app-shots/${shot}.webp`} alt={alt} width={SHOT_W} height={SHOT_H} unoptimized priority={priority} className="absolute inset-0 size-full" />
+      <Image
+        src={`/app-shots/${shot}.webp`}
+        alt={alt}
+        width={SHOT_W}
+        height={SHOT_H}
+        unoptimized
+        preload={priority}
+        fetchPriority={priority ? undefined : fetchPriority}
+        className="absolute inset-0 size-full"
+      />
       {children}
       <div aria-hidden className="pointer-events-none absolute inset-0 rounded-window border" />
     </div>
@@ -59,9 +70,9 @@ export const HOME_LANDS = { x: ROW.x, y: ROW.y }
  * the sentence and its count turn into the ones from a second screenshot, and the list slides down one row to
  * show the new decision at its top.
  */
-export function HomeShot({ priority, className }: { priority?: boolean; className?: string }) {
+export function HomeShot({ priority, fetchPriority, className }: { priority?: boolean; fetchPriority?: "high" | "low" | "auto"; className?: string }) {
   return (
-    <AppShot shot="home" alt="Whyspace: a project's Home, with its latest decisions" priority={priority} className={className}>
+    <AppShot shot="home" alt="Whyspace: a project's Home, with its latest decisions" priority={priority} fetchPriority={fetchPriority} className={className}>
       <Image
         aria-hidden
         src="/app-shots/home-top-new.webp"
@@ -93,7 +104,7 @@ export function HomeShot({ priority, className }: { priority?: boolean; classNam
 }
 
 /** Latest updates alone, with the newest decision in it: the phone's picture of the app. */
-export function PanelShot({ className }: { className?: string }) {
+export function PanelShot({ fetchPriority, className }: { fetchPriority?: "high" | "low" | "auto"; className?: string }) {
   return (
     <Image
       src="/app-shots/home-panel.webp"
@@ -101,6 +112,7 @@ export function PanelShot({ className }: { className?: string }) {
       width={604}
       height={500}
       unoptimized
+      fetchPriority={fetchPriority}
       className={cn("h-auto w-full rounded-window border", className)}
     />
   )

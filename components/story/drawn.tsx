@@ -175,7 +175,7 @@ function Doc() {
   return (
     <Part at={0} className="w-110 rounded-2xl border bg-paper p-6">
       <div className="flex items-center gap-2.5">
-        <WhyspaceIcon className="size-6" />
+        <WhyspaceIcon flat className="size-6" />
         <p className="type-heading">Where it stands</p>
       </div>
       <p className="mt-4 type-body">The beta launches March 3. Sign-up asks for email only, and onboarding ships before search.</p>

@@ -135,9 +135,16 @@ export function BobbinFace({ face = MINE, joy, playful, label, className }: { fa
 
   useEffect(() => {
     const el = eyes.current
-    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    const host = all.current
+    if (!el || !host || matchMedia("(prefers-reduced-motion: reduce)").matches) return
     const blink = el.animate(BLINK, { duration: 6000, iterations: Infinity, delay: -(face.seed % 6) * 1000 })
-    return () => blink.cancel()
+    blink.pause()
+    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? blink.play() : blink.pause()))
+    io.observe(host)
+    return () => {
+      io.disconnect()
+      blink.cancel()
+    }
   }, [face.seed])
 
   const hop = () => {
