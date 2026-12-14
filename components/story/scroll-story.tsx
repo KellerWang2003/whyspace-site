@@ -7,10 +7,12 @@
 import { useEffect, useRef, useState } from "react"
 import { ArrowUp } from "lucide-react"
 import { cn } from "cn"
-import { CardWash, Wash } from "@/components/brand/paint"
+import Image from "next/image"
+import { Wash, mixHex } from "@/components/brand/paint"
+import { PaintedFill } from "@/components/brand/painted-fill"
+import { TOOL_MARKS } from "@/lib/tool-marks"
 import { ToolMark } from "@/components/tool-mark"
 import { ChatHead } from "@/components/story/tool-snippet"
-import { AppMark } from "@/components/story/app"
 import { WhyspaceIcon } from "@/components/brand/logo"
 import { DECISIONS, type StoryDecision } from "@/components/story/data"
 import { WASH_SOFT_BOTTOM, WASH_SOFT_TOP } from "@/components/story/layout"
@@ -141,6 +143,11 @@ const HOLDS: [number, number][] = [
   [0.605, 0.735],
   [0.835, 1],
 ]
+// How a line of copy fills in: it starts at GRAY, each word takes SOFT words' worth of the fill to darken (so
+// the edge is soft), and the whole line is dark after FILL of its hold.
+const GRAY = 0.2
+const SOFT = 1.6
+const FILL = 0.7
 // Screens scrolled against story progress at each change of pace.
 const KNOTS = (() => {
   const k: [number, number][] = [[0, 0]]
@@ -173,7 +180,48 @@ function progress(d: number) {
   return 1
 }
 
+// Who said each card's words: a real face and a first name, never an initial (Keller, Dec 14).
+const PEOPLE: Record<string, { name: string; photo: string }> = {
+  PM: { name: "Priya", photo: "priya" },
+  Marketer: { name: "Dana", photo: "dana" },
+  Engineer: { name: "Sam", photo: "sam" },
+  Designer: { name: "Maya", photo: "maya" },
+}
+const personOf = (d: StoryDecision) => ({ name: PEOPLE[d.role].name, photo: `/people/${PEOPLE[d.role].photo}.webp` })
+
+// Each card is washed in its AI tool's own color, so the cards read as different tools at a glance (Keller, Dec 14):
+// Claude's orange, Gemini's purple, Perplexity's teal, and a soft gray for the tools whose mark is black. `wash` is
+// the pale color, like the site's own washes; the card's ground is half that and half paper.
+const PAPER = "#fdfdfc"
+function toolWash(tool: string) {
+  const hex = TOOL_MARKS.find((t) => t.name === tool)?.hex ?? "#000000"
+  const wash = mixHex(hex, PAPER, hex === "#000000" ? 0.07 : 0.22)
+  return { top: mixHex(hex, wash, 0.04), wash, ground: mixHex(wash, PAPER, 0.5) }
+}
+
+// The same as the site's CardWash, in the tool's color: a pale ground with the color painted across the top.
+function ToolWash({ tool, seed }: { tool: string; seed: number }) {
+  const c = toolWash(tool)
+  return (
+    <>
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10" style={{ backgroundColor: c.ground }} />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-3/5 mask-b-from-20%">
+        <PaintedFill color={c.top} seed={seed} radius={20} wobble={4} bleed={30} maxDpr={1} />
+      </div>
+    </>
+  )
+}
+
+// Keeps a hyphenated word like "sign-up" on one line.
+const whole = (text: string) =>
+  text.split(/(\S+-\S+)/).map((part, i) => (i % 2 ? <span key={i} className="whitespace-nowrap">{part}</span> : part))
+
+function Face({ src, className }: { src: string; className?: string }) {
+  return <Image src={src} alt="" width={96} height={96} unoptimized className={cn("shrink-0 rounded-full object-cover", className)} />
+}
+
 function StoryCard({ d, i }: { d: StoryDecision; i: number }) {
+  const who = personOf(d)
   return (
     <div
       data-card
@@ -182,20 +230,25 @@ function StoryCard({ d, i }: { d: StoryDecision; i: number }) {
     >
       <div data-shell className="relative isolate size-full overflow-hidden rounded-card border bg-paper text-left">
         <div data-wash aria-hidden className="absolute inset-0">
-          <CardWash color={d.color} seed={i + 2} />
+          <ToolWash tool={d.tool} seed={i + 2} />
         </div>
-        <div data-said className="absolute inset-0 flex flex-col p-5">
-          <span className="flex items-center gap-2 type-label font-normal text-muted-foreground">
-            {d.role}&apos;s AI chat
+        <div data-said className="absolute inset-0 flex flex-col">
+          {/* A top bar, like a chat window's: who it is, and the tool as its small mark. */}
+          <span className="flex h-12 shrink-0 items-center gap-2 border-b bg-paper/70 px-5 type-label font-normal text-muted-foreground">
+            <Face src={who.photo} className="size-6" />
+            <span className="font-medium text-foreground">{who.name}</span>
+            {d.role}
+            <span className="sr-only">, in {d.tool}</span>
             <ToolMark name={d.tool} className="ml-auto size-4" />
           </span>
-          <p className="mt-3 type-subhead font-normal">&ldquo;{d.said}&rdquo;</p>
+          <p className="px-5 pt-4 type-subhead font-normal">&ldquo;{whole(d.said)}&rdquo;</p>
         </div>
         <div data-decided className="absolute inset-0 flex flex-col p-5 opacity-0">
           <span className="type-label text-primary">● Decided</span>
           <p className="mt-2 type-heading text-balance">{d.title}</p>
           <span className="mt-auto flex items-center gap-2 type-label font-normal text-muted-foreground">
-            {d.role}
+            <Face src={who.photo} className="size-5" />
+            {who.name}
             <ToolMark name={d.tool} className="ml-auto size-3.5" />
           </span>
         </div>
@@ -205,18 +258,17 @@ function StoryCard({ d, i }: { d: StoryDecision; i: number }) {
 }
 
 // Whyspace inside another AI tool, marked the same way as in the hero: whose chat it is, the tool's mark, and a
-// chip with the w for what Whyspace did there.
+// gray line that says what Whyspace did there, the way a chat shows a tool step.
 function AgentChat({ tool, who, ask, answer, clash, short, className, style }: { tool: string; who: string; ask: string; answer: string; clash?: boolean; short?: boolean; className?: string; style?: React.CSSProperties }) {
   const box = (
     <div data-agent className={cn("absolute w-80 overflow-hidden rounded-2xl border bg-paper text-left opacity-0", style ? "relative" : className)}>
       <ChatHead tool={tool} who={who} />
       <div className="flex flex-col gap-3 p-4 type-body">
-        <div className="max-w-5/6 self-end rounded-2xl bg-muted px-3.5 py-2">{ask}</div>
-        <span className={cn("flex w-fit items-center gap-2 rounded-full py-1.5 pr-3.5 pl-3 type-label", clash ? "bg-rose-wash text-destructive" : "bg-leaf-wash")}>
-          <AppMark className={cn("h-3", clash && "fill-destructive")} />
+        <div className="max-w-5/6 self-end rounded-2xl bg-muted px-3.5 py-2 text-pretty">{ask}</div>
+        <span className={cn("w-fit type-label font-normal", clash ? "text-destructive" : "text-muted-foreground")}>
           {clash ? "Goes against a decision" : "Read from Whyspace"}
         </span>
-        <p>{answer}</p>
+        <p className="text-pretty">{answer}</p>
         {!short && (
           <div className="flex items-center justify-between rounded-xl border px-3 py-2 text-muted-foreground">
             Reply
@@ -256,8 +308,6 @@ const flowPath = (i: number) => {
   return `M${x0} ${y} L${x1} ${y}`
 }
 
-// A pale strip in each decision's own color, as on its card.
-const TAB: Record<string, string> = { sky: "bg-sky-wash", apricot: "bg-apricot-wash", leaf: "bg-leaf-wash", lavender: "bg-lavender-wash", rose: "bg-rose-wash" }
 
 // The team's decisions as one list: a drawing of the idea, not the app's screen. The cards land on its rows (the
 // covers lift as they do), and the rows the agents read light up when they arrive.
@@ -284,7 +334,7 @@ function Record() {
           className={cn("absolute flex items-center gap-3 px-3", i > 0 && "border-t")}
           style={{ left: LIST.x, top: LIST.top + i * ROW_H, width: LIST.w, height: ROW_H }}
         >
-          <span className={cn("h-6 w-1.5 shrink-0 rounded-full", TAB[d.color])} />
+          <span className="h-6 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: toolWash(d.tool).wash }} />
           <span className="type-label text-primary">●</span>
           <span className="truncate type-body">{d.title}</span>
           <ToolMark name={d.tool} className="ml-auto size-3.5 opacity-70" />
@@ -317,6 +367,7 @@ export function ScrollStory({ still }: { still?: number }) {
       m: -1,
     }))
     const lines = [...st.querySelectorAll<HTMLElement>("[data-line]")]
+    const words = lines.map((l) => [...l.querySelectorAll<HTMLElement>("[data-word]")])
     const agents = [...st.querySelectorAll<HTMLElement>("[data-agent]")]
     const rows = [...st.querySelectorAll<HTMLElement>("[data-row]")]
     const hits = [...st.querySelectorAll<HTMLElement>("[data-hit]")]
@@ -442,6 +493,14 @@ export function ScrollStory({ still }: { still?: number }) {
         const t = Math.min(clamp((p - from) / 0.035), clamp((to - p) / 0.035))
         el.style.opacity = String(t)
         el.style.transform = `translateY(${(1 - t) * (p < from + 0.05 ? 14 : -14)}px)`
+        // Each line comes up gray and fills in word by word, at about reading pace, over the first part of the
+        // stretch it's held for, so it's whole well before the next one comes.
+        const [a, b] = HOLDS[i]
+        const u = clamp((p - a) / ((b - a) * FILL))
+        const n = words[i].length
+        words[i].forEach((w, j) => {
+          w.style.opacity = String(GRAY + (1 - GRAY) * clamp((u * (n + SOFT) - j) / SOFT))
+        })
       })
     }
     const ask = () => {
@@ -481,7 +540,12 @@ export function ScrollStory({ still }: { still?: number }) {
         <div data-lines className="absolute inset-x-0 top-[14svh] z-10 px-page">
           {LINES.map(([, , text]) => (
             <p key={text} data-line className="absolute inset-x-0 mx-auto max-w-5xl px-6 text-center type-display-xl text-balance opacity-0">
-              {text}
+              {text.split(" ").map((w, j, all) => (
+                <span key={j} data-word>
+                  {w}
+                  {j < all.length - 1 && " "}
+                </span>
+              ))}
             </p>
           ))}
         </div>

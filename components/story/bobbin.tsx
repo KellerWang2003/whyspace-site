@@ -30,10 +30,9 @@ function Said({ children }: { children: React.ReactNode }) {
   )
 }
 
-const MORE: { title: string; line: string; color: WashColor; art: React.ReactNode }[] = [
+const MORE: { title: string; color: WashColor; art: React.ReactNode }[] = [
   {
-    title: "Ask it about any project",
-    line: "It answers from the decisions and docs you can see.",
+    title: "Ask about any project",
     color: "sky",
     art: (
       <Window>
@@ -45,8 +44,7 @@ const MORE: { title: string; line: string; color: WashColor; art: React.ReactNod
     ),
   },
   {
-    title: "It logs decisions as you chat",
-    line: "Say it once, and your team has it.",
+    title: "Decisions logged from chat",
     color: "leaf",
     art: (
       <Window>
@@ -73,8 +71,7 @@ const MORE: { title: string; line: string; color: WashColor; art: React.ReactNod
     ),
   },
   {
-    title: "It catches you up",
-    line: "It tells you what changed since you last looked.",
+    title: "Catch-up summaries",
     color: "apricot",
     art: (
       <Window>
@@ -91,17 +88,18 @@ export function BobbinStory() {
   return (
     <section className={cn(PAGE, "py-section")}>
       <div className="text-center">
-        <div className="flex items-end justify-center gap-3">
+        {/* Your Bobbin among your teammates' (Keller, Dec 14: a tighter, quieter row over the title). */}
+        <div className="flex items-center justify-center gap-2">
           {TEAM.slice(0, 2).map((t) => (
-            <BobbinFace key={t.label} face={t.face} label={t.label} className="size-10" />
+            <BobbinFace key={t.label} face={t.face} label={t.label} className="size-8" />
           ))}
-          <BobbinFace face={MINE} label="Your Bobbin" className="size-16" />
+          <BobbinFace face={MINE} label="Your Bobbin" className="size-12" />
           {TEAM.slice(2).map((t) => (
-            <BobbinFace key={t.label} face={t.face} label={t.label} className="size-10" />
+            <BobbinFace key={t.label} face={t.face} label={t.label} className="size-8" />
           ))}
         </div>
-        <h2 className="mx-auto mt-7 max-w-3xl type-display-xl text-balance">Keep your product team running 24/7.</h2>
-        <p className="mx-auto mt-4 max-w-2xl type-lead text-pretty text-muted-foreground">
+        <h2 className="mx-auto mt-6 max-w-4xl type-display-xl text-balance lg:max-w-none lg:text-nowrap">Keep your product team running 24/7.</h2>
+        <p className="mx-auto mt-5 max-w-xl type-lead text-balance text-muted-foreground md:max-w-none">
           Bobbin learns from your decisions and answers for you while you’re away.
         </p>
       </div>
@@ -110,7 +108,7 @@ export function BobbinStory() {
       </Reveal>
       <h3 className="mt-16 type-title">What else your Bobbin does</h3>
       <div className="mt-6 grid gap-4 md:grid-cols-3">
-        {MORE.map(({ title, line, color, art }, i) => (
+        {MORE.map(({ title, color, art }, i) => (
           <Reveal key={title} order={i}>
             <div className="flex h-full flex-col overflow-hidden rounded-card border">
               <div className="relative isolate grid h-52 place-items-center overflow-hidden px-6">
@@ -119,7 +117,6 @@ export function BobbinStory() {
               </div>
               <div className="border-t px-6 py-5">
                 <p className="type-heading">{title}</p>
-                <p className="mt-1 type-body text-muted-foreground">{line}</p>
               </div>
             </div>
           </Reveal>

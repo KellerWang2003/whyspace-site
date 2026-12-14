@@ -1,49 +1,14 @@
 import { cn } from "cn"
 import { CardWash, Wash, type WashColor } from "@/components/brand/paint"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Textarea } from "@/components/ui/textarea"
+import { FormSend, type FormField, type SendState } from "@/components/form-send"
 import { PAGE } from "@/components/story/layout"
 import { NavRoom, StoryNav } from "@/components/story/nav"
 import { HERO_SIZE, PagePill } from "@/components/story/page-kit"
 
-export type FormField = { label: string; type?: string; textarea?: boolean; options?: string[] }
-
-// Fields a step taller than the app's, for a page with this much room.
-const TALL = "h-11"
-const TALL_SELECT = "data-[size=default]:h-11"
-
-function Field({ id, field }: { id: string; field: FormField }) {
-  const items = field.options?.map((o) => ({ value: o, label: o }))
-  return (
-    <div className="grid gap-2">
-      <Label htmlFor={items ? undefined : id}>{field.label}</Label>
-      {field.textarea ? (
-        <Textarea id={id} className="min-h-32" />
-      ) : items ? (
-        <Select items={items}>
-          <SelectTrigger aria-label={field.label} className={cn("w-full", TALL_SELECT)}>
-            <SelectValue placeholder="Choose one" />
-          </SelectTrigger>
-          <SelectContent>
-            {items.map((o) => (
-              <SelectItem key={o.value} value={o.value}>
-                {o.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      ) : (
-        <Input id={id} type={field.type ?? "text"} className={TALL} />
-      )}
-    </div>
-  )
-}
+export type { FormField }
 
 /** A form page in the pages' look: the page's name, title and line on the left, the form on the page's color on the
-    right. Forms don't send anything yet. */
+    right. `action` sends it (a server action), and `sent` takes the form's place once it has. */
 export function FormPage({
   name,
   color = "leaf",
@@ -52,6 +17,8 @@ export function FormPage({
   note,
   fields,
   submit,
+  action,
+  sent,
 }: {
   name: string
   color?: WashColor
@@ -61,6 +28,8 @@ export function FormPage({
   note?: React.ReactNode
   fields: FormField[]
   submit: string
+  action: (state: SendState, data: FormData) => Promise<SendState>
+  sent: React.ReactNode
 }) {
   return (
     <>
@@ -78,15 +47,10 @@ export function FormPage({
               {line && <p className="mt-7 max-w-md type-lead text-balance text-muted-foreground">{line}</p>}
               {note && <p className="mt-7 max-w-md type-lead text-muted-foreground">{note}</p>}
             </div>
-            <form className="relative isolate grid gap-5 overflow-hidden rounded-card p-6 sm:p-10">
+            <div className="relative isolate overflow-hidden rounded-card p-6 sm:p-10">
               <CardWash color={color} seed={6} />
-              {fields.map((f, i) => (
-                <Field key={f.label} id={`field-${i}`} field={f} />
-              ))}
-              <Button type="button" size="xl" className="mt-3 w-full">
-                {submit}
-              </Button>
-            </form>
+              <FormSend fields={fields} submit={submit} action={action} sent={sent} />
+            </div>
           </div>
         </section>
       </main>
