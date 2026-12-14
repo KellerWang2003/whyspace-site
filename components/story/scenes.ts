@@ -62,18 +62,6 @@ function hill(id: string, pts: Pt[], w: number, h: number, color: string, mist: 
   )
 }
 
-function sun(x: number, y: number, r: number) {
-  return (
-    `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r * 2.6)}" fill="${mixHex(PIGMENT.apricot, PIGMENT.apricotWash, 0.5)}" opacity="0.55" filter="url(#soft)"/>` +
-    `<g filter="url(#edge)"><circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="${mixHex(PIGMENT.apricot, PIGMENT.paper, 0.18)}"/></g>`
-  )
-}
-function moon(x: number, y: number, r: number) {
-  return (
-    `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r * 3.2)}" fill="${PIGMENT.lavenderWash}" opacity="0.26" filter="url(#soft)"/>` +
-    `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="${mixHex(PIGMENT.apricotWash, PIGMENT.paper, 0.35)}" filter="url(#edge)"/>`
-  )
-}
 function stars(w: number, h: number, n: number, down: number, seed: number) {
   const r = rng(seed)
   let out = ""
@@ -95,9 +83,9 @@ const nightSky = () => {
   return `<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky0}"/><stop offset="0.32" stop-color="${sky1}"/><stop offset="0.6" stop-color="${sky2}"/></linearGradient>`
 }
 
-// Still water from `top` down: a wash darker toward the shore, streaks of paper where it catches the light, and
-// a glint under the sun or the moon at `glintX`.
-function water(w: number, h: number, top: number, bottom: number, color: string, glintX: number, glint: string, seed: number, night = false) {
+// Still water from `top` down: a wash darker toward the shore and streaks of paper where it catches the light. No
+// glint from a sun or a moon (Keller, Dec 14: no sun or moon in the paintings).
+function water(w: number, h: number, top: number, bottom: number, color: string, seed: number, night = false) {
   const r = rng(seed)
   const out =
     `<linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mixHex(color, PIGMENT.paper, night ? 0.1 : 0.35)}"/><stop offset="1" stop-color="${color}"/></linearGradient>` +
@@ -108,13 +96,7 @@ function water(w: number, h: number, top: number, bottom: number, color: string,
     const len = w * (0.04 + r() * 0.14)
     streaks += `<ellipse cx="${f(r() * w)}" cy="${f(y)}" rx="${f(len / 2)}" ry="${f(0.8 + r())}" fill="${PIGMENT.paper}" opacity="${((night ? 0.08 : 0.25) + r() * 0.2).toFixed(2)}"/>`
   }
-  let glints = ""
-  for (let i = 0; i < 16; i++) {
-    const y = top + 4 + (i / 16) * (bottom - top) * 0.9
-    const len = w * (0.03 + (i / 16) * 0.05) * (0.6 + r() * 0.8)
-    glints += `<ellipse cx="${f(glintX + (r() - 0.5) * len)}" cy="${f(y)}" rx="${f(len / 2)}" ry="${f(1 + r() * 1.4)}" fill="${glint}" opacity="${(0.4 + r() * 0.4).toFixed(2)}"/>`
-  }
-  return out + `<g filter="url(#ripple)">${streaks}${glints}</g>`
+  return out + `<g filter="url(#ripple)">${streaks}</g>`
 }
 
 // A row of houses along a street: gabled roofs and flat ones, chimneys, windows. At night some windows are lit.
@@ -156,9 +138,8 @@ export function town(w: number, h: number, seed: number, night: boolean) {
   const u = Math.min(w, h) * 0.05
   let out = brushes(w, h, seed, u, night ? nightSky() : morningSky())
   out += `<rect width="${w}" height="${h}" fill="url(#sky)"/>`
-  if (night) out += stars(w, h, 50, 0.45, seed * 7 + 1) + moon(w * 0.88, h * 0.17, Math.min(w, h) * 0.058)
+  if (night) out += stars(w, h, 50, 0.45, seed * 7 + 1)
   else {
-    out += sun(w * 0.18, h * 0.2, Math.min(w, h) * 0.075)
     const r = rng(seed * 3)
     ;[[0.3, 0.12, 0.12], [0.7, 0.08, 0.1], [0.55, 0.2, 0.08]].forEach(([x, y, l]) => (out += wisp(w * x, h * y, w * l, r)))
     out += birds([[w * 0.36, h * 0.16], [w * 0.39, h * 0.19], [w * 0.41, h * 0.15]], 5, mixHex(PIGMENT.forest, PIGMENT.sky, 0.3))
@@ -170,7 +151,7 @@ export function town(w: number, h: number, seed: number, night: boolean) {
   const nearRow = night ? mixHex(PIGMENT.rose, DEEP, 0.7) : mixHex(PIGMENT.apricot, PIGMENT.apricotWash, 0.55)
   out += `<g opacity="0.85">${rooftops(w, h, h * 0.66, u * 0.6, seed + 1, night, farRow)}</g>`
   out += rooftops(w, h, h * 0.74, u, seed + 2, night, nearRow)
-  out += water(w, h, h * 0.74, h * 0.9, night ? mixHex(PIGMENT.sky, DEEP, 0.7) : mixHex(PIGMENT.sky, PIGMENT.skyWash, 0.45), night ? w * 0.88 : w * 0.18, night ? PIGMENT.apricotWash : PIGMENT.paper, seed + 3, night)
+  out += water(w, h, h * 0.74, h * 0.9, night ? mixHex(PIGMENT.sky, DEEP, 0.7) : mixHex(PIGMENT.sky, PIGMENT.skyWash, 0.45), seed + 3, night)
   const bank = night ? mixHex(PIGMENT.forest, DEEP, 0.75) : mixHex(PIGMENT.leaf, PIGMENT.forest, 0.35)
   const bp = ridge(w, h, 0.92, 0.03, seed * 9, 0.02)
   const r = rng(seed * 11)
@@ -178,15 +159,13 @@ export function town(w: number, h: number, seed: number, night: boolean) {
   return out + finish(w, h, night ? 0.14 : 0.5)
 }
 
-/** A lake between wooded hills: morning, or midnight with the moon on the water and one cabin window lit. */
+/** A lake between wooded hills: morning, or midnight under the stars with one cabin window lit. */
 export function lake(w: number, h: number, seed: number, night: boolean) {
   const u = Math.min(w, h) * 0.05
   let out = brushes(w, h, seed, u, night ? nightSky() : morningSky())
   out += `<rect width="${w}" height="${h}" fill="url(#sky)"/>`
-  const lx = night ? w * 0.86 : w * 0.2
-  if (night) out += stars(w, h, 54, 0.46, seed * 7 + 1) + moon(lx, h * 0.17, Math.min(w, h) * 0.058)
+  if (night) out += stars(w, h, 54, 0.46, seed * 7 + 1)
   else {
-    out += sun(lx, h * 0.24, Math.min(w, h) * 0.075)
     const r = rng(seed * 3)
     ;[[0.35, 0.1, 0.12], [0.62, 0.16, 0.14], [0.8, 0.07, 0.08]].forEach(([x, y, l]) => (out += wisp(w * x, h * y, w * l, r)))
   }
@@ -209,7 +188,7 @@ export function lake(w: number, h: number, seed: number, night: boolean) {
     cw = u * 1.4
   out += `<g filter="url(#twig)"><rect x="${f(cx)}" y="${f(shore - cw * 0.7)}" width="${f(cw)}" height="${f(cw * 0.7)}" fill="${mixHex(cols[1], night ? DEEP : PIGMENT.apricot, 0.3)}"/><path d="M${f(cx - cw * 0.1)} ${f(shore - cw * 0.7)} L${f(cx + cw / 2)} ${f(shore - cw * 1.15)} L${f(cx + cw * 1.1)} ${f(shore - cw * 0.7)} Z" fill="${mixHex(cols[1], "#10180c", 0.4)}"/><rect x="${f(cx + cw * 0.4)}" y="${f(shore - cw * 0.5)}" width="${f(cw * 0.22)}" height="${f(cw * 0.25)}" fill="${night ? mixHex(PIGMENT.apricot, PIGMENT.apricotWash, 0.4) : mixHex(PIGMENT.sky, cols[1], 0.4)}"/></g>`
   if (night) out += `<circle cx="${f(cx + cw * 0.5)}" cy="${f(shore - cw * 0.4)}" r="${f(u * 1.2)}" fill="${PIGMENT.apricot}" opacity="0.14" filter="url(#wet)"/>`
-  out += water(w, h, shore, h * 0.86, night ? mixHex(PIGMENT.sky, DEEP, 0.66) : mixHex(PIGMENT.sky, PIGMENT.skyWash, 0.4), lx, night ? PIGMENT.apricotWash : PIGMENT.paper, seed + 3, night)
+  out += water(w, h, shore, h * 0.86, night ? mixHex(PIGMENT.sky, DEEP, 0.66) : mixHex(PIGMENT.sky, PIGMENT.skyWash, 0.4), seed + 3, night)
   // The near shore with grass.
   const bp = ridge(w, h, 0.9, 0.05, seed * 9, -0.04)
   out += hill("h2", bp, w, h, cols[2], mixHex(cols[2], night ? DEEP : PIGMENT.leaf, 0.4), h * 0.12, 0.3, undefined, grass(w, h, heightOn(bp), Math.round(w / 5), u * 0.45, { color: cols[2], shade: mixHex(cols[2], "#10180c", 0.4), light: night ? PIGMENT.lavenderWash : PIGMENT.leafWash }, r))
@@ -218,21 +197,18 @@ export function lake(w: number, h: number, seed: number, night: boolean) {
 
 // ---------------------------------------------------------------- the closing card: the sky clear for words
 
-/** The sea from the dunes: a low horizon, the sun up in a corner, sand and beach grass in front. */
+/** The sea from the dunes: a low horizon, sand and beach grass in front. */
 export function coast(w: number, h: number, seed: number) {
   const u = Math.min(w, h) * 0.068
   let out = brushes(w, h, seed, u, morningSky(true))
   out += `<rect width="${w}" height="${h}" fill="url(#sky)"/>`
-  const sx = w * 0.86,
-    sy = h * 0.24
-  out += sun(sx, sy, Math.min(w, h) * 0.085)
   const r = rng(seed * 3)
   ;[[0.86, 0.22, 0.2], [0.14, 0.12, 0.2], [0.6, 0.06, 0.12]].forEach(([x, y, l]) => (out += wisp(w * x, h * y, w * l, r)))
   out += birds([[w * 0.2, h * 0.2], [w * 0.225, h * 0.235], [w * 0.245, h * 0.19]], Math.max(u * 0.13, 4), mixHex(PIGMENT.forest, PIGMENT.sky, 0.3))
   // A headland far off on the left, then the sea.
   const sea = h * 0.7
   out += hill("h0", [[-60, sea - h * 0.06], [w * 0.08, sea - h * 0.08], [w * 0.2, sea - h * 0.03], [w * 0.3, sea + 4], [w + 60, sea + 4]], w, h, mixHex(PIGMENT.sky, PIGMENT.lavender, 0.3), mixHex(PIGMENT.skyWash, PIGMENT.paper, 0.4), h * 0.1)
-  out += water(w, h, sea, h * 0.86, mixHex(PIGMENT.sky, PIGMENT.forest, 0.15), sx, PIGMENT.paper, seed + 3)
+  out += water(w, h, sea, h * 0.86, mixHex(PIGMENT.sky, PIGMENT.forest, 0.15), seed + 3)
   // The surf, then dunes in front with beach grass.
   out += `<path d="${smooth(ridge(w, h, 0.855, 0.01, seed * 4))}" fill="none" stroke="${PIGMENT.paper}" stroke-width="${f(u * 0.12)}" opacity="0.8" filter="url(#ripple)"/>`
   const sand = mixHex(PIGMENT.apricotWash, PIGMENT.apricot, 0.25)
@@ -244,12 +220,11 @@ export function coast(w: number, h: number, seed: number) {
   return out + finish(w, h)
 }
 
-/** A meadow of wildflowers with a path running back to far hills, the sun up in a corner. */
+/** A meadow of wildflowers with a path running back to far hills. */
 export function meadow(w: number, h: number, seed: number) {
   const u = Math.min(w, h) * 0.068
   let out = brushes(w, h, seed, u, morningSky(true))
   out += `<rect width="${w}" height="${h}" fill="url(#sky)"/>`
-  out += sun(w * 0.86, h * 0.22, Math.min(w, h) * 0.085)
   const r = rng(seed * 3)
   ;[[0.84, 0.2, 0.2], [0.12, 0.1, 0.2], [0.62, 0.05, 0.12]].forEach(([x, y, l]) => (out += wisp(w * x, h * y, w * l, r)))
   const far = [mixHex(PIGMENT.sky, PIGMENT.skyWash, 0.5), mixHex(mixHex(PIGMENT.leaf, PIGMENT.sky, 0.5), PIGMENT.skyWash, 0.4)]
@@ -285,9 +260,6 @@ export function mountains(w: number, h: number, seed: number) {
   const u = Math.min(w, h) * 0.068
   let out = brushes(w, h, seed, u, morningSky(true))
   out += `<rect width="${w}" height="${h}" fill="url(#sky)"/>`
-  const sx = w * 0.86,
-    sy = h * 0.2
-  out += sun(sx, sy, Math.min(w, h) * 0.08)
   const r = rng(seed * 3)
   ;[[0.15, 0.12, 0.2], [0.6, 0.06, 0.12]].forEach(([x, y, l]) => (out += wisp(w * x, h * y, w * l, r)))
   const back = mixHex(PIGMENT.lavender, PIGMENT.skyWash, 0.55)
@@ -297,7 +269,7 @@ export function mountains(w: number, h: number, seed: number) {
   out += hill("h0", p0, w, h, back, mixHex(back, PIGMENT.paper, 0.6), h * 0.2, 0.3, undefined, snow, "", true)
   out += hill("h1", peaks(w, h, 0.81, 0.06, seed * 5 + 17, 7), w, h, front, mixHex(front, PIGMENT.skyWash, 0.6), h * 0.12, 0.3, undefined, "", "", true)
   const shore = h * 0.81
-  out += water(w, h, shore, h * 0.92, mixHex(PIGMENT.sky, PIGMENT.skyWash, 0.3), sx, PIGMENT.paper, seed + 3)
+  out += water(w, h, shore, h * 0.92, mixHex(PIGMENT.sky, PIGMENT.skyWash, 0.3), seed + 3)
   const near = mixHex(PIGMENT.leaf, PIGMENT.forest, 0.4)
   const bp = ridge(w, h, 0.93, 0.04, seed * 9, 0.05)
   const y = heightOn(bp)

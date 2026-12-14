@@ -1,6 +1,6 @@
 // The homepage hero's painting (Keller, Dec 13): the valley opened out to fill the whole hero, behind the words and
 // the app, with the horizon low (his sketch: about three quarters down the first screen) and more of the place in
-// it: a big sky with clouds and a sun, far peaks, a village with a church, a windmill and a barn, sheep, an orchard,
+// it: a big sky with clouds (no sun: Keller, Dec 14), far peaks, a village with a church, a windmill and a barn, sheep, an orchard,
 // a river coming out from under the app, and a near hill that runs out into the page. Same brushes and pigments as
 // landscape.ts. The balloon and the windmill's sails are drawn apart (vistaMarks), so they can move.
 import { PIGMENT, rng } from "@/components/brand/hand"
@@ -181,12 +181,6 @@ export function vistaLow(w: number, h: number, seed: number, hz: number, side = 
   out += `<ellipse cx="${f(w * 0.06)}" cy="0" rx="${f(w * 0.35)}" ry="${f(hz * 0.3)}" fill="${mixHex(PIGMENT.sky, PIGMENT.skyWash, 0.65)}" opacity="0.32" filter="url(#soft)"/>`
   out += `<ellipse cx="${f(w * 0.96)}" cy="0" rx="${f(w * 0.3)}" ry="${f(hz * 0.25)}" fill="${mixHex(PIGMENT.sky, PIGMENT.skyWash, 0.65)}" opacity="0.28" filter="url(#soft)"/>`
   out += `<ellipse cx="${f(w * 0.5)}" cy="${f(hz - u * 0.6)}" rx="${f(w * 0.5)}" ry="${f(u * 1.6)}" fill="${PIGMENT.lavenderWash}" opacity="0.55" filter="url(#soft)"/>`
-  // The sun to the right of the words.
-  const sx = w * 0.85,
-    sy = hz * 0.36,
-    sr = u * 1.15
-  out += `<circle cx="${f(sx)}" cy="${f(sy)}" r="${f(sr * 2.8)}" fill="${mixHex(PIGMENT.apricot, PIGMENT.apricotWash, 0.5)}" opacity="0.5" filter="url(#soft)"/>`
-  out += `<circle cx="${f(sx)}" cy="${f(sy)}" r="${f(sr)}" fill="${mixHex(PIGMENT.apricot, PIGMENT.paper, 0.2)}" filter="url(#wet)"/>`
   const r = rng(seed * 31 + 7)
   // Clouds and wisps in the big sky, off the words.
   // A quiet sky (Keller, Dec 13): two clouds out by the edges and two thin wisps, so the words stay clear. The rest
