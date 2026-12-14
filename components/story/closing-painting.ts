@@ -21,11 +21,7 @@ export function pondVista(w: number, h: number, seed: number, hz: number, foot: 
   let out = brushes(w, h, seed, u, extra)
   out += `<rect width="${w}" height="${h}" fill="url(#sky)"/>`
   out += `<ellipse cx="${f(w * 0.5)}" cy="${f(hz - u * 0.5)}" rx="${f(w * 0.55)}" ry="${f(u * 1.8)}" fill="${PIGMENT.apricotWash}" opacity="0.7" filter="url(#soft)"/>`
-  const sx = w * 0.8,
-    sy = hz * 0.74,
-    sr = u * 1.3
-  out += `<circle cx="${f(sx)}" cy="${f(sy)}" r="${f(sr * 3.4)}" fill="${mixHex(PIGMENT.apricot, PIGMENT.apricotWash, 0.4)}" opacity="0.55" filter="url(#soft)"/>`
-  out += `<circle cx="${f(sx)}" cy="${f(sy)}" r="${f(sr)}" fill="${mixHex(PIGMENT.apricot, PIGMENT.paper, 0.15)}" filter="url(#wet)"/>`
+  // No sun (Keller, Dec 14): only the evening's warm glow along the horizon.
   const r = rng(seed * 17 + 3)
   ;[[0.1, 0.22, 1.0], [0.9, 0.3, 0.7], [0.27, 0.62, 0.5], [0.66, 0.1, 0.45]].forEach(([x, y, s]) => {
     // the ones that would sit under the cloud bank are still drawn, so the land keeps its random draws, but left out
@@ -248,8 +244,6 @@ export function pondVista(w: number, h: number, seed: number, hz: number, foot: 
     out += `<g clip-path="url(#water)"><rect x="-50" y="${f(wl - u * 2)}" width="${w + 100}" height="${f(h - wl + u * 3)}" fill="url(#wbase)"/>` +
       // the bank's reflection: short, soft, gone before the footer's words
       `<g mask="url(#rmask)"><g filter="url(#refl)"><use href="#scene" transform="matrix(1 0 0 -1 0 ${f(2 * axis)})"/></g></g>` +
-      // the low sun's path on the water
-      `<ellipse cx="${f(sx)}" cy="${f(wl + u * 3)}" rx="${f(u * 1.3)}" ry="${f(u * 4)}" fill="${PIGMENT.apricot}" opacity="0.22" filter="url(#bloom)"/>` +
       `</g>`
     // lily pads in a few patches near the bank
     let pads = ""

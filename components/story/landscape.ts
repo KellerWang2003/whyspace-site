@@ -1,5 +1,5 @@
 // The hero's painted landscape: (w, h) -> the SVG markup PaintedFill paints once into a picture.
-// It's a composed picture, not a texture: a sky, a sun and a few ridges in the app's pigments, with the
+// It's a composed picture, not a texture: a sky and a few ridges in the app's pigments, with the
 // pigment strongest along each crest and thinning to mist at its foot, the way a wet wash dries. What makes it a
 // place is painted with the same brushes, smaller (Keller, Dec 7: more detail, so it feels made): stands of trees
 // on the crests, fields along the slopes, grass in front, a few clouds and birds.
@@ -247,18 +247,8 @@ export function valley(w: number, h: number, seed: number, low = false) {
   // The sky wetter in places: blue gathering at the top, a breath of lavender.
   out += `<ellipse cx="${f(w * 0.18)}" cy="0" rx="${f(w * 0.5)}" ry="${f(h * (low ? 0.3 : 0.2))}" fill="${mixHex(PIGMENT.sky, PIGMENT.skyWash, 0.72)}" opacity="0.35" filter="url(#soft)"/>`
   out += `<ellipse cx="${f(w * 0.55)}" cy="${f(h * 0.04)}" rx="${f(w * 0.28)}" ry="${f(h * 0.07)}" fill="${PIGMENT.lavenderWash}" opacity="0.5" filter="url(#soft)"/>`
-  // In the hero the sun rises from behind the app window's top right corner (the window's right edge is at about
-  // 0.875 of the card, and only a strip of sky shows over it). On the closing card it's up in a corner, clear of
-  // the words: higher still when the card is tall and narrow.
-  const narrow = low && w < h
-  const sx = w * (narrow ? 0.8 : low ? 0.87 : 0.885),
-    sy = h * (narrow ? 0.09 : low ? 0.24 : 0.085),
-    sr = Math.min(w, h) * (low ? 0.085 : 0.075)
-  const sun = mixHex(PIGMENT.apricot, PIGMENT.paper, 0.18)
-  out += `<circle cx="${f(sx)}" cy="${f(sy)}" r="${f(sr * 2.6)}" fill="${mixHex(PIGMENT.apricot, PIGMENT.apricotWash, 0.5)}" opacity="0.55" filter="url(#soft)"/>`
-  out += `<g filter="url(#edge)"><circle cx="${f(sx)}" cy="${f(sy)}" r="${f(sr)}" fill="${sun}"/><circle cx="${f(sx)}" cy="${f(sy)}" r="${f(sr * 0.97)}" fill="none" stroke="${mixHex(PIGMENT.apricot, "#c0761c", 0.35)}" stroke-width="${f(sr * 0.07)}" opacity="0.4"/></g>`
-  out += `<ellipse cx="${f(sx + sr * 0.25)}" cy="${f(sy + sr * 0.3)}" rx="${f(sr * 0.55)}" ry="${f(sr * 0.4)}" fill="${mixHex(PIGMENT.apricot, "#d98a2b", 0.4)}" opacity="0.2" filter="url(#wet)"/>`
-  // A few wisps of cloud (one across the sun) and birds, kept out of the middle, where the words or the app sit:
+  // No sun (Keller, Dec 14).
+  // A few wisps of cloud and birds, kept out of the middle, where the words or the app sit:
   // in the hero that leaves the sides and the strip over the window.
   const r = rng(seed * 31 + 7)
   const wisps: [number, number, number][] = low
@@ -319,7 +309,7 @@ export function valley(w: number, h: number, seed: number, low = false) {
 }
 
 // The same valley at night, for the scene where your Bobbin answers while you're asleep: the same ridges under a
-// deep sky, a moon up in the corner and a few stars. Laid under the morning, the two are one place at two times.
+// deep sky and a few stars (no moon: Keller, Dec 14). Laid under the morning, the two are one place at two times.
 const DEEP = "#1b2040"
 export function valleyNight(w: number, h: number, seed: number) {
   const sky0 = mixHex(PIGMENT.lavender, DEEP, 0.9),
@@ -333,11 +323,6 @@ export function valleyNight(w: number, h: number, seed: number) {
     const y = Math.pow(r(), 1.5) * h * 0.46
     out += `<circle cx="${f(r() * w)}" cy="${f(y)}" r="${(0.7 + r() * 1.1).toFixed(2)}" fill="${PIGMENT.paper}" opacity="${(0.3 + r() * 0.6).toFixed(2)}"/>`
   }
-  const mx = w * 0.91,
-    my = h * 0.17,
-    mr = Math.min(w, h) * 0.058
-  out += `<circle cx="${f(mx)}" cy="${f(my)}" r="${f(mr * 3.2)}" fill="${PIGMENT.lavenderWash}" opacity="0.26" filter="url(#soft)"/>`
-  out += `<circle cx="${f(mx)}" cy="${f(my)}" r="${f(mr)}" fill="${mixHex(PIGMENT.apricotWash, PIGMENT.paper, 0.35)}" filter="url(#edge)"/>`
   const colors = [
     mixHex(mixHex(PIGMENT.lavender, PIGMENT.sky, 0.2), DEEP, 0.48),
     mixHex(mixHex(PIGMENT.sky, PIGMENT.lavender, 0.3), DEEP, 0.56),
