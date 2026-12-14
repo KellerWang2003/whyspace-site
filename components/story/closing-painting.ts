@@ -34,8 +34,9 @@ export function pondVista(w: number, h: number, seed: number, hz: number, foot: 
   })
   // The top (Keller, Dec 13): the page's paper hangs over the sky as a bank of cloud, billowing at its lower edge,
   // high above the title, with a few small clouds broken off and drifting below it.
+  // From the sm breakpoint up the title sits 80 px higher (Keller, Dec 14), so the bank rises with it; phones keep theirs.
   const rb = rng(seed + 91)
-  const by = hz * 0.06
+  const by = hz * 0.06 - (w >= 640 ? 80 : 0)
   let billows = `<rect x="-40" y="-40" width="${w + 80}" height="${f(by + 40)}"/>`
   let shade = ""
   for (let x = -u * 2; x < w + u * 2; ) {

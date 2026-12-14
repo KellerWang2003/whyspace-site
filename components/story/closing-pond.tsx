@@ -35,7 +35,7 @@ export function ClosingPond({ title, children }: { title: string; children: Reac
         </picture>
         <div aria-hidden className="absolute inset-0 bg-size-[256px] bg-[url(/paintings/grain.webp)] opacity-50 mix-blend-multiply" />
       </div>
-      <section className="px-6 pt-44 pb-104 text-center sm:pt-64">
+      <section className="px-6 pt-44 pb-104 text-center sm:pb-124">
         <h2 className="mx-auto max-w-3xl type-display-xl text-balance">{title}</h2>
         {children}
       </section>
