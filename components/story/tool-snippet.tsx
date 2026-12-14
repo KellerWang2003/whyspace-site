@@ -1,11 +1,10 @@
 import { ArrowUp } from "lucide-react"
 import { cn } from "cn"
 import { ToolMark } from "@/components/tool-mark"
-import { AppMark } from "@/components/story/app"
 import Image from "next/image"
 
 // Whyspace inside another AI tool, as a still picture for the pages. It's marked the same way as on the homepage:
-// whose chat it is, the tool's mark, and a chip with the w for what Whyspace did there.
+// whose chat it is, the tool's mark, and a gray line that says what Whyspace did there, the way a chat shows a tool step.
 export type Snippet = { tool: string; who: string; ask: string; did: keyof typeof DID; answer: string }
 
 // The generic team's photos, by role (public/people). A chat always shows a real face, never an initial (Keller, Dec 10).
@@ -39,8 +38,7 @@ export function ToolSnippet({ tool, who, ask, did, answer, className }: Snippet 
       <ChatHead tool={tool} who={who} />
       <div className="flex flex-col gap-3 p-4 type-body">
         <div className="max-w-5/6 self-end rounded-2xl bg-muted px-3.5 py-2">{ask}</div>
-        <span className={cn("flex w-fit items-center gap-2 rounded-full py-1.5 pr-3.5 pl-3 type-label", clash ? "bg-rose-wash text-destructive" : "bg-leaf-wash")}>
-          <AppMark className={cn("h-3", clash && "fill-destructive")} />
+        <span className={cn("w-fit type-label font-normal", clash ? "text-destructive" : "text-muted-foreground")}>
           {DID[did]}
         </span>
         <p>{answer}</p>

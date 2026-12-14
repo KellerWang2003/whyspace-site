@@ -5,7 +5,6 @@ import Image from "next/image"
 import { ArrowUp, ChevronDown, Plus } from "lucide-react"
 import { cn } from "cn"
 import { DecisionSlip } from "@/components/ds/decision-slip"
-import { AppMark } from "@/components/story/app"
 import { photoOf } from "@/components/story/tool-snippet"
 import { ToolMark } from "@/components/tool-mark"
 
@@ -38,11 +37,10 @@ const HIDDEN = "translate-y-2 opacity-0 transition-all duration-500 ease-settle"
 // A chat window rising into place once it can be seen.
 const COMES_UP = "translate-y-8 opacity-0 transition-[opacity,translate] duration-700 ease-settle group-data-up/flow:translate-y-0 group-data-up/flow:opacity-100 motion-reduce:translate-y-0 motion-reduce:opacity-100"
 
-/** Whyspace's mark inside another tool: what it just did there. */
+/** What Whyspace just did inside another tool, as a gray line like a chat's tool step. */
 function Did({ children, on }: { children: React.ReactNode; on: keyof typeof SHOW }) {
   return (
-    <span className={cn("flex w-fit items-center gap-2 rounded-full bg-leaf-wash py-1.5 pr-3.5 pl-3 type-label", HIDDEN, SHOW[on])}>
-      <AppMark className="h-3" />
+    <span className={cn("w-fit type-label font-normal text-muted-foreground", HIDDEN, SHOW[on])}>
       {children}
     </span>
   )

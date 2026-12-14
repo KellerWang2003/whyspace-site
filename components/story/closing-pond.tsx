@@ -40,7 +40,7 @@ export function ClosingPond({ title, children }: { title: string; children: Reac
         {children}
       </section>
       <footer>
-        <FooterContent onPaint className="pt-32" />
+        <FooterContent onPaint className="pt-32 sm:pt-42" />
       </footer>
     </div>
   )

@@ -1,0 +1,29 @@
+/* Hover animations for the painted feature cards (feature-play.tsx). Each part with `.fp` plays its animation while
+   its card is hovered (`.fp-on`) or focused; nothing moves with reduced motion. */
+.fp { transform-box: view-box; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .fp-card:is(.fp-on, :focus-visible) .fp-push-l { animation: fp-push-l 2s var(--ease-settle) infinite; }
+  .fp-card:is(.fp-on, :focus-visible) .fp-push-r { animation: fp-push-r 2s var(--ease-settle) infinite; }
+  .fp-card:is(.fp-on, :focus-visible) .fp-grow { animation: fp-grow 2s var(--ease-settle) infinite; }
+  .fp-card:is(.fp-on, :focus-visible) .fp-write { animation: fp-write 2.8s ease-in-out infinite; }
+  .fp-card:is(.fp-on, :focus-visible) .fp-drop { animation: fp-drop 2s var(--ease-settle) infinite; }
+  .fp-card:is(.fp-on, :focus-visible) .fp-blink { animation: fp-blink 1.2s ease-in-out infinite; }
+  .fp-card:is(.fp-on, :focus-visible) .fp-bob { animation: fp-bob 1.4s ease-in-out infinite; }
+  .fp-card:is(.fp-on, :focus-visible) .fp-wave { animation: fp-wave 1.6s var(--ease-settle) infinite; }
+  .fp-card:is(.fp-on, :focus-visible) .fp-pop { animation: fp-pop 1.8s var(--ease-settle) infinite; }
+  .fp-card:is(.fp-on, :focus-visible) .fp-pulse { animation: fp-pulse 1.8s var(--ease-settle) infinite; }
+}
+
+/* The two pools meet 8px closer each, and the overlap grows to the size it would be then. */
+@keyframes fp-push-l { 0%, 100% { transform: none; } 40%, 60% { transform: translateX(8px); } }
+@keyframes fp-push-r { 0%, 100% { transform: none; } 40%, 60% { transform: translateX(-8px); } }
+@keyframes fp-grow { 0%, 100% { transform: none; } 40%, 60% { transform: scale(1.5, 1.16); } }
+/* A line rubs out from its end, then writes itself again from the start (pathLength 1). */
+@keyframes fp-write { 0% { stroke-dasharray: 1 1; stroke-dashoffset: 0; } 25%, 35% { stroke-dasharray: 1 1; stroke-dashoffset: 1; } 75%, 100% { stroke-dasharray: 1 1; stroke-dashoffset: 0; } }
+@keyframes fp-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.15; } }
+@keyframes fp-bob { 0%, 100% { transform: none; } 50% { transform: translateY(-8px); } }
+@keyframes fp-wave { 0%, 100% { transform: none; } 35% { transform: scale(1.14) translateY(-6px); } }
+@keyframes fp-pop { 0%, 100% { transform: none; } 30% { transform: scale(1.12); } 50% { transform: scale(0.96); } }
+@keyframes fp-pulse { 0%, 100% { transform: none; } 45% { transform: scale(1.12); } }
+@keyframes fp-drop { 0%, 100% { transform: none; } 40%, 70% { transform: translateY(66px); } }

@@ -54,8 +54,7 @@ export function ClashChat({ className }: { className?: string }) {
       <ChatHead tool="ChatGPT" who="Designer" />
       <div className="flex flex-1 flex-col gap-3 p-5 type-body">
         <div className="max-w-4/5 self-end rounded-2xl bg-muted px-3.5 py-2">Let’s ask for a phone number on the sign-up screen.</div>
-        <span className="flex w-fit items-center gap-2 rounded-full bg-rose-wash py-1.5 pr-3.5 pl-3 type-label text-destructive">
-          <AppMark className="h-3 fill-destructive" />
+        <span className="w-fit type-label font-normal text-destructive">
           Goes against a decision
         </span>
         <p className="max-w-5/6">Priya decided sign-up asks for email only, because people drop off there. Do you want to keep yours, or go with Priya’s?</p>
@@ -157,8 +156,7 @@ export function PillPicture() {
           <ChatHead tool="Claude" who="Engineer" />
           <div className="flex flex-col gap-3 p-4 type-body">
             <div className="max-w-5/6 self-end rounded-2xl bg-muted px-3.5 py-2">What should the sign-up form ask for?</div>
-            <span className="flex w-fit items-center gap-2 rounded-full bg-leaf-wash py-1.5 pr-3.5 pl-3 type-label">
-              <AppMark className="h-3" />
+            <span className="w-fit type-label font-normal text-muted-foreground">
               Read from Whyspace
             </span>
             <p>Only an email. Priya decided that on Nov 26.</p>
