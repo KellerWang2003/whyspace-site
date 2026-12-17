@@ -10,6 +10,10 @@ const nextConfig: NextConfig = {
       { source: "/home-midfi", destination: "/", permanent: false },
     ];
   },
+  // The launch video's files are shared by link only (Keller, Dec 17), so search leaves them out like its page.
+  headers() {
+    return [{ source: "/launch-video/:file*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] }];
+  },
   turbopack: {
     rules: {
       "*.css": {
