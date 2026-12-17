@@ -10,9 +10,14 @@ const nextConfig: NextConfig = {
       { source: "/home-midfi", destination: "/", permanent: false },
     ];
   },
-  // The launch video's files are shared by link only (Keller, Dec 17), so search leaves them out like its page.
+  // The launch video's and the case study's files are shared by link only (Keller, Dec 17), so search leaves them
+  // out like their pages.
   headers() {
-    return [{ source: "/launch-video/:file*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] }];
+    const noindex = [{ key: "X-Robots-Tag", value: "noindex" }];
+    return [
+      { source: "/launch-video/:file*", headers: noindex },
+      { source: "/case-study/:file*", headers: noindex },
+    ];
   },
   turbopack: {
     rules: {
