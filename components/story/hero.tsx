@@ -7,6 +7,7 @@ import { FLOW_H, FLOW_W, HeroFlow, HeroFlowSteps } from "@/components/story/hero
 import { PAGE } from "@/components/story/layout"
 import { NavRoom } from "@/components/story/nav"
 import { HeroPainting } from "@/components/story/hero-painting"
+import { Badge } from "@/components/ui/badge"
 
 // The app and the chats come in once the painting under them is there (Keller, Dec 9), not on bare paper first.
 // The painting is a baked picture (hero-painting.tsx), which says data-ready once it's in. On first load they rise a
@@ -29,6 +30,10 @@ export function StoryHero({ still }: { still?: boolean }) {
         <HeroPainting className={cn("peer/field", FIELD_SHOWS)} />
         <NavRoom />
         <div className="mx-auto max-w-5xl px-page pt-14 text-center sm:pt-20">
+          {/* Whyspace is in beta (Keller, Dec 17): the design system's outline badge, on paper over the sky. */}
+          <Badge variant="outline" className="mb-6 bg-paper">
+            Now in beta
+          </Badge>
           {/* A step down from the system's hero size (Keller, Dec 6: a little too big), kept to this headline. */}
           <h1 className="mx-auto max-w-4xl type-hero text-balance" style={HERO_SIZE}>
             Your team&apos;s decisions, available to every agent.
