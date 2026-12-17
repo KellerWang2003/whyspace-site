@@ -30,8 +30,8 @@ export function StoryHero({ still }: { still?: boolean }) {
         <HeroPainting className={cn("peer/field", FIELD_SHOWS)} />
         <NavRoom />
         <div className="mx-auto max-w-5xl px-page pt-14 text-center sm:pt-20">
-          {/* Whyspace is in beta (Keller, Dec 17): the design system's default badge. */}
-          <Badge className="mb-6">
+          {/* Whyspace is in beta (Keller, Dec 17): the design system's outline badge, on paper over the sky. */}
+          <Badge variant="outline" className="mb-6 bg-paper">
             Now in beta
           </Badge>
           {/* A step down from the system's hero size (Keller, Dec 6: a little too big), kept to this headline. */}
