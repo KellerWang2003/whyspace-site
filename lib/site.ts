@@ -25,11 +25,11 @@ export const RESOURCES: NavLink[] = [
   { href: "/blog", label: "Blog" },
 ]
 
+// Solutions and Resources are out of the nav for now (Keller, Dec 17); the footer still has them.
 export const NAV: (NavGroup | NavLink)[] = [
   { label: "Product", links: PRODUCT },
-  { label: "Solutions", links: SOLUTIONS },
   { href: "/pricing", label: "Pricing" },
-  { label: "Resources", links: RESOURCES },
+  { href: "/vision", label: "Our vision" },
 ]
 
 export const FOOTER: NavGroup[] = [
