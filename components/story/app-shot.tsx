@@ -59,6 +59,8 @@ export function AppShot({
 
 // In home.webp, Latest updates' sentence with its count, and its list of decisions under it. Taken with the
 // Mac app's title bar (its three lights drawn in, since macOS draws them), and with the list open.
+// Its sentence (here and in home-top-new and home-panel) is the kind Bobbin writes, saying what changed: the
+// shots were taken with AI off, which shows only counts, so retakes need Bobbin's sentence painted back in.
 const TOP = { x: 280, y: 150, w: 600, h: 222 }
 const LIST = { x: 280, y: 372, w: 600, h: 212 }
 const ROW = { x: 292, y: 378, w: 576, h: 32 }
