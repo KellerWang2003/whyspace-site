@@ -46,6 +46,7 @@ export const FOOTER: NavGroup[] = [
     label: "Company",
     links: [
       { href: "/about", label: "About" },
+      { href: "/vision", label: "Our vision" },
       { href: "/careers", label: "Careers" },
       { href: "/demo", label: "Request a demo" },
     ],
